@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+ <meta name="theme-color" content="#0e1014" />
+ <meta name="apple-mobile-web-app-capable" content="yes" />
+ <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+ <meta name="apple-mobile-web-app-title" content="АвтоЖурнал" />
+ <meta name="mobile-web-app-capable" content="yes" />
+ <title>АвтоЖурнал — Учет авто, ТО и ОСАГО</title>
+ <style>
+ :root {
+ --bg: #0e1014;
+ --card: #161a21;
+ --card-2: #1c212b;
+ --border: #242a35;
+ --border-strong: #323a48;
+ --text: #f3f5f8;
+ --text-muted: #9aa3b2;
+ --text-dim: #687385;
+ --blue: #3b82f6;
+ --blue-bg: rgba(59, 130, 246, 0.14);
+ --emerald: #10b981;
+ --emerald-bg: rgba(16, 185, 129, 0.14);
+ --amber: #f59e0b;
+ --amber-bg: rgba(245, 158, 11, 0.14);
+ --red: #ef4444;
+ --red-bg: rgba(239, 68, 68, 0.14);
+ --radius-lg: 18px;
+ --radius-md: 12px;
+ --radius-sm: 8px;
+ --safe-bottom: env(safe-area-inset-bottom, 0px);
+ }
+
+ * {
+ box-sizing: border-box;
+ -webkit-tap-highlight-color: transparent;
+ }
+
+ html, body {
+ margin: 0;
+ padding: 0;
+ background-color: var(--bg);
+ color: var(--text);
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+ font-size: 15px;
+ line-height: 1.4;
+ -webkit-font-smoothing: antialiased;
+ overscroll-behavior-y: none;
+ }
+
+ button, input, select, textarea {
+ font-family: inherit;
+ color: inherit;
+ }
+
+ button {
+ cursor: pointer;
+ border: none;
+ background: none;
+ padding: 0;
+ }
+
+ input[type="number"]::-webkit-inner-spin-button,
+ input[type="number"]::-webkit-outer-spin-button {
+ -webkit-appearance: none;
+ margin: 0;
+ }
+ input[type="number"] {
+ -moz-appearance: textfield;
+ }
+
+ .tabular {
+ font-variant-numeric: tabular-nums;
+ }
+
+ /* Основной контейнер под экран смартфона */
+ .app-shell {
+ max-width: 480px;
+ min-height: 100vh;
+ margin: 0 auto;
+ background: var(--bg);
+ display: flex;
+ flex-direction: column;
+ position: relative;
+ }
+ @media (min-width: 500px) {
+ .app-shell {
+ border-left: 1px solid var(--border);
+ border-right: 1px solid var(--border);
+ }
+ }
+
+ /* Верхняя шапка */
+ .app-header {
+ position: sticky;
+ top: 0;
+ z-index: 20;
+ background: rgba(14, 16, 20, 0.9);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border-bottom: 1px solid var(--border);
+ padding: 10px 14px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ }
+
+ .car-switcher {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+ padding: 7px 11px;
+ max-width: 82%;
+ text-align: left;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .car-switcher:active {
+ transform: scale(0.98);
+ background: var(--card-2);
+ }
+ .car-switcher-icon {
+ width: 34px;
+ height: 34px;
+ border-radius: 10px;
+ background: var(--blue-bg);
+ color: var(--blue);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .car-switcher-text {
+ min-width: 0;
+ flex: 1;
+ }
+ .car-switcher-name {
+ font-size: 14px;
+ font-weight: 700;
+ color: var(--text);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ }
+ .car-switcher-sub {
+ font-size: 11px;
+ color: var(--text-muted);
+ margin-top: 1px;
+ }
+
+ .icon-btn {
+ width: 38px;
+ height: 38px;
+ border-radius: var(--radius-md);
+ background: var(--card);
+ border: 1px solid var(--border);
+ color: var(--text-muted);
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ transition: background 0.15s, color 0.15s;
+ }
+ .icon-btn:active {
+ transform: scale(0.95);
+ background: var(--card-2);
+ color: var(--text);
+ }
+
+ /* Основной контент */
+ .app-main {
+ flex: 1;
+ padding: 14px 14px calc(86px + var(--safe-bottom));
+ }
+
+ .tab-section {
+ display: none;
+ flex-direction: column;
+ gap: 14px;
+ }
+ .tab-section.active {
+ display: flex;
+ }
+
+ /* Карточки */
+ .card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ padding: 14px;
+ }
+
+ .card-header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ margin-bottom: 10px;
+ }
+
+ .section-title {
+ font-size: 18px;
+ font-weight: 800;
+ letter-spacing: -0.02em;
+ margin: 0;
+ }
+ .section-sub {
+ font-size: 12px;
+ color: var(--text-muted);
+ margin: 2px 0 0;
+ }
+
+ /* Карточка фото автомобиля */
+ .hero-card {
+ padding: 0;
+ overflow: hidden;
+ }
+ .hero-photo-wrap {
+ position: relative;
+ width: 100%;
+ aspect-ratio: 16 / 10;
+ background: linear-gradient(180deg, #171c25 0%, #101319 100%);
+ overflow: hidden;
+ }
+ .hero-photo {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ display: block;
+ }
+ .hero-placeholder {
+ width: 100%;
+ height: 100%;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding: 20px;
+ padding-bottom: 56px;
+ gap: 10px;
+ color: var(--text-dim);
+ }
+ .hero-gradient {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(180deg, rgba(14,16,20,0.15) 0%, rgba(14,16,20,0.05) 40%, rgba(14,16,20,0.92) 100%);
+ pointer-events: none;
+ }
+ .hero-photo-btn {
+ position: absolute;
+ top: 10px;
+ right: 10px;
+ z-index: 2;
+ background: rgba(14, 16, 20, 0.72);
+ backdrop-filter: blur(8px);
+ -webkit-backdrop-filter: blur(8px);
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ color: var(--text);
+ font-size: 12px;
+ font-weight: 600;
+ padding: 7px 11px;
+ border-radius: 10px;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ }
+ .hero-photo-btn:active {
+ transform: scale(0.96);
+ }
+
+ .hero-overlay-bottom {
+ position: absolute;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ z-index: 2;
+ padding: 12px 14px;
+ display: flex;
+ align-items: flex-end;
+ justify-content: space-between;
+ gap: 8px;
+ }
+ .mileage-label {
+ font-size: 10px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: var(--text-muted);
+ }
+ .mileage-value {
+ font-size: 26px;
+ font-weight: 800;
+ letter-spacing: -0.02em;
+ line-height: 1.1;
+ margin-top: 2px;
+ }
+ .mileage-unit {
+ font-size: 13px;
+ font-weight: 600;
+ color: var(--text-muted);
+ margin-left: 3px;
+ }
+
+ .mileage-bar {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 8px;
+ padding: 10px 12px;
+ background: var(--card);
+ border-top: 1px solid var(--border);
+ }
+ .km-chip {
+ background: var(--card-2);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 9px 4px;
+ font-size: 12px;
+ font-weight: 700;
+ color: var(--text);
+ text-align: center;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .km-chip:active {
+ transform: scale(0.96);
+ background: #252c38;
+ }
+ .km-chip.primary {
+ background: var(--blue-bg);
+ border-color: rgba(59, 130, 246, 0.35);
+ color: #60a5fa;
+ }
+
+ /* Сетка 2 колонки для масел */
+ .oil-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 12px;
+ }
+ .oil-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ padding: 12px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ gap: 10px;
+ }
+ .oil-top {
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 4px;
+ }
+ .oil-title {
+ font-size: 13px;
+ font-weight: 700;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ }
+ .status-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ flex-shrink: 0;
+ }
+ .oil-gear-btn {
+ width: 28px;
+ height: 28px;
+ border-radius: 8px;
+ background: var(--card-2);
+ border: 1px solid var(--border);
+ color: var(--text-muted);
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .oil-gear-btn:active {
+ transform: scale(0.94);
+ }
+ .oil-remain {
+ font-size: 18px;
+ font-weight: 800;
+ letter-spacing: -0.02em;
+ line-height: 1.15;
+ }
+ .oil-next {
+ font-size: 11px;
+ color: var(--text-muted);
+ margin-top: 2px;
+ }
+ .oil-brand {
+ font-size: 11px;
+ color: var(--text-dim);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .progress-track {
+ height: 6px;
+ width: 100%;
+ background: #0c0e12;
+ border-radius: 999px;
+ overflow: hidden;
+ }
+ .progress-fill {
+ height: 100%;
+ border-radius: 999px;
+ transition: width 0.25s ease;
+ }
+
+ /* Цвета статусов */
+ .st-green { color: var(--emerald); }
+ .bg-green { background: var(--emerald); }
+ .badge-green { background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(16,185,129,0.28); }
+
+ .st-amber { color: var(--amber); }
+ .bg-amber { background: var(--amber); }
+ .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+
+ .st-red { color: var(--red); }
+ .bg-red { background: var(--red); }
+ .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.32); }
+
+ .badge-blue { background: var(--blue-bg); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+ .badge-gray { background: rgba(154,163,178,0.12); color: var(--text-muted); border: 1px solid var(--border); }
+
+ .badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 3px 8px;
+ border-radius: 8px;
+ font-size: 11px;
+ font-weight: 700;
+ white-space: nowrap;
+ }
+
+ /* Кнопки */
+ .btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ border-radius: var(--radius-md);
+ font-size: 13px;
+ font-weight: 700;
+ padding: 10px 14px;
+ transition: transform 0.12s, background 0.15s, opacity 0.15s;
+ }
+ .btn:active {
+ transform: scale(0.97);
+ }
+ .btn-sm {
+ padding: 7px 11px;
+ font-size: 12px;
+ border-radius: 10px;
+ }
+ .btn-full {
+ width: 100%;
+ }
+ .btn-primary {
+ background: var(--blue);
+ color: #ffffff;
+ }
+ .btn-emerald {
+ background: var(--emerald);
+ color: #07130e;
+ }
+ .btn-emerald-soft {
+ background: var(--emerald-bg);
+ color: var(--emerald);
+ border: 1px solid rgba(16, 185, 129, 0.3);
+ }
+ .btn-secondary {
+ background: var(--card-2);
+ color: var(--text);
+ border: 1px solid var(--border);
+ }
+ .btn-danger {
+ background: var(--red);
+ color: #ffffff;
+ }
+ .btn-danger-soft {
+ background: var(--red-bg);
+ color: var(--red);
+ border: 1px solid rgba(239, 68, 68, 0.28);
+ }
+ .btn-ghost {
+ background: transparent;
+ color: var(--text-muted);
+ padding: 6px 10px;
+ font-size: 12px;
+ font-weight: 600;
+ }
+
+ /* Компактный виджет ОСАГО на главной */
+ .osago-mini {
+ cursor: pointer;
+ transition: border-color 0.15s, background 0.15s;
+ }
+ .osago-mini:active {
+ background: var(--card-2);
+ }
+ .policy-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ background: var(--card-2);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 8px 10px;
+ margin-top: 10px;
+ }
+ .policy-number {
+ font-size: 13px;
+ font-weight: 700;
+ letter-spacing: 0.03em;
+ color: var(--text);
+ }
+
+ /* Элементы списков */
+ .list-stack {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+ .item-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ padding: 14px;
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+ .item-title {
+ font-size: 14px;
+ font-weight: 700;
+ color: var(--text);
+ margin: 0;
+ }
+ .item-meta {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 8px;
+ font-size: 12px;
+ color: var(--text-muted);
+ }
+ .item-notes {
+ background: #11141a;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 8px 10px;
+ font-size: 12px;
+ color: var(--text-muted);
+ white-space: pre-line;
+ }
+ .item-actions {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ padding-top: 8px;
+ border-top: 1px solid var(--border);
+ }
+
+ /* Превью планов на главной */
+ .mini-plan {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ background: #11141a;
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 10px 12px;
+ cursor: pointer;
+ }
+ .mini-plan-title {
+ font-size: 13px;
+ font-weight: 600;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .mini-plan-sub {
+ font-size: 11px;
+ color: var(--text-muted);
+ margin-top: 2px;
+ }
+
+ /* ОСАГО полная карточка */
+ .osago-days-big {
+ font-size: 32px;
+ font-weight: 800;
+ letter-spacing: -0.03em;
+ line-height: 1;
+ }
+ .info-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 10px;
+ margin-top: 12px;
+ }
+ .info-box {
+ background: #11141a;
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 10px;
+ }
+ .info-box-label {
+ font-size: 11px;
+ color: var(--text-dim);
+ }
+ .info-box-val {
+ font-size: 13px;
+ font-weight: 700;
+ margin-top: 3px;
+ word-break: break-word;
+ }
+ .tel-link {
+ color: #60a5fa;
+ text-decoration: none;
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ }
+ .osago-photo-preview {
+ margin-top: 12px;
+ border-radius: 12px;
+ overflow: hidden;
+ border: 1px solid var(--border);
+ position: relative;
+ background: #11141a;
+ cursor: pointer;
+ }
+ .osago-photo-preview img {
+ width: 100%;
+ max-height: 200px;
+ object-fit: cover;
+ display: block;
+ }
+ .osago-photo-hint {
+ position: absolute;
+ bottom: 8px;
+ right: 8px;
+ background: rgba(14,16,20,0.8);
+ border: 1px solid rgba(255,255,255,0.14);
+ padding: 5px 9px;
+ border-radius: 8px;
+ font-size: 11px;
+ font-weight: 600;
+ }
+
+ /* Поиск и фильтры */
+ .search-wrap {
+ position: relative;
+ }
+ .search-icon {
+ position: absolute;
+ left: 12px;
+ top: 50%;
+ transform: translateY(-50%);
+ color: var(--text-dim);
+ pointer-events: none;
+ }
+ .input, .select, .textarea {
+ width: 100%;
+ background: #11141a;
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+ padding: 11px 12px;
+ font-size: 14px;
+ color: var(--text);
+ outline: none;
+ transition: border-color 0.15s;
+ }
+ .input:focus, .select:focus, .textarea:focus {
+ border-color: var(--blue);
+ }
+ .search-input {
+ padding-left: 38px;
+ }
+
+ .filter-row {
+ display: flex;
+ gap: 7px;
+ overflow-x: auto;
+ padding-bottom: 2px;
+ scrollbar-width: none;
+ }
+ .filter-row::-webkit-scrollbar {
+ display: none;
+ }
+ .filter-chip {
+ flex-shrink: 0;
+ padding: 7px 12px;
+ border-radius: 999px;
+ font-size: 12px;
+ font-weight: 600;
+ background: var(--card);
+ border: 1px solid var(--border);
+ color: var(--text-muted);
+ }
+ .filter-chip.active {
+ background: var(--blue-bg);
+ border-color: rgba(59, 130, 246, 0.4);
+ color: #60a5fa;
+ }
+
+ /* Сводка 2 колонки */
+ .stats-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 10px;
+ }
+ .stat-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-md);
+ padding: 12px;
+ }
+ .stat-label {
+ font-size: 11px;
+ color: var(--text-muted);
+ }
+ .stat-val {
+ font-size: 19px;
+ font-weight: 800;
+ margin-top: 3px;
+ }
+
+ /* Пустое состояние */
+ .empty-box {
+ background: var(--card);
+ border: 1px dashed var(--border-strong);
+ border-radius: var(--radius-lg);
+ padding: 28px 16px;
+ text-align: center;
+ color: var(--text-muted);
+ }
+ .empty-box p {
+ margin: 6px 0 0;
+ font-size: 12px;
+ color: var(--text-dim);
+ }
+
+ /* Нижняя навигация */
+ .bottom-nav {
+ position: fixed;
+ bottom: 0;
+ left: 50%;
+ transform: translateX(-50%);
+ width: 100%;
+ max-width: 480px;
+ z-index: 25;
+ background: rgba(14, 16, 20, 0.94);
+ backdrop-filter: blur(14px);
+ -webkit-backdrop-filter: blur(14px);
+ border-top: 1px solid var(--border);
+ padding: 6px 8px calc(8px + var(--safe-bottom));
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 4px;
+ }
+ .nav-item {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 3px;
+ padding: 6px 4px;
+ border-radius: 12px;
+ color: var(--text-dim);
+ font-size: 11px;
+ font-weight: 600;
+ position: relative;
+ transition: color 0.15s;
+ }
+ .nav-item.active {
+ color: var(--blue);
+ }
+ .nav-icon-wrap {
+ position: relative;
+ display: inline-flex;
+ }
+ .nav-badge {
+ position: absolute;
+ top: -4px;
+ right: -9px;
+ min-width: 16px;
+ height: 16px;
+ padding: 0 4px;
+ border-radius: 999px;
+ background: var(--amber);
+ color: #0e1014;
+ font-size: 10px;
+ font-weight: 800;
+ display: none;
+ align-items: center;
+ justify-content: center;
+ }
+ .nav-badge.show {
+ display: inline-flex;
+ }
+ .nav-badge.danger {
+ background: var(--red);
+ color: #fff;
+ }
+
+ /* Модальные окна */
+ .modal-backdrop {
+ position: fixed;
+ inset: 0;
+ z-index: 50;
+ background: rgba(0, 0, 0, 0.76);
+ backdrop-filter: blur(4px);
+ display: none;
+ align-items: flex-end;
+ justify-content: center;
+ }
+ @media (min-width: 500px) {
+ .modal-backdrop {
+ align-items: center;
+ padding: 16px;
+ }
+ }
+ .modal-backdrop.open {
+ display: flex;
+ }
+ .modal-sheet {
+ width: 100%;
+ max-width: 480px;
+ max-height: 90vh;
+ overflow-y: auto;
+ background: var(--card);
+ border-top: 1px solid var(--border);
+ border-radius: 22px 22px 0 0;
+ padding: 18px 16px calc(20px + var(--safe-bottom));
+ animation: slideUp 0.18s ease-out;
+ }
+ @media (min-width: 500px) {
+ .modal-sheet {
+ border: 1px solid var(--border);
+ border-radius: 22px;
+ padding: 20px;
+ }
+ }
+ @keyframes slideUp {
+ from { opacity: 0; transform: translateY(18px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+ .modal-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ margin-bottom: 14px;
+ }
+ .modal-title {
+ font-size: 17px;
+ font-weight: 800;
+ margin: 0;
+ }
+ .form-group {
+ margin-bottom: 12px;
+ }
+ .form-label {
+ display: block;
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--text-muted);
+ margin-bottom: 5px;
+ }
+ .form-row {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 10px;
+ }
+ .form-actions {
+ display: flex;
+ gap: 10px;
+ margin-top: 16px;
+ }
+ .form-actions .btn {
+ flex: 1;
+ }
+ .checkbox-row {
+ display: flex;
+ align-items: center;
+ gap: 9px;
+ background: #11141a;
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 10px 12px;
+ font-size: 13px;
+ cursor: pointer;
+ }
+ .checkbox-row input {
+ width: 18px;
+ height: 18px;
+ accent-color: var(--blue);
+ }
+
+ /* Просмотр фото на весь экран */
+ .lightbox {
+ position: fixed;
+ inset: 0;
+ z-index: 70;
+ background: rgba(0, 0, 0, 0.95);
+ display: none;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding: 16px;
+ }
+ .lightbox.open {
+ display: flex;
+ }
+ .lightbox img {
+ max-width: 100%;
+ max-height: 82vh;
+ object-fit: contain;
+ border-radius: 10px;
+ }
+ .lightbox-close {
+ position: absolute;
+ top: 16px;
+ right: 16px;
+ background: rgba(255,255,255,0.14);
+ color: #fff;
+ width: 42px;
+ height: 42px;
+ border-radius: 50%;
+ font-size: 18px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+
+ /* Toast */
+ .toast {
+ position: fixed;
+ top: 16px;
+ left: 50%;
+ transform: translateX(-50%) translateY(-10px);
+ z-index: 80;
+ background: #1e2430;
+ border: 1px solid var(--border-strong);
+ color: var(--text);
+ padding: 10px 16px;
+ border-radius: 14px;
+ font-size: 13px;
+ font-weight: 600;
+ display: none;
+ align-items: center;
+ gap: 8px;
+ box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+ max-width: 90vw;
+ }
+ .toast.show {
+ display: inline-flex;
+ transform: translateX(-50%) translateY(0);
+ }
+ .hidden {
+ display: none !important;
+ }
+ </style>
+</head>
+<body>
+ <div class="app-shell">
+ <!-- Шапка -->
+ <header class="app-header">
+ <button type="button" id="btn-garage" class="car-switcher">
+ <div class="car-switcher-icon">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M5 17h14a2 2 0 0 0 2-2v-3a2 2 0 0 0-1.1-1.8l-1.4-.7-1.6-3.2A2 2 0 0 0 15.1 5H8.9a2 2 0 0 0-1.8 1.1L5.5 9.5l-1.4.7A2 2 0 0 0 3 12v3a2 2 0 0 0 2 2Z"/>
+ <circle cx="7.5" cy="17" r="1.5"/>
+ <circle cx="16.5" cy="17" r="1.5"/>
+ </svg>
+ </div>
+ <div class="car-switcher-text">
+ <div class="car-switcher-name">
+ <span id="hdr-car-name">Автомобиль</span>
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+ </div>
+ <div id="hdr-car-sub" class="car-switcher-sub">Мой гараж</div>
+ </div>
+ </button>
+
+ <button type="button" id="btn-garage-icon" class="icon-btn" title="Мой гараж и резервная копия">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M3 10.5 12 4l9 6.5"/>
+ <path d="M5 9.5V20h14V9.5"/>
+ <path d="M9 20v-6h6v6"/>
+ </svg>
+ </button>
+ </header>
+
+ <!-- Контент вкладок -->
+ <main class="app-main">
+ <!-- ==================== 1. АВТО ==================== -->
+ <section id="tab-auto" class="tab-section active">
+ <!-- Карточка фото и пробега -->
+ <div class="card hero-card">
+ <div class="hero-photo-wrap">
+ <img id="car-photo" class="hero-photo hidden" alt="Фото автомобиля" />
+ <div id="car-placeholder" class="hero-placeholder">
+ <svg width="108" height="52" viewBox="0 0 120 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M14 38h92a4 4 0 0 0 4-4v-5a6 6 0 0 0-4.2-5.7L94 19l-11-10a8 8 0 0 0-5.6-2.3H42a8 8 0 0 0-6 2.8L25 21l-9.5 3.1A6 6 0 0 0 11 29.8V34a3 3 0 0 0 3 4Z"/>
+ <circle cx="32" cy="40" r="8" fill="#101319"/>
+ <circle cx="88" cy="40" r="8" fill="#101319"/>
+ <path d="M38 21h42" stroke-opacity="0.45"/>
+ </svg>
+ <button type="button" id="btn-upload-photo-empty" class="btn btn-secondary btn-sm">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+ Загрузить фото машины
+ </button>
+ </div>
+ <div class="hero-gradient"></div>
+ <button type="button" id="btn-change-photo" class="hero-photo-btn hidden">
+ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+ Фото
+ </button>
+ <input type="file" id="input-car-photo" accept="image/*" class="hidden" />
+
+ <div class="hero-overlay-bottom">
+ <div>
+ <div class="mileage-label">Текущий пробег</div>
+ <div class="mileage-value tabular">
+ <span id="disp-mileage">0</span><span class="mileage-unit">км</span>
+ </div>
+ </div>
+ <button type="button" id="btn-edit-mileage" class="btn btn-secondary btn-sm">
+ Точный ввод
+ </button>
+ </div>
+ </div>
+
+ <div class="mileage-bar">
+ <button type="button" class="km-chip tabular" data-quick-km="100">+100</button>
+ <button type="button" class="km-chip tabular" data-quick-km="500">+500</button>
+ <button type="button" class="km-chip tabular" data-quick-km="1000">+1 000</button>
+ <button type="button" class="km-chip primary" id="btn-edit-mileage-2">Ввести</button>
+ </div>
+ </div>
+
+ <!-- Счетчики масел ДВС и КПП (2 колонки) -->
+ <div class="oil-grid">
+ <div id="oil-card-engine" class="oil-card"></div>
+ <div id="oil-card-gearbox" class="oil-card"></div>
+ </div>
+
+ <!-- Компактный виджет ОСАГО на главной -->
+ <div id="home-osago-widget" class="card osago-mini"></div>
+
+ <!-- Блок «Ближайшие планы» -->
+ <div class="card">
+ <div class="card-header">
+ <strong style="font-size:14px;">Ближайшие планы</strong>
+ <button type="button" id="btn-all-plans" class="btn-ghost" style="color:#60a5fa;padding:4px 6px;">Все планы →</button>
+ </div>
+ <div id="home-plans-list" class="list-stack"></div>
+ </div>
+ </section>
+
+ <!-- ==================== 2. ОСАГО ==================== -->
+ <section id="tab-osago" class="tab-section">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+ <div>
+ <h1 class="section-title">Полис ОСАГО</h1>
+ <p class="section-sub">Срок действия, реквизиты и электронный полис</p>
+ </div>
+ </div>
+
+ <div id="osago-active-container"></div>
+
+ <div style="margin-top:4px;">
+ <div class="card-header" style="margin-bottom:8px;">
+ <strong style="font-size:14px;">Архив полисов</strong>
+ <span id="osago-archive-count" class="badge badge-gray tabular">0</span>
+ </div>
+ <div id="osago-archive-list" class="list-stack"></div>
+ </div>
+ <input type="file" id="input-osago-photo" accept="image/*" class="hidden" />
+ </section>
+
+ <!-- ==================== 3. ПЛАН ==================== -->
+ <section id="tab-plan" class="tab-section">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+ <div>
+ <h1 class="section-title">План ремонта</h1>
+ <p id="plan-summary" class="section-sub">Предстоящие работы и запчасти</p>
+ </div>
+ <button type="button" id="btn-add-plan" class="btn btn-primary btn-sm">+ Добавить</button>
+ </div>
+
+ <div id="plan-list" class="list-stack"></div>
+ </section>
+
+ <!-- ==================== 4. ИСТОРИЯ ==================== -->
+ <section id="tab-history" class="tab-section">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+ <div>
+ <h1 class="section-title">История ремонтов</h1>
+ <p class="section-sub">Выполненные работы и затраты</p>
+ </div>
+ <button type="button" id="btn-add-history" class="btn btn-primary btn-sm">+ Запись</button>
+ </div>
+
+ <div class="stats-grid">
+ <div class="stat-card">
+ <div class="stat-label">Всего записей</div>
+ <div id="hist-stat-count" class="stat-val tabular">0</div>
+ </div>
+ <div class="stat-card">
+ <div class="stat-label">Общие затраты</div>
+ <div id="hist-stat-cost" class="stat-val tabular st-green">0 ₽</div>
+ </div>
+ </div>
+
+ <div class="search-wrap">
+ <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+ <input type="text" id="hist-search" class="input search-input" placeholder="Поиск по названию, заметке, артикулу..." />
+ </div>
+
+ <div id="hist-filters" class="filter-row"></div>
+
+ <div id="history-list" class="list-stack"></div>
+ </section>
+ </main>
+
+ <!-- Нижняя панель навигации -->
+ <nav class="bottom-nav">
+ <button type="button" class="nav-item active" data-tab="auto">
+ <span class="nav-icon-wrap">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M5 17h14a2 2 0 0 0 2-2v-3a2 2 0 0 0-1.1-1.8l-1.4-.7-1.6-3.2A2 2 0 0 0 15.1 5H8.9a2 2 0 0 0-1.8 1.1L5.5 9.5l-1.4.7A2 2 0 0 0 3 12v3a2 2 0 0 0 2 2Z"/>
+ <circle cx="7.5" cy="17" r="1.5"/>
+ <circle cx="16.5" cy="17" r="1.5"/>
+ </svg>
+ </span>
+ <span>Авто</span>
+ </button>
+
+ <button type="button" class="nav-item" data-tab="osago">
+ <span class="nav-icon-wrap">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+ <path d="m9 12 2 2 4-4"/>
+ </svg>
+ <span id="badge-osago" class="nav-badge">!</span>
+ </span>
+ <span>ОСАГО</span>
+ </button>
+
+ <button type="button" class="nav-item" data-tab="plan">
+ <span class="nav-icon-wrap">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="3" y="4" width="18" height="18" rx="2"/>
+ <path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/>
+ </svg>
+ <span id="badge-plan" class="nav-badge">0</span>
+ </span>
+ <span>План</span>
+ </button>
+
+ <button type="button" class="nav-item" data-tab="history">
+ <span class="nav-icon-wrap">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="12" cy="12" r="9"/>
+ <path d="M12 7v5l3 2"/>
+ </svg>
+ </span>
+ <span>История</span>
+ </button>
+ </nav>
+ </div>
+
+ <!-- Модальное окно -->
+ <div id="modal-backdrop" class="modal-backdrop">
+ <div id="modal-sheet" class="modal-sheet"></div>
+ </div>
+
+ <!-- Просмотр фото ОСАГО на весь экран -->
+ <div id="lightbox" class="lightbox">
+ <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+ <img id="lightbox-img" alt="Электронный полис ОСАГО" />
+ </div>
+
+ <!-- Уведомление Toast -->
+ <div id="toast" class="toast">
+ <span id="toast-dot">✓</span>
+ <span id="toast-msg">Сохранено</span>
+ </div>
+
+ <script>
+ (function () {
+ 'use strict';
+
+ const STORAGE_KEY = 'auto_journal_v2_data';
+ const HISTORY_CATEGORIES = ['ТО и масла', 'Ремонт', 'Запчасти', 'ОСАГО/Документы', 'Прочее'];
+ const PRIORITIES = {
+ high: { label: 'Высокий', cls: 'badge-red', weight: 0 },
+ medium: { label: 'Средний', cls: 'badge-amber', weight: 1 },
+ low: { label: 'Низкий', cls: 'badge-gray', weight: 2 }
+ };
+
+ let state = {
+ cars: [],
+ activeCarId: null,
+ activeTab: 'auto',
+ historySearch: '',
+ historyCategory: 'Все'
+ };
+
+ // -------------------- УТИЛИТЫ --------------------
+ function uid() {
+ return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+ }
+
+ function fmtNum(n) {
+ if (n === null || n === undefined || isNaN(n)) return '0';
+ return Math.round(Number(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+ }
+
+ function fmtMoney(n) {
+ return fmtNum(n || 0) + ' ₽';
+ }
+
+ function todayISO() {
+ const d = new Date();
+ const off = d.getTimezoneOffset() * 60000;
+ return new Date(d - off).toISOString().slice(0, 10);
+ }
+
+ function addDaysISO(iso, days) {
+ const d = new Date(iso + 'T00:00:00');
+ d.setDate(d.getDate() + days);
+ const off = d.getTimezoneOffset() * 60000;
+ return new Date(d - off).toISOString().slice(0, 10);
+ }
+
+ function addYearsISO(iso, years) {
+ const d = new Date(iso + 'T00:00:00');
+ d.setFullYear(d.getFullYear() + years);
+ const off = d.getTimezoneOffset() * 60000;
+ return new Date(d - off).toISOString().slice(0, 10);
+ }
+
+ function fmtDate(iso) {
+ if (!iso) return '—';
+ const p = iso.split('-');
+ return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+ }
+
+ function diffDaysFromToday(iso) {
+ if (!iso) return null;
+ const now = new Date();
+ const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+ const target = new Date(iso + 'T00:00:00');
+ return Math.round((target - today) / 86400000);
+ }
+
+ function esc(str) {
+ if (str === null || str === undefined) return '';
+ return String(str)
+ .replace(/&/g, '&amp;')
+ .replace(/</g, '&lt;')
+ .replace(/>/g, '&gt;')
+ .replace(/"/g, '&quot;')
+ .replace(/'/g, '&#39;');
+ }
+
+ function pluralDays(n) {
+ const abs = Math.abs(n) % 100;
+ const last = abs % 10;
+ if (abs > 10 && abs < 20) return 'дней';
+ if (last === 1) return 'день';
+ if (last >= 2 && last <= 4) return 'дня';
+ return 'дней';
+ }
+
+ let toastTimer = null;
+ function showToast(msg, isErr = false) {
+ const el = document.getElementById('toast');
+ document.getElementById('toast-msg').textContent = msg;
+ const dot = document.getElementById('toast-dot');
+ dot.textContent = isErr ? '!' : '✓';
+ dot.style.color = isErr ? 'var(--red)' : 'var(--emerald)';
+ el.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+ }
+
+ function copyText(text, label = 'Скопировано') {
+ if (!text) return;
+ if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
+ window.AndroidBridge.copyText(String(text));
+ showToast(label);
+ return;
+ }
+ const ta = document.createElement('textarea');
+ ta.value = text;
+ ta.style.position = 'fixed';
+ ta.style.opacity = '0';
+ document.body.appendChild(ta);
+ ta.select();
+ try {
+ document.execCommand('copy');
+ showToast(label);
+ } catch (e) {
+ showToast('Не удалось скопировать', true);
+ }
+ document.body.removeChild(ta);
+ }
+
+ function compressImage(file, maxWidth = 800, quality = 0.76) {
+ return new Promise((resolve, reject) => {
+ const reader = new FileReader();
+ reader.onload = (e) => {
+ const img = new Image();
+ img.onload = () => {
+ let w = img.width;
+ let h = img.height;
+ if (w > maxWidth) {
+ h = Math.round((h * maxWidth) / w);
+ w = maxWidth;
+ }
+ const canvas = document.createElement('canvas');
+ canvas.width = w;
+ canvas.height = h;
+ canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+ resolve(canvas.toDataURL('image/jpeg', quality));
+ };
+ img.onerror = () => reject(new Error('Ошибка изображения'));
+ img.src = e.target.result;
+ };
+ reader.onerror = () => reject(new Error('Ошибка чтения файла'));
+ reader.readAsDataURL(file);
+ });
+ }
+
+ // -------------------- ДЕМО-ДАННЫЕ И ХРАНЕНИЕ --------------------
+ function createDemoCar() {
+ const t = todayISO();
+ const osagoStart = addDaysISO(t, -290);
+ const osagoEnd = addDaysISO(t, 75);
+ return {
+ id: uid(),
+ name: 'Toyota Camry XV70',
+ year: 2020,
+ mileage: 118400,
+ photo: '',
+ engineOil: {
+ lastMileage: 112000,
+ interval: 7500,
+ brand: 'Toyota 5W-30 SN'
+ },
+ gearboxOil: {
+ lastMileage: 80000,
+ interval: 50000,
+ brand: 'Toyota ATF WS'
+ },
+ osago: {
+ seriesNumber: 'ХХХ 0384927165',
+ insurer: 'Т-Страхование',
+ phone: '+7 (800) 755-80-00',
+ startDate: osagoStart,
+ endDate: osagoEnd,
+ cost: 8450,
+ kbm: '0.68',
+ type: 'Ограниченный',
+ notes: 'Вписан только владелец. Электронный полис Е-ОСАГО.',
+ photo: ''
+ },
+ osagoArchive: [
+ {
+ id: uid(),
+ seriesNumber: 'ХХХ 0291845512',
+ insurer: 'АльфаСтрахование',
+ startDate: addYearsISO(osagoStart, -1),
+ endDate: addDaysISO(osagoStart, -1),
+ cost: 9120,
+ kbm: '0.74',
+ type: 'Ограниченный'
+ }
+ ],
+ plans: [
+ {
+ id: uid(),
+ title: 'Замена передних тормозных колодок',
+ priority: 'high',
+ targetMileage: 120000,
+ targetDate: '',
+ cost: 6800,
+ notes: 'Артикул: Advics SN135. Проверить направляющие суппортов.'
+ },
+ {
+ id: uid(),
+ title: 'Замена воздушного и салонного фильтра',
+ priority: 'medium',
+ targetMileage: 119500,
+ targetDate: '',
+ cost: 2400,
+ notes: 'Совместить с заменой масла ДВС. Артикул: Mann C26003.'
+ }
+ ],
+ history: [
+ {
+ id: uid(),
+ title: 'Замена масла в двигателе (ДВС)',
+ date: addDaysISO(t, -62),
+ mileage: 112000,
+ cost: 7200,
+ category: 'ТО и масла',
+ notes: 'Toyota 5W-30 SN 4.5л + фильтр оригинал 90915-YZZN2'
+ },
+ {
+ id: uid(),
+ title: 'Оформление полиса ОСАГО',
+ date: osagoStart,
+ mileage: 105200,
+ cost: 8450,
+ category: 'ОСАГО/Документы',
+ notes: 'Т-Страхование, полис ХХХ 0384927165'
+ }
+ ]
+ };
+ }
+
+ function loadState() {
+ try {
+ const raw = localStorage.getItem(STORAGE_KEY);
+ if (raw) {
+ const parsed = JSON.parse(raw);
+ if (Array.isArray(parsed.cars) && parsed.cars.length > 0) {
+ state.cars = parsed.cars;
+ state.activeCarId = parsed.activeCarId || parsed.cars[0].id;
+ return;
+ }
+ }
+ } catch (e) {
+ console.error('Ошибка чтения localStorage:', e);
+ }
+ const demo = createDemoCar();
+ state.cars = [demo];
+ state.activeCarId = demo.id;
+ saveState();
+ }
+
+ function saveState() {
+ try {
+ localStorage.setItem(STORAGE_KEY, JSON.stringify({
+ cars: state.cars,
+ activeCarId: state.activeCarId
+ }));
+ } catch (e) {
+ showToast('Недостаточно памяти (попробуйте меньшее фото)', true);
+ }
+ }
+
+ function getCar() {
+ let c = state.cars.find(x => x.id === state.activeCarId);
+ if (!c && state.cars.length) {
+ c = state.cars[0];
+ state.activeCarId = c.id;
+ }
+ return c;
+ }
+
+ // -------------------- РЕНДЕРИНГ --------------------
+ function renderAll() {
+ const car = getCar();
+ if (!car) return;
+ renderHeader(car);
+ renderAutoTab(car);
+ renderOsagoTab(car);
+ renderPlanTab(car);
+ renderHistoryTab(car);
+ renderNavBadges(car);
+ }
+
+ function renderHeader(car) {
+ document.getElementById('hdr-car-name').textContent = car.name || 'Мой автомобиль';
+ document.getElementById('hdr-car-sub').textContent =
+ (car.year ? car.year + ' г. • ' : '') + `Гараж (${state.cars.length})`;
+ }
+
+ function renderNavBadges(car) {
+ // План
+ const planBadge = document.getElementById('badge-plan');
+ const pCount = (car.plans || []).length;
+ planBadge.textContent = pCount > 99 ? '99+' : pCount;
+ planBadge.classList.toggle('show', pCount > 0);
+
+ // ОСАГО
+ const osagoBadge = document.getElementById('badge-osago');
+ const days = car.osago && car.osago.endDate ? diffDaysFromToday(car.osago.endDate) : null;
+ if (days !== null && days <= 30) {
+ osagoBadge.classList.add('show');
+ osagoBadge.classList.toggle('danger', days <= 7);
+ osagoBadge.textContent = days <= 0 ? '!' : days;
+ } else {
+ osagoBadge.classList.remove('show', 'danger');
+ }
+ }
+
+ function renderAutoTab(car) {
+ // Фото
+ const img = document.getElementById('car-photo');
+ const ph = document.getElementById('car-placeholder');
+ const changeBtn = document.getElementById('btn-change-photo');
+ if (car.photo) {
+ img.src = car.photo;
+ img.classList.remove('hidden');
+ ph.classList.add('hidden');
+ changeBtn.classList.remove('hidden');
+ } else {
+ img.src = '';
+ img.classList.add('hidden');
+ ph.classList.remove('hidden');
+ changeBtn.classList.add('hidden');
+ }
+
+ // Пробег
+ document.getElementById('disp-mileage').textContent = fmtNum(car.mileage);
+
+ // Масла
+ renderOilCard('oil-card-engine', 'engine', 'Масло ДВС', car.engineOil, car.mileage);
+ renderOilCard('oil-card-gearbox', 'gearbox', 'Масло КПП', car.gearboxOil, car.mileage);
+
+ // Виджет ОСАГО на главной
+ renderHomeOsagoWidget(car);
+
+ // Ближайшие планы
+ const listEl = document.getElementById('home-plans-list');
+ const plans = [...(car.plans || [])].sort((a, b) => {
+ const pw = (PRIORITIES[a.priority]?.weight ?? 1) - (PRIORITIES[b.priority]?.weight ?? 1);
+ if (pw !== 0) return pw;
+ return (a.targetMileage || 99999999) - (b.targetMileage || 99999999);
+ });
+
+ if (!plans.length) {
+ listEl.innerHTML = `<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:8px 0;">Запланированных ремонтов пока нет</div>`;
+ } else {
+ listEl.innerHTML = plans.slice(0, 3).map(p => {
+ const pr = PRIORITIES[p.priority] || PRIORITIES.medium;
+ const meta = [];
+ if (p.targetMileage) meta.push(`на ${fmtNum(p.targetMileage)} км`);
+ if (p.targetDate) meta.push(fmtDate(p.targetDate));
+ if (p.cost) meta.push(`~${fmtMoney(p.cost)}`);
+ return `
+ <div class="mini-plan" data-goto-plan="1">
+ <div style="min-width:0;flex:1;">
+ <div class="mini-plan-title">${esc(p.title)}</div>
+ ${meta.length ? `<div class="mini-plan-sub tabular">${meta.join(' • ')}</div>` : ''}
+ </div>
+ <span class="badge ${pr.cls}">${pr.label}</span>
+ </div>
+ `;
+ }).join('');
+ listEl.querySelectorAll('[data-goto-plan]').forEach(el => {
+ el.addEventListener('click', () => switchTab('plan'));
+ });
+ }
+ }
+
+ function renderOilCard(elId, type, title, oil, currentMileage) {
+ const el = document.getElementById(elId);
+ const last = Number(oil?.lastMileage || 0);
+ const interval = Math.max(500, Number(oil?.interval || (type === 'engine' ? 7500 : 50000)));
+ const next = last + interval;
+ const remain = next - currentMileage;
+ const passed = Math.max(0, currentMileage - last);
+ const pct = Math.min(100, Math.max(0, (passed / interval) * 100));
+
+ let colorCls = 'st-green';
+ let barCls = 'bg-green';
+ let remainLabel = `${fmtNum(remain)} км`;
+
+ if (remain <= 0) {
+ colorCls = 'st-red';
+ barCls = 'bg-red';
+ remainLabel = remain === 0 ? 'Пора менять' : `-${fmtNum(Math.abs(remain))} км`;
+ } else if (remain < interval * 0.15) {
+ colorCls = 'st-amber';
+ barCls = 'bg-amber';
+ }
+
+ el.innerHTML = `
+ <div>
+ <div class="oil-top">
+ <div class="oil-title">
+ <span class="status-dot ${barCls}"></span>
+ <span>${title}</span>
+ </div>
+ <button type="button" class="oil-gear-btn" data-oil-cfg="${type}" title="Настроить интервал">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+ </button>
+ </div>
+
+ <div style="margin-top:8px;">
+ <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;font-weight:700;">
+ ${remain <= 0 ? 'Просрочено' : 'Осталось'}
+ </div>
+ <div class="oil-remain tabular ${colorCls}">${remainLabel}</div>
+ <div class="oil-next tabular">След.: ${fmtNum(next)} км</div>
+ </div>
+ </div>
+
+ <div>
+ <div class="progress-track" style="margin-bottom:6px;">
+ <div class="progress-fill ${barCls}" style="width:${pct}%"></div>
+ </div>
+ <div class="oil-brand" title="${esc(oil?.brand || '')}">${esc(oil?.brand || 'Марка не указана')}</div>
+ <button type="button" class="btn btn-emerald-soft btn-sm btn-full" style="margin-top:8px;" data-oil-done="${type}">
+ Заменил
+ </button>
+ </div>
+ `;
+
+ el.querySelector(`[data-oil-cfg="${type}"]`).addEventListener('click', () => openOilConfigModal(type));
+ el.querySelector(`[data-oil-done="${type}"]`).addEventListener('click', () => openOilChangeModal(type));
+ }
+
+ function getOsagoStatus(osago) {
+ if (!osago || !osago.endDate) {
+ return { state: 'none', badgeCls: 'badge-gray', barCls: 'bg-green', textCls: '', label: 'Не добавлен', days: null };
+ }
+ const days = diffDaysFromToday(osago.endDate);
+ if (days <= 0) {
+ return { state: 'expired', badgeCls: 'badge-red', barCls: 'bg-red', textCls: 'st-red', label: days === 0 ? 'Истекает сегодня' : `Просрочен ${Math.abs(days)} дн.`, days };
+ }
+ if (days <= 7) {
+ return { state: 'urgent', badgeCls: 'badge-red', barCls: 'bg-red', textCls: 'st-red', label: `Осталось ${days} ${pluralDays(days)}`, days };
+ }
+ if (days <= 30) {
+ return { state: 'soon', badgeCls: 'badge-amber', barCls: 'bg-amber', textCls: 'st-amber', label: `Осталось ${days} ${pluralDays(days)}`, days };
+ }
+ return { state: 'ok', badgeCls: 'badge-green', barCls: 'bg-green', textCls: 'st-green', label: `Осталось ${days} ${pluralDays(days)}`, days };
+ }
+
+ function renderHomeOsagoWidget(car) {
+ const el = document.getElementById('home-osago-widget');
+ const o = car.osago;
+ const st = getOsagoStatus(o);
+
+ if (!o || !o.endDate) {
+ el.innerHTML = `
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+ <div>
+ <div style="font-size:14px;font-weight:700;">Полис ОСАГО</div>
+ <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Добавьте полис для контроля срока</div>
+ </div>
+ <span class="badge badge-blue">+ Добавить</span>
+ </div>
+ `;
+ el.onclick = () => switchTab('osago');
+ return;
+ }
+
+ el.innerHTML = `
+ <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+ <div>
+ <div style="display:flex;align-items:center;gap:6px;">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="${st.textCls}"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+ <strong style="font-size:14px;">ОСАГО</strong>
+ <span style="font-size:12px;color:var(--text-muted);">• ${esc(o.insurer || 'Страховая')}</span>
+ </div>
+ <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Действует до <strong style="color:var(--text);" class="tabular">${fmtDate(o.endDate)}</strong></div>
+ </div>
+ <span class="badge ${st.badgeCls} tabular">${st.label}</span>
+ </div>
+ ${o.seriesNumber ? `
+ <div class="policy-row">
+ <span class="policy-number tabular">${esc(o.seriesNumber)}</span>
+ <button type="button" class="btn btn-secondary btn-sm" id="home-copy-osago" style="padding:5px 9px;font-size:11px;">Копировать</button>
+ </div>
+ ` : ''}
+ `;
+
+ el.onclick = (e) => {
+ if (e.target.closest('#home-copy-osago')) return;
+ switchTab('osago');
+ };
+ const copyBtn = document.getElementById('home-copy-osago');
+ if (copyBtn) {
+ copyBtn.addEventListener('click', (e) => {
+ e.stopPropagation();
+ copyText(o.seriesNumber, 'Номер полиса скопирован');
+ });
+ }
+ }
+
+ function renderOsagoTab(car) {
+ const container = document.getElementById('osago-active-container');
+ const o = car.osago;
+
+ if (!o || !o.endDate) {
+ container.innerHTML = `
+ <div class="empty-box">
+ <strong>Полис ОСАГО не заполнен</strong>
+ <p>Добавьте данные полиса, чтобы отслеживать срок действия и хранить скриншот Е-ОСАГО под рукой.</p>
+ <button type="button" id="btn-osago-create" class="btn btn-primary" style="margin-top:14px;">+ Добавить полис ОСАГО</button>
+ </div>
+ `;
+ document.getElementById('btn-osago-create').addEventListener('click', () => openOsagoModal(false));
+ } else {
+ const st = getOsagoStatus(o);
+ let totalDays = 365;
+ let passedDays = 0;
+ if (o.startDate && o.endDate) {
+ const s = new Date(o.startDate + 'T00:00:00');
+ const e = new Date(o.endDate + 'T00:00:00');
+ totalDays = Math.max(1, Math.round((e - s) / 86400000));
+ const rem = Math.max(0, st.days || 0);
+ passedDays = Math.min(totalDays, Math.max(0, totalDays - rem));
+ }
+ const pct = Math.min(100, Math.max(0, (passedDays / totalDays) * 100));
+
+ container.innerHTML = `
+ <div class="card">
+ <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+ <div>
+ <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;font-weight:700;">Осталось до окончания</div>
+ <div class="osago-days-big tabular ${st.textCls}" style="margin-top:4px;">
+ ${st.days <= 0 ? (st.days === 0 ? 'Сегодня' : `-${Math.abs(st.days)} дн.`) : `${st.days} ${pluralDays(st.days)}`}
+ </div>
+ </div>
+ <span class="badge ${st.badgeCls}">${st.days <= 0 ? 'Просрочен' : (st.days <= 30 ? 'Скоро продление' : 'Действует')}</span>
+ </div>
+
+ <div class="progress-track" style="margin:12px 0 6px;">
+ <div class="progress-fill ${st.barCls}" style="width:${pct}%"></div>
+ </div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);" class="tabular">
+ <span>Начало: ${fmtDate(o.startDate)}</span>
+ <span>Конец: ${fmtDate(o.endDate)}</span>
+ </div>
+
+ ${o.seriesNumber ? `
+ <div class="policy-row" style="margin-top:12px;">
+ <div>
+ <div style="font-size:10px;color:var(--text-dim);">Серия и номер полиса</div>
+ <div class="policy-number tabular">${esc(o.seriesNumber)}</div>
+ </div>
+ <button type="button" id="osago-copy-btn" class="btn btn-secondary btn-sm">Копировать</button>
+ </div>
+ ` : ''}
+
+ <div class="info-grid">
+ <div class="info-box">
+ <div class="info-box-label">Страховая компания</div>
+ <div class="info-box-val">${esc(o.insurer || '—')}</div>
+ </div>
+ <div class="info-box">
+ <div class="info-box-label">Телефон / контакт</div>
+ <div class="info-box-val">
+ ${o.phone ? `<a class="tel-link tabular" href="tel:${esc(o.phone.replace(/[^+\d]/g, ''))}">${esc(o.phone)}</a>` : '—'}
+ </div>
+ </div>
+ <div class="info-box">
+ <div class="info-box-label">Стоимость / КБМ</div>
+ <div class="info-box-val tabular">${o.cost ? fmtMoney(o.cost) : '—'}${o.kbm ? ` • КБМ ${esc(o.kbm)}` : ''}</div>
+ </div>
+ <div class="info-box">
+ <div class="info-box-label">Тип полиса</div>
+ <div class="info-box-val">${esc(o.type || 'Ограниченный')}</div>
+ </div>
+ </div>
+
+ ${o.notes ? `<div class="item-notes" style="margin-top:10px;">${esc(o.notes)}</div>` : ''}
+
+ ${o.photo ? `
+ <div id="osago-photo-box" class="osago-photo-preview">
+ <img src="${o.photo}" alt="Скриншот полиса ОСАГО" />
+ <span class="osago-photo-hint">Нажмите, чтобы открыть на весь экран</span>
+ </div>
+ <div style="display:flex;gap:8px;margin-top:8px;">
+ <button type="button" id="btn-osago-upload" class="btn btn-secondary btn-sm" style="flex:1;">Заменить фото полиса</button>
+ <button type="button" id="btn-osago-del-photo" class="btn btn-danger-soft btn-sm">Удалить фото</button>
+ </div>
+ ` : `
+ <button type="button" id="btn-osago-upload" class="btn btn-secondary btn-full" style="margin-top:12px;">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+ Прикрепить фото / скриншот Е-ОСАГО
+ </button>
+ `}
+
+ <div class="form-actions" style="margin-top:14px;">
+ <button type="button" id="btn-osago-edit" class="btn btn-secondary">Редактировать</button>
+ <button type="button" id="btn-osago-renew" class="btn btn-primary">Продлить ОСАГО</button>
+ </div>
+ </div>
+ `;
+
+ const copyBtn = document.getElementById('osago-copy-btn');
+ if (copyBtn) copyBtn.addEventListener('click', () => copyText(o.seriesNumber, 'Номер полиса скопирован'));
+
+ document.getElementById('btn-osago-edit').addEventListener('click', () => openOsagoModal(false));
+ document.getElementById('btn-osago-renew').addEventListener('click', () => openOsagoRenewModal());
+ document.getElementById('btn-osago-upload').addEventListener('click', () => {
+ document.getElementById('input-osago-photo').click();
+ });
+
+ const photoBox = document.getElementById('osago-photo-box');
+ if (photoBox) {
+ photoBox.addEventListener('click', () => openLightbox(o.photo));
+ }
+ const delPhotoBtn = document.getElementById('btn-osago-del-photo');
+ if (delPhotoBtn) {
+ delPhotoBtn.addEventListener('click', () => {
+ car.osago.photo = '';
+ saveState();
+ renderAll();
+ showToast('Фото полиса удалено');
+ });
+ }
+ }
+
+ // Архив полисов
+ const archive = car.osagoArchive || [];
+ document.getElementById('osago-archive-count').textContent = archive.length;
+ const archEl = document.getElementById('osago-archive-list');
+ if (!archive.length) {
+ archEl.innerHTML = `<div class="empty-box" style="padding:18px;">Архив прошлых полисов пуст</div>`;
+ } else {
+ archEl.innerHTML = archive.map(a => `
+ <div class="item-card" style="padding:12px;gap:6px;">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+ <strong style="font-size:13px;">${esc(a.insurer || 'ОСАГО')}</strong>
+ <span class="tabular" style="font-size:13px;font-weight:700;color:var(--text);">${a.cost ? fmtMoney(a.cost) : '—'}</span>
+ </div>
+ <div class="item-meta tabular">
+ <span>${fmtDate(a.startDate)} — ${fmtDate(a.endDate)}</span>
+ ${a.seriesNumber ? `<span>• ${esc(a.seriesNumber)}</span>` : ''}
+ ${a.kbm ? `<span>• КБМ ${esc(a.kbm)}</span>` : ''}
+ </div>
+ </div>
+ `).join('');
+ }
+ }
+
+ function renderPlanTab(car) {
+ const listEl = document.getElementById('plan-list');
+ const plans = [...(car.plans || [])].sort((a, b) => {
+ const pw = (PRIORITIES[a.priority]?.weight ?? 1) - (PRIORITIES[b.priority]?.weight ?? 1);
+ if (pw !== 0) return pw;
+ return (a.targetMileage || 99999999) - (b.targetMileage || 99999999);
+ });
+
+ const totalEst = plans.reduce((s, p) => s + (Number(p.cost) || 0), 0);
+ document.getElementById('plan-summary').textContent = plans.length
+ ? `${plans.length} задач • Бюджет ~${fmtMoney(totalEst)}`
+ : 'Предстоящие работы и запчасти';
+
+ if (!plans.length) {
+ listEl.innerHTML = `
+ <div class="empty-box">
+ <strong>Список планов пуст</strong>
+ <p>Добавьте предстоящий ремонт, ТО или нужные запчасти с артикулами.</p>
+ </div>
+ `;
+ return;
+ }
+
+ listEl.innerHTML = plans.map(p => {
+ const pr = PRIORITIES[p.priority] || PRIORITIES.medium;
+ const due = p.targetMileage && car.mileage >= Number(p.targetMileage);
+ return `
+ <div class="item-card">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+ <h3 class="item-title">${esc(p.title)}</h3>
+ <span class="badge ${pr.cls}">${pr.label}</span>
+ </div>
+ <div class="item-meta tabular">
+ ${p.targetMileage ? `<span class="${due ? 'st-red' : ''}">На ${fmtNum(p.targetMileage)} км</span>` : ''}
+ ${p.targetDate ? `<span>До ${fmtDate(p.targetDate)}</span>` : ''}
+ ${p.cost ? `<span style="color:var(--text);font-weight:600;">~${fmtMoney(p.cost)}</span>` : ''}
+ </div>
+ ${p.notes ? `<div class="item-notes">${esc(p.notes)}</div>` : ''}
+ <div class="item-actions">
+ <div style="display:flex;gap:4px;">
+ <button type="button" class="btn-ghost" data-edit-plan="${p.id}">Изменить</button>
+ <button type="button" class="btn-ghost st-red" data-del-plan="${p.id}">Удалить</button>
+ </div>
+ <button type="button" class="btn btn-emerald-soft btn-sm" data-done-plan="${p.id}">✓ Выполнено</button>
+ </div>
+ </div>
+ `;
+ }).join('');
+
+ listEl.querySelectorAll('[data-edit-plan]').forEach(b => b.addEventListener('click', () => openPlanModal(b.dataset.editPlan)));
+ listEl.querySelectorAll('[data-del-plan]').forEach(b => b.addEventListener('click', () => deletePlanConfirm(b.dataset.delPlan)));
+ listEl.querySelectorAll('[data-done-plan]').forEach(b => b.addEventListener('click', () => openCompletePlanModal(b.dataset.donePlan)));
+ }
+
+ function renderHistoryTab(car) {
+ // Фильтры категорий
+ const filtersEl = document.getElementById('hist-filters');
+ const allCats = ['Все', ...HISTORY_CATEGORIES];
+ filtersEl.innerHTML = allCats.map(c => `
+ <button type="button" class="filter-chip ${state.historyCategory === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>
+ `).join('');
+ filtersEl.querySelectorAll('[data-cat]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ state.historyCategory = btn.dataset.cat;
+ renderHistoryTab(car);
+ });
+ });
+
+ // Фильтрация и сортировка
+ const q = state.historySearch.trim().toLowerCase();
+ let list = [...(car.history || [])].sort((a, b) => {
+ if (a.date !== b.date) return (b.date || '').localeCompare(a.date || '');
+ return (Number(b.mileage) || 0) - (Number(a.mileage) || 0);
+ });
+
+ if (state.historyCategory !== 'Все') {
+ list = list.filter(x => x.category === state.historyCategory);
+ }
+ if (q) {
+ list = list.filter(x =>
+ (x.title || '').toLowerCase().includes(q) ||
+ (x.notes || '').toLowerCase().includes(q) ||
+ (x.category || '').toLowerCase().includes(q)
+ );
+ }
+
+ const totalCost = list.reduce((s, x) => s + (Number(x.cost) || 0), 0);
+ document.getElementById('hist-stat-count').textContent = fmtNum(list.length);
+ document.getElementById('hist-stat-cost').textContent = fmtMoney(totalCost);
+
+ const listEl = document.getElementById('history-list');
+ if (!list.length) {
+ listEl.innerHTML = `
+ <div class="empty-box">
+ <strong>${q || state.historyCategory !== 'Все' ? 'Ничего не найдено' : 'История пуста'}</strong>
+ <p>${q || state.historyCategory !== 'Все' ? 'Попробуйте сбросить фильтр или изменить запрос.' : 'Здесь будут храниться все выполненные работы, замены масла и ОСАГО.'}</p>
+ </div>
+ `;
+ return;
+ }
+
+ listEl.innerHTML = list.map(h => `
+ <div class="item-card">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+ <div>
+ <span class="badge badge-gray" style="margin-bottom:6px;">${esc(h.category || 'Прочее')}</span>
+ <h3 class="item-title">${esc(h.title)}</h3>
+ </div>
+ ${h.cost ? `<strong class="tabular st-green" style="font-size:14px;white-space:nowrap;">${fmtMoney(h.cost)}</strong>` : ''}
+ </div>
+ <div class="item-meta tabular">
+ ${h.date ? `<span>${fmtDate(h.date)}</span>` : ''}
+ ${h.mileage ? `<span>• ${fmtNum(h.mileage)} км</span>` : ''}
+ </div>
+ ${h.notes ? `<div class="item-notes">${esc(h.notes)}</div>` : ''}
+ <div class="item-actions" style="justify-content:flex-end;">
+ <button type="button" class="btn-ghost" data-edit-hist="${h.id}">Изменить</button>
+ <button type="button" class="btn-ghost st-red" data-del-hist="${h.id}">Удалить</button>
+ </div>
+ </div>
+ `).join('');
+
+ listEl.querySelectorAll('[data-edit-hist]').forEach(b => b.addEventListener('click', () => openHistoryModal(b.dataset.editHist)));
+ listEl.querySelectorAll('[data-del-hist]').forEach(b => b.addEventListener('click', () => deleteHistoryConfirm(b.dataset.delHist)));
+ }
+
+ // -------------------- НАВИГАЦИЯ И МОДАЛКИ --------------------
+ function switchTab(tab) {
+ state.activeTab = tab;
+ document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tab));
+ document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+
+ function openModal(html) {
+ document.getElementById('modal-sheet').innerHTML = html;
+ document.getElementById('modal-backdrop').classList.add('open');
+ }
+
+ function closeModal() {
+ document.getElementById('modal-backdrop').classList.remove('open');
+ }
+
+ function openLightbox(src) {
+ document.getElementById('lightbox-img').src = src;
+ document.getElementById('lightbox').classList.add('open');
+ }
+
+ function closeLightbox() {
+ document.getElementById('lightbox').classList.remove('open');
+ }
+
+ function openConfirm(title, text, onOk) {
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${esc(title)}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <p style="font-size:13px;color:var(--text-muted);margin:0 0 16px;">${esc(text)}</p>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="c-no">Отмена</button>
+ <button type="button" class="btn btn-danger" id="c-yes">Удалить</button>
+ </div>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('c-no').onclick = closeModal;
+ document.getElementById('c-yes').onclick = () => { closeModal(); onOk(); };
+ }
+
+ // 1. Мой гараж + JSON экспорт/импорт
+ function openGarageModal() {
+ const active = getCar();
+ const carsHtml = state.cars.map(c => {
+ const isCur = c.id === active?.id;
+ return `
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:14px;border:1px solid ${isCur ? 'var(--blue)' : 'var(--border)'};background:${isCur ? 'var(--blue-bg)' : '#11141a'};">
+ <button type="button" data-pick-car="${c.id}" style="flex:1;text-align:left;min-width:0;">
+ <div style="font-size:14px;font-weight:700;color:${isCur ? '#60a5fa' : 'var(--text)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.name)}</div>
+ <div style="font-size:11px;color:var(--text-muted);" class="tabular">${c.year ? c.year + ' г. • ' : ''}${fmtNum(c.mileage)} км</div>
+ </button>
+ <div style="display:flex;gap:4px;">
+ <button type="button" class="btn-ghost" data-edit-car="${c.id}">Изм.</button>
+ ${state.cars.length > 1 ? `<button type="button" class="btn-ghost st-red" data-del-car="${c.id}">Уд.</button>` : ''}
+ </div>
+ </div>
+ `;
+ }).join('');
+
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Мой гараж</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <div class="list-stack" style="margin-bottom:14px;">${carsHtml}</div>
+ <button type="button" id="btn-new-car" class="btn btn-primary btn-full">+ Добавить автомобиль</button>
+
+ <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+ <div class="form-label">Резервная копия (JSON)</div>
+ <div class="form-row">
+ <button type="button" id="btn-export" class="btn btn-secondary btn-sm">Экспорт JSON</button>
+ <button type="button" id="btn-import" class="btn btn-secondary btn-sm">Импорт JSON</button>
+ <input type="file" id="input-import" accept="application/json" class="hidden" />
+ </div>
+ </div>
+ `);
+
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('btn-new-car').onclick = () => openCarFormModal(null);
+
+ document.querySelectorAll('[data-pick-car]').forEach(b => {
+ b.onclick = () => {
+ state.activeCarId = b.dataset.pickCar;
+ saveState();
+ renderAll();
+ closeModal();
+ };
+ });
+ document.querySelectorAll('[data-edit-car]').forEach(b => {
+ b.onclick = () => openCarFormModal(b.dataset.editCar);
+ });
+ document.querySelectorAll('[data-del-car]').forEach(b => {
+ b.onclick = () => {
+ const target = state.cars.find(x => x.id === b.dataset.delCar);
+ openConfirm(`Удалить «${target?.name || 'авто'}»?`, 'Вся история, планы и полисы этого авто будут удалены.', () => {
+ state.cars = state.cars.filter(x => x.id !== b.dataset.delCar);
+ if (state.activeCarId === b.dataset.delCar) state.activeCarId = state.cars[0]?.id || null;
+ saveState();
+ renderAll();
+ showToast('Автомобиль удален');
+ });
+ };
+ });
+
+ document.getElementById('btn-export').onclick = () => {
+ const filename = `auto-journal-${todayISO()}.json`;
+ const jsonStr = JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), cars: state.cars }, null, 2);
+ if (window.AndroidBridge && typeof window.AndroidBridge.saveJson === 'function') {
+ window.AndroidBridge.saveJson(filename, jsonStr);
+ return;
+ }
+ const blob = new Blob([jsonStr], { type: 'application/json' });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement('a');
+ a.href = url;
+ a.download = filename;
+ a.click();
+ URL.revokeObjectURL(url);
+ showToast('Резервная копия сохранена');
+ };
+
+ const impInput = document.getElementById('input-import');
+ document.getElementById('btn-import').onclick = () => impInput.click();
+ impInput.onchange = async (e) => {
+ const file = e.target.files[0];
+ if (!file) return;
+ try {
+ const parsed = JSON.parse(await file.text());
+ const cars = Array.isArray(parsed) ? parsed : parsed.cars;
+ if (!Array.isArray(cars) || !cars.length) throw new Error();
+ state.cars = cars;
+ state.activeCarId = cars[0].id || uid();
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Данные восстановлены');
+ } catch (err) {
+ showToast('Неверный формат JSON', true);
+ }
+ };
+ }
+
+ function openCarFormModal(carId) {
+ const ex = carId ? state.cars.find(c => c.id === carId) : null;
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${ex ? 'Редактировать авто' : 'Новый автомобиль'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-car">
+ <div class="form-group">
+ <label class="form-label">Марка и модель *</label>
+ <input class="input" id="f-car-name" required value="${esc(ex?.name || '')}" placeholder="Например: Kia Rio" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Год выпуска</label>
+ <input class="input" type="number" id="f-car-year" value="${ex?.year || ''}" placeholder="2021" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Пробег (км)</label>
+ <input class="input" type="number" id="f-car-km" required value="${ex ? ex.mileage : 0}" />
+ </div>
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-car').onsubmit = (e) => {
+ e.preventDefault();
+ const name = document.getElementById('f-car-name').value.trim();
+ const year = Number(document.getElementById('f-car-year').value) || null;
+ const km = Math.max(0, Number(document.getElementById('f-car-km').value) || 0);
+ if (!name) return;
+ if (ex) {
+ ex.name = name;
+ ex.year = year;
+ ex.mileage = km;
+ } else {
+ const nc = {
+ id: uid(),
+ name,
+ year,
+ mileage: km,
+ photo: '',
+ engineOil: { lastMileage: km, interval: 7500, brand: '' },
+ gearboxOil: { lastMileage: km, interval: 50000, brand: '' },
+ osago: null,
+ osagoArchive: [],
+ plans: [],
+ history: []
+ };
+ state.cars.push(nc);
+ state.activeCarId = nc.id;
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(ex ? 'Авто обновлено' : 'Автомобиль добавлен');
+ };
+ }
+
+ // 2. Ручной ввод пробега
+ function openMileageModal() {
+ const car = getCar();
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Текущий пробег</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-km">
+ <div class="form-group">
+ <label class="form-label">Укажите точный пробег (км)</label>
+ <input class="input tabular" style="font-size:22px;font-weight:800;" type="number" id="f-km-val" required value="${car.mileage}" />
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ const inp = document.getElementById('f-km-val');
+ inp.focus();
+ inp.select();
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-km').onsubmit = (e) => {
+ e.preventDefault();
+ car.mileage = Math.max(0, Number(inp.value) || 0);
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(`Пробег: ${fmtNum(car.mileage)} км`);
+ };
+ }
+
+ // 3. Настройки масла ДВС / КПП
+ function openOilConfigModal(type) {
+ const car = getCar();
+ const isEng = type === 'engine';
+ const oil = isEng ? car.engineOil : car.gearboxOil;
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${isEng ? 'Настройка: Масло ДВС' : 'Настройка: Масло КПП'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-oil-cfg">
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Прошлая замена (км)</label>
+ <input class="input tabular" type="number" id="oc-last" required value="${oil?.lastMileage || 0}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Интервал (км)</label>
+ <input class="input tabular" type="number" id="oc-int" required min="500" value="${oil?.interval || (isEng ? 7500 : 50000)}" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Марка и вязкость масла</label>
+ <input class="input" id="oc-brand" value="${esc(oil?.brand || '')}" placeholder="${isEng ? 'Например: Mobil 1 5W-30' : 'Например: Toyota ATF WS'}" />
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-oil-cfg').onsubmit = (e) => {
+ e.preventDefault();
+ const upd = {
+ lastMileage: Math.max(0, Number(document.getElementById('oc-last').value) || 0),
+ interval: Math.max(500, Number(document.getElementById('oc-int').value) || 7500),
+ brand: document.getElementById('oc-brand').value.trim()
+ };
+ if (isEng) car.engineOil = upd;
+ else car.gearboxOil = upd;
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Настройки масла сохранены');
+ };
+ }
+
+ // 4. Быстрая замена масла («Заменил»)
+ function openOilChangeModal(type) {
+ const car = getCar();
+ const isEng = type === 'engine';
+ const oil = isEng ? car.engineOil : car.gearboxOil;
+ const title = isEng ? 'Замена масла в двигателе (ДВС)' : 'Замена масла в коробке (КПП)';
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Зафиксировать замену</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">${title}. Запись автоматически добавится в Историю, а счетчик пересчитается.</p>
+ <form id="f-oil-done">
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Пробег замены (км)</label>
+ <input class="input tabular" type="number" id="od-km" required value="${car.mileage}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Стоимость (₽)</label>
+ <input class="input tabular" type="number" id="od-cost" placeholder="0" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Масло / фильтр / заметка</label>
+ <input class="input" id="od-note" value="${esc(oil?.brand || '')}" />
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-emerald">Заменил</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-oil-done').onsubmit = (e) => {
+ e.preventDefault();
+ const km = Math.max(0, Number(document.getElementById('od-km').value) || car.mileage);
+ const cost = Math.max(0, Number(document.getElementById('od-cost').value) || 0);
+ const note = document.getElementById('od-note').value.trim();
+ if (km > car.mileage) car.mileage = km;
+ if (isEng) {
+ car.engineOil.lastMileage = km;
+ if (note) car.engineOil.brand = note;
+ } else {
+ car.gearboxOil.lastMileage = km;
+ if (note) car.gearboxOil.brand = note;
+ }
+ car.history = car.history || [];
+ car.history.unshift({
+ id: uid(),
+ title,
+ date: todayISO(),
+ mileage: km,
+ cost,
+ category: 'ТО и масла',
+ notes: note
+ });
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Замена масла записана');
+ };
+ }
+
+ // 5. Редактирование / создание ОСАГО
+ function openOsagoModal(isRenew = false, prefill = null) {
+ const car = getCar();
+ const o = prefill || car.osago || {};
+ const defStart = o.startDate || todayISO();
+ const defEnd = o.endDate || addYearsISO(defStart, 1);
+
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${isRenew ? 'Новый полис ОСАГО' : 'Полис ОСАГО'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-osago">
+ <div class="form-group">
+ <label class="form-label">Серия и номер полиса</label>
+ <input class="input tabular" id="os-num" value="${esc(o.seriesNumber || '')}" placeholder="ХХХ 0123456789" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Страховая компания</label>
+ <input class="input" id="os-ins" value="${esc(o.insurer || '')}" placeholder="Т-Страхование" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Телефон</label>
+ <input class="input" id="os-phone" value="${esc(o.phone || '')}" placeholder="+7 (800) ..." />
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Дата начала *</label>
+ <input class="input" type="date" id="os-start" required value="${defStart}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Дата окончания *</label>
+ <input class="input" type="date" id="os-end" required value="${defEnd}" />
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Стоимость (₽)</label>
+ <input class="input tabular" type="number" id="os-cost" value="${o.cost || ''}" placeholder="0" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">КБМ</label>
+ <input class="input tabular" id="os-kbm" value="${esc(o.kbm || '')}" placeholder="0.68" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Тип полиса</label>
+ <select class="select" id="os-type">
+ <option value="Ограниченный" ${o.type !== 'Без ограничений' ? 'selected' : ''}>Ограниченный</option>
+ <option value="Без ограничений" ${o.type === 'Без ограничений' ? 'selected' : ''}>Без ограничений</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Заметки</label>
+ <textarea class="textarea" rows="2" id="os-notes" placeholder="Дополнительная информация...">${esc(o.notes || '')}</textarea>
+ </div>
+ ${isRenew ? `
+ <label class="checkbox-row">
+ <input type="checkbox" id="os-add-hist" checked />
+ <span>Добавить расход на новый полис в Историю</span>
+ </label>
+ ` : ''}
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-osago').onsubmit = (e) => {
+ e.preventDefault();
+ const newPolicy = {
+ seriesNumber: document.getElementById('os-num').value.trim(),
+ insurer: document.getElementById('os-ins').value.trim(),
+ phone: document.getElementById('os-phone').value.trim(),
+ startDate: document.getElementById('os-start').value,
+ endDate: document.getElementById('os-end').value,
+ cost: Math.max(0, Number(document.getElementById('os-cost').value) || 0),
+ kbm: document.getElementById('os-kbm').value.trim(),
+ type: document.getElementById('os-type').value,
+ notes: document.getElementById('os-notes').value.trim(),
+ photo: isRenew ? '' : (car.osago?.photo || '')
+ };
+
+ if (isRenew && car.osago && car.osago.endDate) {
+ car.osagoArchive = car.osagoArchive || [];
+ car.osagoArchive.unshift({
+ id: uid(),
+ seriesNumber: car.osago.seriesNumber,
+ insurer: car.osago.insurer,
+ startDate: car.osago.startDate,
+ endDate: car.osago.endDate,
+ cost: car.osago.cost,
+ kbm: car.osago.kbm,
+ type: car.osago.type
+ });
+ }
+
+ car.osago = newPolicy;
+
+ const addHistEl = document.getElementById('os-add-hist');
+ if (isRenew && addHistEl && addHistEl.checked) {
+ car.history = car.history || [];
+ car.history.unshift({
+ id: uid(),
+ title: 'Продление полиса ОСАГО',
+ date: newPolicy.startDate || todayISO(),
+ mileage: car.mileage,
+ cost: newPolicy.cost,
+ category: 'ОСАГО/Документы',
+ notes: `${newPolicy.insurer || 'ОСАГО'}${newPolicy.seriesNumber ? ', полис ' + newPolicy.seriesNumber : ''}`
+ });
+ }
+
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(isRenew ? 'Полис ОСАГО продлен' : 'Полис ОСАГО сохранен');
+ };
+ }
+
+ function openOsagoRenewModal() {
+ const car = getCar();
+ const old = car.osago || {};
+ const nextStart = old.endDate ? addDaysISO(old.endDate, 1) : todayISO();
+ const nextEnd = addYearsISO(nextStart, 1);
+ openOsagoModal(true, {
+ seriesNumber: '',
+ insurer: old.insurer || '',
+ phone: old.phone || '',
+ startDate: nextStart,
+ endDate: nextEnd,
+ cost: old.cost || '',
+ kbm: old.kbm || '',
+ type: old.type || 'Ограниченный',
+ notes: old.notes || ''
+ });
+ }
+
+ // 6. План ремонта
+ function openPlanModal(planId) {
+ const car = getCar();
+ const ex = planId ? (car.plans || []).find(p => p.id === planId) : null;
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${ex ? 'Редактировать план' : 'Новый план ремонта'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-plan">
+ <div class="form-group">
+ <label class="form-label">Название работы / запчасти *</label>
+ <input class="input" id="pl-title" required value="${esc(ex?.title || '')}" placeholder="Например: Замена свечей зажигания" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Приоритет</label>
+ <select class="select" id="pl-prio">
+ <option value="high" ${ex?.priority === 'high' ? 'selected' : ''}>Высокий</option>
+ <option value="medium" ${!ex || ex.priority === 'medium' ? 'selected' : ''}>Средний</option>
+ <option value="low" ${ex?.priority === 'low' ? 'selected' : ''}>Низкий</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Бюджет (₽)</label>
+ <input class="input tabular" type="number" id="pl-cost" value="${ex?.cost || ''}" placeholder="0" />
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Целевой пробег (км)</label>
+ <input class="input tabular" type="number" id="pl-km" value="${ex?.targetMileage || ''}" placeholder="${car.mileage + 5000}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Целевая дата</label>
+ <input class="input" type="date" id="pl-date" value="${ex?.targetDate || ''}" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Заметки и артикулы запчастей</label>
+ <textarea class="textarea" rows="2" id="pl-notes" placeholder="Артикулы, сервис, комментарии...">${esc(ex?.notes || '')}</textarea>
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-plan').onsubmit = (e) => {
+ e.preventDefault();
+ const data = {
+ id: ex ? ex.id : uid(),
+ title: document.getElementById('pl-title').value.trim(),
+ priority: document.getElementById('pl-prio').value,
+ cost: Math.max(0, Number(document.getElementById('pl-cost').value) || 0),
+ targetMileage: Number(document.getElementById('pl-km').value) || null,
+ targetDate: document.getElementById('pl-date').value || '',
+ notes: document.getElementById('pl-notes').value.trim()
+ };
+ if (!data.title) return;
+ car.plans = car.plans || [];
+ if (ex) {
+ const idx = car.plans.findIndex(x => x.id === ex.id);
+ if (idx >= 0) car.plans[idx] = data;
+ } else {
+ car.plans.push(data);
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(ex ? 'План обновлен' : 'Добавлено в план');
+ };
+ }
+
+ function deletePlanConfirm(planId) {
+ const car = getCar();
+ const p = (car.plans || []).find(x => x.id === planId);
+ openConfirm('Удалить задачу?', `Задача «${p?.title || ''}» будет удалена из плана.`, () => {
+ car.plans = (car.plans || []).filter(x => x.id !== planId);
+ saveState();
+ renderAll();
+ showToast('Задача удалена');
+ });
+ }
+
+ function openCompletePlanModal(planId) {
+ const car = getCar();
+ const p = (car.plans || []).find(x => x.id === planId);
+ if (!p) return;
+ const catOpts = HISTORY_CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Перенести в Историю</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-comp">
+ <div class="form-group">
+ <label class="form-label">Выполненная работа *</label>
+ <input class="input" id="cp-title" required value="${esc(p.title)}" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Дата</label>
+ <input class="input" type="date" id="cp-date" required value="${todayISO()}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Фактический пробег (км)</label>
+ <input class="input tabular" type="number" id="cp-km" required value="${car.mileage}" />
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Итоговая цена (₽)</label>
+ <input class="input tabular" type="number" id="cp-cost" value="${p.cost || ''}" placeholder="0" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Категория</label>
+ <select class="select" id="cp-cat">${catOpts}</select>
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Заметки</label>
+ <textarea class="textarea" rows="2" id="cp-notes">${esc(p.notes || '')}</textarea>
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-emerald">Выполнено</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-comp').onsubmit = (e) => {
+ e.preventDefault();
+ const km = Math.max(0, Number(document.getElementById('cp-km').value) || 0);
+ if (km > car.mileage) car.mileage = km;
+ car.history = car.history || [];
+ car.history.unshift({
+ id: uid(),
+ title: document.getElementById('cp-title').value.trim(),
+ date: document.getElementById('cp-date').value || todayISO(),
+ mileage: km,
+ cost: Math.max(0, Number(document.getElementById('cp-cost').value) || 0),
+ category: document.getElementById('cp-cat').value,
+ notes: document.getElementById('cp-notes').value.trim()
+ });
+ car.plans = (car.plans || []).filter(x => x.id !== planId);
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Перенесено в историю');
+ };
+ }
+
+ // 7. История ремонтов
+ function openHistoryModal(histId) {
+ const car = getCar();
+ const ex = histId ? (car.history || []).find(h => h.id === histId) : null;
+ const catOpts = HISTORY_CATEGORIES.map(c =>
+ `<option value="${esc(c)}" ${ex?.category === c ? 'selected' : ''}>${esc(c)}</option>`
+ ).join('');
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${ex ? 'Редактировать запись' : 'Новая запись в Историю'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-hist">
+ <div class="form-group">
+ <label class="form-label">Название работы *</label>
+ <input class="input" id="h-title" required value="${esc(ex?.title || '')}" placeholder="Например: Замена стойки стабилизатора" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Дата</label>
+ <input class="input" type="date" id="h-date" required value="${ex?.date || todayISO()}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Пробег (км)</label>
+ <input class="input tabular" type="number" id="h-km" required value="${ex ? ex.mileage : car.mileage}" />
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Сумма (₽)</label>
+ <input class="input tabular" type="number" id="h-cost" value="${ex?.cost || ''}" placeholder="0" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Категория</label>
+ <select class="select" id="h-cat">${catOpts}</select>
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Заметки и артикулы</label>
+ <textarea class="textarea" rows="2" id="h-notes" placeholder="Артикулы запчастей, СТО...">${esc(ex?.notes || '')}</textarea>
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-hist').onsubmit = (e) => {
+ e.preventDefault();
+ const data = {
+ id: ex ? ex.id : uid(),
+ title: document.getElementById('h-title').value.trim(),
+ date: document.getElementById('h-date').value || todayISO(),
+ mileage: Math.max(0, Number(document.getElementById('h-km').value) || 0),
+ cost: Math.max(0, Number(document.getElementById('h-cost').value) || 0),
+ category: document.getElementById('h-cat').value,
+ notes: document.getElementById('h-notes').value.trim()
+ };
+ if (!data.title) return;
+ car.history = car.history || [];
+ if (ex) {
+ const idx = car.history.findIndex(x => x.id === ex.id);
+ if (idx >= 0) car.history[idx] = data;
+ } else {
+ car.history.unshift(data);
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(ex ? 'Запись обновлена' : 'Запись добавлена');
+ };
+ }
+
+ function deleteHistoryConfirm(histId) {
+ const car = getCar();
+ const h = (car.history || []).find(x => x.id === histId);
+ openConfirm('Удалить запись?', `Запись «${h?.title || ''}» будет удалена из истории.`, () => {
+ car.history = (car.history || []).filter(x => x.id !== histId);
+ saveState();
+ renderAll();
+ showToast('Запись удалена');
+ });
+ }
+
+ // -------------------- СОБЫТИЯ --------------------
+ function initEvents() {
+ document.querySelectorAll('.nav-item').forEach(btn => {
+ btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+ });
+
+ document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+ if (e.target.id === 'modal-backdrop') closeModal();
+ });
+
+ document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+ document.getElementById('lightbox').addEventListener('click', (e) => {
+ if (e.target.id === 'lightbox') closeLightbox();
+ });
+
+ document.getElementById('btn-garage').addEventListener('click', openGarageModal);
+ document.getElementById('btn-garage-icon').addEventListener('click', openGarageModal);
+
+ // Быстрый пробег
+ document.querySelectorAll('[data-quick-km]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ const car = getCar();
+ const add = Number(btn.dataset.quickKm);
+ car.mileage = (Number(car.mileage) || 0) + add;
+ saveState();
+ renderAll();
+ showToast(`+${fmtNum(add)} км → ${fmtNum(car.mileage)} км`);
+ });
+ });
+
+ document.getElementById('btn-edit-mileage').addEventListener('click', openMileageModal);
+ document.getElementById('btn-edit-mileage-2').addEventListener('click', openMileageModal);
+
+ // Фото машины
+ const carPhotoInput = document.getElementById('input-car-photo');
+ document.getElementById('btn-upload-photo-empty').addEventListener('click', () => carPhotoInput.click());
+ document.getElementById('btn-change-photo').addEventListener('click', () => carPhotoInput.click());
+ carPhotoInput.addEventListener('change', async (e) => {
+ const file = e.target.files[0];
+ if (!file) return;
+ try {
+ const car = getCar();
+ car.photo = await compressImage(file, 800, 0.76);
+ saveState();
+ renderAll();
+ showToast('Фото автомобиля обновлено');
+ } catch (err) {
+ showToast('Не удалось загрузить фото', true);
+ } finally {
+ carPhotoInput.value = '';
+ }
+ });
+
+ // Фото ОСАГО
+ const osagoPhotoInput = document.getElementById('input-osago-photo');
+ osagoPhotoInput.addEventListener('change', async (e) => {
+ const file = e.target.files[0];
+ if (!file) return;
+ try {
+ const car = getCar();
+ if (!car.osago) return;
+ car.osago.photo = await compressImage(file, 1000, 0.78);
+ saveState();
+ renderAll();
+ showToast('Фото полиса ОСАГО сохранено');
+ } catch (err) {
+ showToast('Не удалось загрузить фото', true);
+ } finally {
+ osagoPhotoInput.value = '';
+ }
+ });
+
+ // План и История
+ document.getElementById('btn-all-plans').addEventListener('click', () => switchTab('plan'));
+ document.getElementById('btn-add-plan').addEventListener('click', () => openPlanModal(null));
+ document.getElementById('btn-add-history').addEventListener('click', () => openHistoryModal(null));
+
+ document.getElementById('hist-search').addEventListener('input', (e) => {
+ state.historySearch = e.target.value;
+ renderHistoryTab(getCar());
+ });
+ }
+
+ // Поддержка системной кнопки «Назад» в Android
+ window.__handleAndroidBack = function () {
+ const lb = document.getElementById('lightbox');
+ if (lb && lb.classList.contains('open')) {
+ closeLightbox();
+ return true;
+ }
+ const mb = document.getElementById('modal-backdrop');
+ if (mb && mb.classList.contains('open')) {
+ closeModal();
+ return true;
+ }
+ if (state.activeTab !== 'auto') {
+ switchTab('auto');
+ return true;
+ }
+ return false;
+ };
+
+ // Старт
+ loadState();
+ initEvents();
+ renderAll();
+ })();
+ </script>
+</body>
+</html>
