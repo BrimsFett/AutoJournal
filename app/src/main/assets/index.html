@@ -848,6 +848,168 @@
  }
 
  /* Нижняя навигация */
+ /* Каталог запчастей (в стиле Автодок) */
+ .cat-group {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ overflow: hidden;
+ }
+ .cat-head {
+ width: 100%;
+ padding: 13px 14px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ text-align: left;
+ background: var(--card);
+ transition: background 0.15s;
+ }
+ .cat-head:active {
+ background: var(--card-2);
+ }
+ .cat-head-left {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ min-width: 0;
+ flex: 1;
+ }
+ .cat-num {
+ width: 28px;
+ height: 28px;
+ border-radius: 9px;
+ background: var(--blue-bg);
+ color: #60a5fa;
+ font-size: 12px;
+ font-weight: 800;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .cat-title {
+ font-size: 14px;
+ font-weight: 700;
+ color: var(--text);
+ line-height: 1.25;
+ }
+ .cat-sub {
+ font-size: 11px;
+ color: var(--text-dim);
+ margin-top: 1px;
+ }
+ .cat-chev {
+ color: var(--text-dim);
+ transition: transform 0.18s ease;
+ flex-shrink: 0;
+ }
+ .cat-group.open .cat-chev {
+ transform: rotate(180deg);
+ color: #60a5fa;
+ }
+ .cat-body {
+ display: none;
+ flex-direction: column;
+ gap: 8px;
+ padding: 0 10px 12px;
+ border-top: 1px solid var(--border);
+ padding-top: 10px;
+ background: #11141a;
+ }
+ .cat-group.open .cat-body {
+ display: flex;
+ }
+ .cat-item {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 13px;
+ padding: 11px 12px;
+ display: flex;
+ flex-direction: column;
+ gap: 7px;
+ }
+ .cat-item-top {
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 8px;
+ }
+ .cat-item-name {
+ font-size: 13.5px;
+ font-weight: 700;
+ color: var(--text);
+ line-height: 1.3;
+ }
+ .cat-item-note {
+ font-size: 11.5px;
+ color: var(--text-muted);
+ line-height: 1.35;
+ }
+ .code-chips {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
+ .code-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 8px;
+ border-radius: 8px;
+ font-size: 11.5px;
+ font-weight: 700;
+ background: #11141a;
+ border: 1px solid var(--border-strong);
+ color: var(--text);
+ }
+ .code-chip:active {
+ transform: scale(0.96);
+ background: var(--card-2);
+ }
+ .code-chip-lbl {
+ font-size: 10px;
+ font-weight: 600;
+ color: var(--text-dim);
+ }
+ .code-chip-val {
+ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ letter-spacing: 0.03em;
+ color: #93c5fd;
+ }
+ .code-chip.custom {
+ background: var(--emerald-bg);
+ border-color: rgba(16, 185, 129, 0.35);
+ }
+ .code-chip.custom .code-chip-lbl {
+ color: var(--emerald);
+ }
+ .code-chip.custom .code-chip-val {
+ color: #6ee7b7;
+ }
+ .code-chip.vin-only {
+ background: rgba(154, 163, 178, 0.08);
+ border-color: var(--border);
+ color: var(--text-muted);
+ font-weight: 600;
+ }
+ .cat-item-actions {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+ padding-top: 6px;
+ border-top: 1px solid rgba(36, 42, 53, 0.7);
+ }
+ .cat-act-left, .cat-act-right {
+ display: flex;
+ align-items: center;
+ gap: 5px;
+ flex-wrap: wrap;
+ }
+
  .bottom-nav {
  position: fixed;
  bottom: 0;
@@ -860,10 +1022,10 @@
  backdrop-filter: blur(14px);
  -webkit-backdrop-filter: blur(14px);
  border-top: 1px solid var(--border);
- padding: 6px 8px calc(8px + var(--safe-bottom));
+ padding: 6px 6px calc(8px + var(--safe-bottom));
  display: grid;
- grid-template-columns: repeat(4, 1fr);
- gap: 4px;
+ grid-template-columns: repeat(5, 1fr);
+ gap: 2px;
  }
  .nav-item {
  display: flex;
@@ -871,10 +1033,10 @@
  align-items: center;
  justify-content: center;
  gap: 3px;
- padding: 6px 4px;
+ padding: 6px 2px;
  border-radius: 12px;
  color: var(--text-dim);
- font-size: 11px;
+ font-size: 10.5px;
  font-weight: 600;
  position: relative;
  transition: color 0.15s;
@@ -1168,6 +1330,26 @@
  </div>
  </section>
 
+ <!-- ==================== 2. КАТАЛОГ ЗАПЧАСТЕЙ ==================== -->
+ <section id="tab-catalog" class="tab-section">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+ <div>
+ <h1 class="section-title">Каталог запчастей</h1>
+ <p id="cat-subtitle" class="section-sub">Ford Kuga 1 • 2.5T AWD • Ксенон • Подогревы</p>
+ </div>
+ <button type="button" id="btn-add-cat-item" class="btn btn-primary btn-sm">+ Деталь</button>
+ </div>
+
+ <div class="search-wrap">
+ <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+ <input type="text" id="cat-search" class="input search-input" placeholder="Поиск детали или артикула (например: Haldex, D1S)..." />
+ </div>
+
+ <div id="cat-filters" class="filter-row"></div>
+
+ <div id="catalog-list" class="list-stack"></div>
+ </section>
+
  <!-- ==================== 2. ОСАГО ==================== -->
  <section id="tab-osago" class="tab-section">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
@@ -1238,13 +1420,22 @@
  <nav class="bottom-nav">
  <button type="button" class="nav-item active" data-tab="auto">
  <span class="nav-icon-wrap">
- <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
  <path d="M5 17h14a2 2 0 0 0 2-2v-3a2 2 0 0 0-1.1-1.8l-1.4-.7-1.6-3.2A2 2 0 0 0 15.1 5H8.9a2 2 0 0 0-1.8 1.1L5.5 9.5l-1.4.7A2 2 0 0 0 3 12v3a2 2 0 0 0 2 2Z"/>
  <circle cx="7.5" cy="17" r="1.5"/>
  <circle cx="16.5" cy="17" r="1.5"/>
  </svg>
  </span>
  <span>Авто</span>
+ </button>
+
+ <button type="button" class="nav-item" data-tab="catalog">
+ <span class="nav-icon-wrap">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+ </svg>
+ </span>
+ <span>Каталог</span>
  </button>
 
  <button type="button" class="nav-item" data-tab="osago">
@@ -1310,12 +1501,17 @@
  low: { label: 'Низкий', cls: 'badge-gray', weight: 2 }
  };
 
+ const KUGA1_CATALOG = [{"id":"to","num":1,"title":"ТО и расходники","sub":"Фильтры, свечи, щетки","items":[{"id":"to_oil_flt","name":"Масляный фильтр (картридж)","codes":[{"l":"Ford","v":"1421704"},{"l":"Volvo","v":"8692305"}],"note":"Картридж с уплотнительным кольцом для 2.5T (HYDB)"},{"id":"to_drain_washer","name":"Шайба сливной пробки поддона","codes":[{"l":"Volvo","v":"977751"}],"note":"Алюминиевая прокладка под сливную пробку, менять при каждой замене масла"},{"id":"to_air_flt","name":"Воздушный фильтр двигателя","codes":[{"l":"Ford","v":"1418712"},{"l":"Volvo","v":"30637444"},{"l":"Bosch","v":"1457433583"}],"note":"Рекомендуемая замена каждые 10–15 тыс. км"},{"id":"to_cabin_flt","name":"Салонный фильтр (угольный)","codes":[{"l":"Ford","v":"1315687"},{"l":"Mann","v":"CUK 2559"}],"note":"Расположен за педалью газа; брать угольный"},{"id":"to_sparks","name":"Свечи зажигания (иридиевые, 5 шт.)","codes":[{"l":"Ford","v":"1583231"},{"l":"Volvo","v":"30751806"}],"note":"5 цилиндров; комплект Volvo 30751806 часто выгоднее поштучных Ford"},{"id":"to_wipers_f","name":"Щетки стеклоочистителя передние","codes":[],"note":"Размеры 600 мм (водитель) + 400 мм (пассажир), крепление Pinch Tab (боковая кнопка)"},{"id":"to_wiper_r","name":"Щетка стеклоочистителя задняя","codes":[],"note":"Длина 330–340 мм, пластиковый каркас"},{"id":"to_fuel_mesh","name":"Сетка топливного насоса (в баке)","codes":[],"note":"Отдельного магистрального топливного фильтра на 2.5T нет — стоит сетка в колбе бензонасоса"}]},{"id":"fluids","num":2,"title":"Масла и технические жидкости","sub":"ДВС, КПП, Haldex, ЭГУР, ОЖ","items":[{"id":"fl_engine","name":"Масло моторное ДВС (~5,8 л)","codes":[],"note":"Вязкость 5W-30 / 0W-30, допуск ACEA A5/B5 (WSS-M2C913-C/D). Заправочный объем ~5,8 л"},{"id":"fl_atf","name":"Масло АКПП Aisin AW55-51SN","codes":[{"l":"Volvo 4л","v":"1161640"},{"l":"Volvo 1л","v":"1161540"}],"note":"Допуск JWS 3309 / Toyota Type T-IV. Частичная замена ~4 л, полная ~8–12 л"},{"id":"fl_mtf","name":"Масло МКПП Getrag M66 (если механика)","codes":[],"note":"75W-90, допуск Ford WSS-M2C200-D2 (~2,0 л)"},{"id":"fl_haldex","name":"Масло муфты полного привода Haldex 4","codes":[{"l":"Ford","v":"1524498"},{"l":"Volvo","v":"31325136"}],"note":"Объем ~0,75–0,85 л (хватает 1 л). Менять раз в 30–40 тыс. км вместе с фильтром"},{"id":"fl_diff","name":"Масло угловой передачи и заднего редуктора","codes":[],"note":"Синтетика 75W-90 API GL-5 (~0,75 л угловая + ~0,7 л задний редуктор)"},{"id":"fl_ps","name":"Жидкость ЭГУР (зеленая)","codes":[{"l":"Volvo","v":"30741424"}],"note":"Допуск WSS-M2C204-A2 / Pentosin CHF 11S (~1 л)"},{"id":"fl_coolant","name":"Антифриз (G12 / G12+)","codes":[],"note":"Допуск Ford WSS-M97B44-D (оранжевый/красный), полный объем ~7–8 л"},{"id":"fl_brake","name":"Тормозная жидкость DOT 4 LV (Class 6)","codes":[],"note":"Низковязкая для систем ABS/ESP, ~1 л на полную прокачку раз в 2 года"}]},{"id":"engine","num":3,"title":"Двигатель 2.5T (HYDB)","sub":"ГРМ, ВКГ, ремни, опоры, турбина","items":[{"id":"eng_grm","name":"Комплект ГРМ (ремень + 2 ролика)","codes":[{"l":"Ford","v":"1388493"},{"l":"Volvo","v":"30758261"}],"note":"Рекомендуемый интервал замены — 80–90 тыс. км или 5 лет"},{"id":"eng_grm_pump","name":"Комплект ГРМ с помпой (в сборе)","codes":[{"l":"INA","v":"530046730"},{"l":"Graf","v":"KP1019-2"}],"note":"Удобный полный набор: ремень, ролики и водяной насос"},{"id":"eng_pump","name":"Водяной насос (помпа) отдельно","codes":[{"l":"Volvo","v":"30751700"}],"note":"Обязательно с прокладкой"},{"id":"eng_cam_seals","name":"Сальники распредвалов передние (2 шт.)","codes":[{"l":"Volvo","v":"9458309"}],"note":"Рекомендуется менять профилактически при замене ГРМ"},{"id":"eng_crank_seal","name":"Сальник коленвала передний","codes":[{"l":"Volvo","v":"6842273"}],"note":"Проверять на запотевание при снятии ГРМ"},{"id":"eng_pcv","name":"Маслоотделитель (корпус фильтра ВКГ)","codes":[{"l":"Ford","v":"1781598"}],"note":"Болячка 2.5T: при разрыве мембраны появляется свист и повышенное давление картерных газов"},{"id":"eng_tensioner","name":"Натяжитель приводного ремня генератора","codes":[{"l":"Ford","v":"1540603"}],"note":"Менять в сборе при люфте или перекосе ролика"},{"id":"eng_belt_gen","name":"Ремень приводной генератора","codes":[],"note":"Поликлиновой ремень, длину уточнять по VIN / дате выпуска"},{"id":"eng_belt_ac","name":"Ремень компрессора кондиционера","codes":[],"note":"Эластичный ремень (Stretch Fit), сверять по VIN"},{"id":"eng_mount_r","name":"Опора двигателя правая (гидроопора)","codes":[],"note":"Чаще всего проседает первой — появляется вибрация на кузов на ХХ"},{"id":"eng_mount_low","name":"Опора двигателя нижняя («гитара»)","codes":[],"note":"Реактивная тяга подрамника, зависит от типа КПП — сверять по VIN"},{"id":"eng_mount_l","name":"Опора КПП левая (под аккумулятором)","codes":[],"note":"Зависит от типа КПП — сверять по VIN"},{"id":"eng_n75","name":"Клапан управления турбиной (соленоид N75)","codes":[{"l":"Volvo","v":"30670449"}],"note":"Частая причина недодува или плавающих оборотов под нагрузкой (оригинал Pierburg)"},{"id":"eng_bypass","name":"Байпасный (перепускной) клапан турбины","codes":[],"note":"Проверять целостность резиновой мембраны при потере тяги"},{"id":"eng_gaskets","name":"Прокладки впускного / выпускного коллекторов","codes":[],"note":"Также проверять шпильки выпускного коллектора 2.5T"},{"id":"eng_intercooler","name":"Патрубки наддува и интеркулера","codes":[],"note":"Проверять на микротрещины, запотевание маслом и ослабшие хомуты"}]},{"id":"awd","num":4,"title":"Трансмиссия и полный привод (AWD)","sub":"Haldex 4, угловая, редуктор, приводы","items":[{"id":"awd_haldex_flt","name":"Фильтр муфты Haldex 4","codes":[{"l":"Ford","v":"1673828"},{"l":"Volvo","v":"31325173"}],"note":"Идет с пластиковой проставкой и уплотнительными кольцами крышки"},{"id":"awd_haldex_pump","name":"Насос подкачки муфты Haldex 4","codes":[],"note":"При отказе полного привода сначала проверяют сетку, щетки и ток насоса"},{"id":"awd_dem","name":"Блок управления муфтой Haldex (DEM)","codes":[],"note":"Установлен на редукторе; беречь от коррозии и попадания влаги в разъем"},{"id":"awd_angle_seals","name":"Сальники угловой передачи (раздатки)","codes":[],"note":"Типичное место запотевания по выходу правого привода — сверять по VIN"},{"id":"awd_diff_seals","name":"Сальники заднего редуктора","codes":[],"note":"Левый, правый (приводов) и сальник хвостовика — сверять по VIN"},{"id":"awd_shaft_r","name":"Привод передний правый / внутренний трипод","codes":[],"note":"Износ внутреннего ШРУС дает вибрацию при разгоне на 60–90 км/ч"},{"id":"awd_carrier_brg","name":"Подвесной подшипник правого привода","codes":[],"note":"Проверять на гул и люфт при обслуживании привода"},{"id":"awd_shaft_l","name":"Привод передний левый и пыльники ШРУС","codes":[],"note":"Наружные и внутренние пыльники подбирать по VIN"},{"id":"awd_cardan","name":"Карданный вал (подвесной подшипник, ШРУС)","codes":[],"note":"Сверять по VIN; отдельно подбираются подвесной и пыльники"}]},{"id":"brakes","num":5,"title":"Тормозная система","sub":"Колодки, диски, суппорты, ABS","items":[{"id":"brk_pads_f","name":"Колодки тормозные передние","codes":[{"l":"Ford","v":"1753844"},{"l":"ATE","v":"13.0460-7193.2"},{"l":"TRW","v":"GDB1583"}],"note":"Старые OEM-замены Ford: 1321517, 1712024"},{"id":"brk_disc_f","name":"Диск тормозной передний (300 мм)","codes":[{"l":"Ford","v":"1520297"}],"note":"Вентилируемый, диаметр 300 мм (менять парой)"},{"id":"brk_pads_r","name":"Колодки тормозные задние","codes":[{"l":"Ford","v":"2039739"},{"l":"Ford","v":"1917249"}],"note":"При замене вкручивать поршень суппорта специнструментом"},{"id":"brk_disc_r","name":"Диск тормозной задний (302×11 мм)","codes":[{"l":"TRW","v":"DF4766"}],"note":"Не вентилируемый 302×11 мм, перед заказом сверить по VIN"},{"id":"brk_caliper_kit_f","name":"Ремкомплект переднего суппорта","codes":[],"note":"Пыльник поршня + манжета (проверять диаметр поршня 57 мм)"},{"id":"brk_pins","name":"Направляющие суппортов (перед / зад) и пыльники","codes":[],"note":"Смазывать специальной смазкой для направляющих (не медной!)"},{"id":"brk_hose_f","name":"Тормозные шланги передние (лев / прав)","codes":[],"note":"Осматривать на трещины и грыжи при каждой смене колес"},{"id":"brk_hose_r","name":"Тормозные шланги задние (лев / прав)","codes":[],"note":"Сверять по VIN"},{"id":"brk_abs","name":"Датчики ABS (передние / задние)","codes":[],"note":"При ошибке ABS/ESP сначала проверять проводку и магнитное кольцо ступицы"}]},{"id":"suspension","num":6,"title":"Подвеска и рулевое управление","sub":"Рычаги, ступицы, стойки, рейка","items":[{"id":"sus_link_f","name":"Стойка стабилизатора передняя","codes":[{"l":"Ford","v":"1686594"}],"note":"Левая и правая одинаковые"},{"id":"sus_bush_f","name":"Втулки переднего стабилизатора","codes":[],"note":"Обязательно уточнять диаметр прутка стабилизатора по VIN"},{"id":"sus_shock_f","name":"Амортизатор передний (левый / правый)","codes":[],"note":"Левый и правый разные; для 2.5T усиленные под тяжелый мотор"},{"id":"sus_mount_f","name":"Опоры, опорные подшипники и пыльники передних стоек","codes":[],"note":"Менять комплектом при замене передних амортизаторов"},{"id":"sus_arm_f","name":"Рычаг передний нижний (левый / правый)","codes":[],"note":"Отдельно перепрессовываются задние гидросайлентблоки и шаровые опоры"},{"id":"sus_hub_f","name":"Ступица передняя (подшипник в сборе)","codes":[],"note":"Левая = правая, с магнитным кольцом ABS (менять на прессе)"},{"id":"sus_link_r","name":"Стойка стабилизатора задняя","codes":[{"l":"Ford","v":"1502681"},{"l":"Ford","v":"1783320"}],"note":"Также OEM 1425853; левая и правая одинаковые"},{"id":"sus_bush_r","name":"Втулки заднего стабилизатора","codes":[],"note":"Сверять диаметр по VIN"},{"id":"sus_hub_r","name":"Ступица задняя 4WD (в сборе с подшипником)","codes":[{"l":"Ford","v":"1769848"},{"l":"Ford","v":"1570736"}],"note":"Для полноприводной версии AWD, левая = правая"},{"id":"sus_trailing_r","name":"Сайлентблоки задних продольных рычагов («ушастые»)","codes":[],"note":"Частая причина стука и гуляния кормы на платформе C1"},{"id":"sus_arms_r","name":"Задние рычаги («серпы», развальные, косточки) + болты","codes":[],"note":"Развальные эксцентриковые болты часто закисают — брать сразу новые с гайками"},{"id":"sus_shock_r","name":"Амортизатор задний + опора + пыльник/отбойник","codes":[],"note":"Левый = правый, сверять по VIN"},{"id":"sus_steering","name":"Рулевые тяги, наконечники и пыльники рейки","codes":[],"note":"Левый и правый наконечники разные; после замены делать сход-развал"}]},{"id":"cooling","num":7,"title":"Система охлаждения и климат","sub":"Термостат, бачок, радиаторы, печка","items":[{"id":"cl_thermostat","name":"Термостат с корпусом в сборе (2.5T)","codes":[{"l":"Volvo","v":"31293698"}],"note":"На 2.5T идет единым узлом с корпусом, перед заказом сверить по VIN"},{"id":"cl_tank","name":"Расширительный бачок ОЖ","codes":[{"l":"Ford","v":"1425193"}],"note":"Типичная возрастная болячка Kuga 1 — микротрещины пластика снизу"},{"id":"cl_tank_cap","name":"Крышка расширительного бачка","codes":[],"note":"Менять вместе с бачком — заклинивший клапан рвет бачок и патрубки"},{"id":"cl_rad_main","name":"Радиатор охлаждения основной (2.5T)","codes":[],"note":"Сверять по VIN (АКПП/МКПП, наличие теплообменника)"},{"id":"cl_rad_ac","name":"Радиатор кондиционера (конденсор)","codes":[],"note":"Часто страдает от реагентов и камней; менять с уплотнительными кольцами"},{"id":"cl_heater_core","name":"Радиатор отопителя (печки) + колечки","codes":[],"note":"При слабом прогреве салона или запотевании проверять колечки и забитость"},{"id":"cl_blower","name":"Моторчик отопителя (печки) и резистор","codes":[],"note":"Свист на малых оборотах — износ втулок моторчика"},{"id":"cl_actuators","name":"Приводы (актуаторы) заслонок климат-контроля","codes":[],"note":"При утечках воздуха/неправильном распределении потоков проверять тяги и уплотнения заслонок"},{"id":"cl_temp_sensor","name":"Датчик температуры ОЖ (ДТОЖ)","codes":[],"note":"Установлен на корпусе термостата"}]},{"id":"electric","num":8,"title":"Электрика, зажигание и ксенон","sub":"Штатный ксенон D1S, катушки, датчики, АКБ","items":[{"id":"el_coil","name":"Катушка зажигания (индивидуальная, 5 шт.)","codes":[{"l":"Bosch","v":"0221604010"},{"l":"Volvo","v":"30713417"}],"note":"При пропусках зажигания проверять наконечник и свечу в проблемном цилиндре"},{"id":"el_maf","name":"Датчик массового расхода воздуха (ДМРВ / MAF)","codes":[],"note":"Оригинал Bosch; не мыть агрессивными очистителями карбюратора"},{"id":"el_map","name":"Датчик давления наддува и температуры (MAP)","codes":[],"note":"Установлен на выходе интеркулера / впускном патрубке"},{"id":"el_lambda","name":"Лямбда-зонд верхний (до кат.) / нижний","codes":[],"note":"Датчики разные — уточнять позицию и длину жгута по VIN"},{"id":"el_battery","name":"Аккумулятор (АКБ, низкий корпус)","codes":[],"note":"Низкий корпус 175 мм (278×175×175), обратная полярность, 60–75 А·ч"},{"id":"el_alt","name":"Генератор (обгонная муфта, регулятор, щетки)","codes":[],"note":"Проверять обгонную муфту при постороннем шелесте со стороны ремня"},{"id":"el_xenon_bulb","name":"Лампа штатного ксенона (ближний свет)","codes":[],"note":"Цоколь D1S, 35W, штатная температура 4300K (Osram Xenarc / Philips). Менять парой"},{"id":"el_xenon_ballast","name":"Блок розжига (балласт) штатного ксенона","codes":[],"note":"Крепится снизу фары; беречь от попадания влаги при запотевании фары"},{"id":"el_xenon_level","name":"Датчик положения кузова (автокорректор фар)","codes":[],"note":"Передний и задний датчики с тягами на рычагах подвески (штатный ксенон)"},{"id":"el_washer","name":"Форсунка и крышка омывателя фары (лев / прав)","codes":[],"note":"Обязательны для штатного ксенона; зимой беречь от примерзания крышек"},{"id":"el_fog_bulbs","name":"Лампы ПТФ, дальнего света и габаритов","codes":[],"note":"ПТФ: H11 (55W) • Габариты/подсветка: W5W (T10) • Поворотники: PY21W"},{"id":"el_fan_ctrl","name":"Блок управления вентилятором охлаждения","codes":[],"note":"Стоит на диффузоре радиатора; проверять фишку на окисление"}]},{"id":"body","num":9,"title":"Кузов, остекление и подогревы","sub":"Обогрев лобового и сидений, замки, упоры","items":[{"id":"bd_windshield","name":"Лобовое стекло с обогревом (Quickclear)","codes":[],"note":"Полный нитевой электрообогрев; при подборе по VIN учитывать датчик дождя/света"},{"id":"bd_ws_trim","name":"Молдинги и уплотнители лобового стекла","codes":[],"note":"Часто требуются новые клипсы/молдинги при замене стекла"},{"id":"bd_seat_heat_mat","name":"Нагревательный элемент (мат) подогрева сиденья","codes":[],"note":"Подушка и спинка отдельно; частая причина отказа — обрыв провода у боковины"},{"id":"bd_seat_heat_btn","name":"Регулятор / кнопка и блок подогрева сидений","codes":[],"note":"5-ступенчатые колесики на центральной консоли"},{"id":"bd_mirror_glass","name":"Зеркальный элемент с обогревом (лев / прав)","codes":[],"note":"Асферический с обогревом, сверять по VIN"},{"id":"bd_trunk_struts","name":"Газовые упоры (амортизаторы) крышки багажника","codes":[],"note":"Менять парой (левый и правый одинаковые)"},{"id":"bd_glass_struts","name":"Газовые упоры открывающегося стекла багажника","codes":[],"note":"Отдельные маленькие упоры на подъемное стекло пятой двери"},{"id":"bd_hood_lock","name":"Замок капота (личинка / тяга / замок)","codes":[],"note":"Слабое место платформы C1 — регулярно смазывать механизм"},{"id":"bd_trunk_btn","name":"Кнопка открытия багажника и замок пятой двери","codes":[],"note":"Болячка — попадание влаги в микрик кнопки крышки багажника"}]}];
+
  let state = {
  cars: [],
  activeCarId: null,
  activeTab: 'auto',
  historySearch: '',
- historyCategory: 'Все'
+ historyCategory: 'Все',
+ catalogSearch: '',
+ catalogFilter: 'Все',
+ openCatalogGroups: { to: true }
  };
 
  // -------------------- УТИЛИТЫ --------------------
@@ -1636,6 +1832,7 @@
  if (!car) return;
  renderHeader(car);
  renderAutoTab(car);
+ renderCatalogTab(car);
  renderOsagoTab(car);
  renderPlanTab(car);
  renderHistoryTab(car);
@@ -1849,6 +2046,10 @@
  </button>
  </div>
  <div class="vin-hint">С артикулом откроет сразу цены. Если поле пустое — скопирует VIN и откроет подбор запчастей.</div>
+ <button type="button" id="btn-open-catalog-from-home" class="btn btn-secondary btn-sm btn-full" style="margin-top:10px;justify-content:space-between;">
+ <span>Справочник запчастей Kuga 1 (9 разделов)</span>
+ <span style="color:#60a5fa;">Открыть →</span>
+ </button>
  `;
 
  document.getElementById('btn-edit-vin').addEventListener('click', openVinModal);
@@ -1866,6 +2067,9 @@
  });
  document.getElementById('btn-search-drom').addEventListener('click', () => {
  searchOnDrom(queryInput.value, car);
+ });
+ document.getElementById('btn-open-catalog-from-home').addEventListener('click', () => {
+ switchTab('catalog');
  });
  }
 
@@ -1919,6 +2123,340 @@
  copyText(o.seriesNumber, 'Номер полиса скопирован');
  });
  }
+ }
+
+ function getCatalogItemsForGroup(car, group) {
+ const customMap = car.catalogCustom || {};
+ const added = (car.catalogAdded || []).filter(x => x.groupId === group.id);
+ const builtIn = group.items.map(item => {
+ const ov = customMap[item.id] || {};
+ return {
+ ...item,
+ isCustomItem: false,
+ customCode: ov.code || '',
+ customNote: ov.note || ''
+ };
+ });
+ const extra = added.map(item => ({
+ id: item.id,
+ name: item.name,
+ codes: [],
+ note: item.note || '',
+ isCustomItem: true,
+ groupId: item.groupId,
+ customCode: item.code || '',
+ customNote: ''
+ }));
+ return [...builtIn, ...extra];
+ }
+
+ function getPrimaryPartCode(item) {
+ if (item.customCode && item.customCode.trim()) return item.customCode.trim();
+ if (item.codes && item.codes.length > 0) return item.codes[0].v;
+ return '';
+ }
+
+ function renderCatalogTab(car) {
+ const filtersEl = document.getElementById('cat-filters');
+ const filterOpts = ['Все', 'С артикулом', 'По VIN', 'Мои номера'];
+ filtersEl.innerHTML = filterOpts.map(f => `
+ <button type="button" class="filter-chip ${state.catalogFilter === f ? 'active' : ''}" data-cat-flt="${esc(f)}">${esc(f)}</button>
+ `).join('');
+ filtersEl.querySelectorAll('[data-cat-flt]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ state.catalogFilter = btn.dataset.catFlt;
+ renderCatalogTab(car);
+ });
+ });
+
+ const q = (state.catalogSearch || '').trim().toLowerCase();
+ const listEl = document.getElementById('catalog-list');
+ let totalMatched = 0;
+
+ const groupsHtml = KUGA1_CATALOG.map(group => {
+ let items = getCatalogItemsForGroup(car, group);
+
+ if (state.catalogFilter === 'С артикулом') {
+ items = items.filter(it => !!getPrimaryPartCode(it));
+ } else if (state.catalogFilter === 'По VIN') {
+ items = items.filter(it => !getPrimaryPartCode(it));
+ } else if (state.catalogFilter === 'Мои номера') {
+ items = items.filter(it => !!(it.customCode && it.customCode.trim()) || it.isCustomItem);
+ }
+
+ if (q) {
+ items = items.filter(it => {
+ const codesStr = (it.codes || []).map(c => `${c.l} ${c.v}`).join(' ').toLowerCase();
+ return (
+ (it.name || '').toLowerCase().includes(q) ||
+ (it.note || '').toLowerCase().includes(q) ||
+ (it.customNote || '').toLowerCase().includes(q) ||
+ (it.customCode || '').toLowerCase().includes(q) ||
+ codesStr.includes(q) ||
+ group.title.toLowerCase().includes(q)
+ );
+ });
+ }
+
+ if (!items.length && (q || state.catalogFilter !== 'Все')) return '';
+ totalMatched += items.length;
+
+ const isOpen = q ? true : (state.catalogFilter !== 'Все' ? true : !!state.openCatalogGroups[group.id]);
+ const savedCnt = items.filter(it => !!(it.customCode && it.customCode.trim())).length;
+
+ const itemsHtml = items.map(it => {
+ const primaryCode = getPrimaryPartCode(it);
+ const chips = [];
+ if (it.customCode) {
+ chips.push(`
+ <button type="button" class="code-chip custom" data-cat-copy="${esc(it.customCode)}" title="Нажмите, чтобы скопировать">
+ <span class="code-chip-lbl">Мой</span>
+ <span class="code-chip-val">${esc(it.customCode)}</span>
+ </button>
+ `);
+ }
+ (it.codes || []).forEach(c => {
+ chips.push(`
+ <button type="button" class="code-chip" data-cat-copy="${esc(c.v)}" title="Нажмите, чтобы скопировать">
+ <span class="code-chip-lbl">${esc(c.l)}</span>
+ <span class="code-chip-val">${esc(c.v)}</span>
+ </button>
+ `);
+ });
+ if (!chips.length) {
+ chips.push(`<span class="code-chip vin-only">Подбор по VIN</span>`);
+ }
+
+ const noteText = it.customNote ? `${it.customNote}${it.note ? ' • ' + it.note : ''}` : it.note;
+
+ return `
+ <div class="cat-item">
+ <div class="cat-item-top">
+ <div class="cat-item-name">${esc(it.name)}</div>
+ </div>
+ ${noteText ? `<div class="cat-item-note">${esc(noteText)}</div>` : ''}
+ <div class="code-chips">${chips.join('')}</div>
+ <div class="cat-item-actions">
+ <div class="cat-act-left">
+ <button type="button" class="part-mini-btn ad" data-cat-ad="${esc(primaryCode)}" data-cat-name="${esc(it.name)}">Автодок</button>
+ <button type="button" class="part-mini-btn dr" data-cat-dr="${esc(primaryCode)}" data-cat-name="${esc(it.name)}">Дром</button>
+ <button type="button" class="part-mini-btn" data-cat-plan="${esc(it.id)}" data-cat-gid="${esc(group.id)}">+ В план</button>
+ </div>
+ <div class="cat-act-right">
+ <button type="button" class="part-mini-btn" data-cat-edit="${esc(it.id)}" data-cat-gid="${esc(group.id)}">${it.customCode || it.isCustomItem ? 'Изм.' : '+ Свой арт.'}</button>
+ </div>
+ </div>
+ </div>
+ `;
+ }).join('');
+
+ return `
+ <div class="cat-group ${isOpen ? 'open' : ''}" data-cat-group="${esc(group.id)}">
+ <button type="button" class="cat-head" data-cat-toggle="${esc(group.id)}">
+ <div class="cat-head-left">
+ <span class="cat-num tabular">${group.num}</span>
+ <div style="min-width:0;">
+ <div class="cat-title">${esc(group.title)}</div>
+ <div class="cat-sub">${esc(group.sub)}</div>
+ </div>
+ </div>
+ <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+ ${savedCnt ? `<span class="badge badge-green tabular">${savedCnt}</span>` : ''}
+ <span class="badge badge-gray tabular">${items.length}</span>
+ <svg class="cat-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+ </div>
+ </button>
+ <div class="cat-body">
+ ${itemsHtml}
+ <button type="button" class="btn btn-secondary btn-sm btn-full" data-cat-add-in="${esc(group.id)}" style="margin-top:2px;">+ Добавить деталь в раздел</button>
+ </div>
+ </div>
+ `;
+ }).filter(Boolean).join('');
+
+ if (!groupsHtml) {
+ listEl.innerHTML = `
+ <div class="empty-box">
+ <strong>Ничего не найдено</strong>
+ <p>Попробуйте изменить запрос, сбросить фильтр или добавьте свою деталь кнопкой «+ Деталь».</p>
+ </div>
+ `;
+ return;
+ }
+
+ listEl.innerHTML = groupsHtml;
+
+ // Раскрытие/сворачивание разделов
+ listEl.querySelectorAll('[data-cat-toggle]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ const gid = btn.dataset.catToggle;
+ state.openCatalogGroups[gid] = !state.openCatalogGroups[gid];
+ const box = btn.closest('.cat-group');
+ if (box) box.classList.toggle('open', !!state.openCatalogGroups[gid]);
+ });
+ });
+
+ // Копирование по тапу на чип с артикулом
+ listEl.querySelectorAll('[data-cat-copy]').forEach(btn => {
+ btn.addEventListener('click', () => copyText(btn.dataset.catCopy, `Артикул ${btn.dataset.catCopy} скопирован`));
+ });
+
+ // Поиск на Автодоке
+ listEl.querySelectorAll('[data-cat-ad]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ const code = btn.dataset.catAd;
+ if (code) {
+ searchOnAutodoc(code, car.vin);
+ } else {
+ searchOnAutodoc('', car.vin);
+ }
+ });
+ });
+
+ // Поиск на Дроме
+ listEl.querySelectorAll('[data-cat-dr]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ const code = btn.dataset.catDr;
+ const name = btn.dataset.catName;
+ if (code) {
+ searchOnDrom(code, car);
+ } else {
+ const cleanName = name.replace(/\([^)]*\)/g, '').trim();
+ const dromCar = { ...car, name: car.name && /kuga/i.test(car.name) ? car.name : 'Ford Kuga 1 2.5' };
+ searchOnDrom(cleanName, dromCar);
+ }
+ });
+ });
+
+ // Добавить в План ремонта
+ listEl.querySelectorAll('[data-cat-plan]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ const gid = btn.dataset.catGid;
+ const itemId = btn.dataset.catPlan;
+ const grp = KUGA1_CATALOG.find(g => g.id === gid);
+ if (!grp) return;
+ const item = getCatalogItemsForGroup(car, grp).find(i => i.id === itemId);
+ if (!item) return;
+ const primary = getPrimaryPartCode(item);
+ const altCodes = (item.codes || []).map(c => `${c.l}: ${c.v}`).join(', ');
+ const noteParts = [];
+ if (item.customNote) noteParts.push(item.customNote);
+ if (item.note) noteParts.push(item.note);
+ if (altCodes && altCodes !== primary) noteParts.push(`Артикулы: ${altCodes}`);
+ openPlanModal(null, {
+ title: item.name,
+ partNumber: primary,
+ notes: noteParts.join('\n')
+ });
+ });
+ });
+
+ // Задать свой артикул / редактировать деталь
+ listEl.querySelectorAll('[data-cat-edit]').forEach(btn => {
+ btn.addEventListener('click', () => openCatalogItemModal(btn.dataset.catGid, btn.dataset.catEdit));
+ });
+
+ // Добавить новую деталь в раздел
+ listEl.querySelectorAll('[data-cat-add-in]').forEach(btn => {
+ btn.addEventListener('click', () => openCatalogItemModal(btn.dataset.catAddIn, null));
+ });
+ }
+
+ function openCatalogItemModal(groupId, itemId) {
+ const car = getCar();
+ const group = KUGA1_CATALOG.find(g => g.id === groupId) || KUGA1_CATALOG[0];
+ const allItems = getCatalogItemsForGroup(car, group);
+ const existing = itemId ? allItems.find(i => i.id === itemId) : null;
+ const isBuiltIn = existing && !existing.isCustomItem;
+ const isCustomEdit = existing && existing.isCustomItem;
+
+ const groupOpts = KUGA1_CATALOG.map(g =>
+ `<option value="${esc(g.id)}" ${g.id === group.id ? 'selected' : ''}>${g.num}. ${esc(g.title)}</option>`
+ ).join('');
+
+ const refCodesHtml = isBuiltIn && existing.codes && existing.codes.length
+ ? `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;">Справочные номера: ${existing.codes.map(c => `<strong>${esc(c.l)} ${esc(c.v)}</strong>`).join(' • ')}</div>`
+ : '';
+
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${isBuiltIn ? 'Свой артикул' : (isCustomEdit ? 'Редактировать деталь' : 'Новая деталь в каталог')}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-cat-item">
+ ${isBuiltIn ? `
+ <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${esc(existing.name)}</div>
+ ${refCodesHtml}
+ ` : `
+ <div class="form-group">
+ <label class="form-label">Раздел каталога</label>
+ <select class="select" id="ci-group">${groupOpts}</select>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Название запчасти *</label>
+ <input class="input" id="ci-name" required value="${esc(existing?.name || '')}" placeholder="Например: Сальник привода правый" />
+ </div>
+ `}
+ <div class="form-group">
+ <label class="form-label">${isBuiltIn ? 'Ваш проверенный артикул (по VIN / аналог)' : 'Артикул (OEM или аналог)'}</label>
+ <input class="input vin-code" id="ci-code" value="${esc(existing?.customCode || '')}" placeholder="Например: 1421704 или Lemforder ..." />
+ </div>
+ <div class="form-group">
+ <label class="form-label">${isBuiltIn ? 'Личная заметка (бренд, особенности)' : 'Заметка / спецификация'}</label>
+ <textarea class="textarea" rows="2" id="ci-note" placeholder="Например: Брал INA, встал идеально...">${esc(isBuiltIn ? (existing.customNote || '') : (existing?.note || ''))}</textarea>
+ </div>
+ <div class="form-actions">
+ ${isCustomEdit ? `<button type="button" class="btn btn-danger-soft" id="ci-del">Удалить</button>` : `<button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>`}
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+
+ document.getElementById('m-close').onclick = closeModal;
+ const cancelBtn = document.getElementById('f-cancel');
+ if (cancelBtn) cancelBtn.onclick = closeModal;
+
+ const delBtn = document.getElementById('ci-del');
+ if (delBtn) {
+ delBtn.onclick = () => {
+ car.catalogAdded = (car.catalogAdded || []).filter(x => x.id !== existing.id);
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Деталь удалена из каталога');
+ };
+ }
+
+ document.getElementById('f-cat-item').onsubmit = (e) => {
+ e.preventDefault();
+ const code = document.getElementById('ci-code').value.trim().toUpperCase();
+ const note = document.getElementById('ci-note').value.trim();
+
+ if (isBuiltIn) {
+ car.catalogCustom = car.catalogCustom || {};
+ if (!code && !note) {
+ delete car.catalogCustom[existing.id];
+ } else {
+ car.catalogCustom[existing.id] = { code, note };
+ }
+ } else {
+ const name = document.getElementById('ci-name').value.trim();
+ const targetGid = document.getElementById('ci-group').value;
+ if (!name) return;
+ car.catalogAdded = car.catalogAdded || [];
+ if (isCustomEdit) {
+ const idx = car.catalogAdded.findIndex(x => x.id === existing.id);
+ if (idx >= 0) car.catalogAdded[idx] = { id: existing.id, groupId: targetGid, name, code, note };
+ } else {
+ car.catalogAdded.push({ id: uid(), groupId: targetGid, name, code, note });
+ }
+ state.openCatalogGroups[targetGid] = true;
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(isBuiltIn ? 'Свой артикул сохранен' : (isCustomEdit ? 'Деталь обновлена' : 'Деталь добавлена в каталог'));
+ };
  }
 
  function renderOsagoTab(car) {
@@ -2780,9 +3318,10 @@
  }
 
  // 6. План ремонта
- function openPlanModal(planId) {
+ function openPlanModal(planId, prefill = null) {
  const car = getCar();
  const ex = planId ? (car.plans || []).find(p => p.id === planId) : null;
+ const src = ex || prefill || {};
  openModal(`
  <div class="modal-head">
  <h2 class="modal-title">${ex ? 'Редактировать план' : 'Новый план ремонта'}</h2>
@@ -2791,7 +3330,7 @@
  <form id="f-plan">
  <div class="form-group">
  <label class="form-label">Название работы / запчасти *</label>
- <input class="input" id="pl-title" required value="${esc(ex?.title || '')}" placeholder="Например: Замена свечей зажигания" />
+ <input class="input" id="pl-title" required value="${esc(src.title || '')}" placeholder="Например: Замена свечей зажигания" />
  </div>
  <div class="form-row">
  <div class="form-group">
@@ -2819,11 +3358,11 @@
  </div>
  <div class="form-group">
  <label class="form-label">Артикул запчасти (для быстрого поиска цен)</label>
- <input class="input vin-code" id="pl-part" value="${esc(ex?.partNumber || '')}" placeholder="Например: 1712985 или SN135" />
+ <input class="input vin-code" id="pl-part" value="${esc(src.partNumber || '')}" placeholder="Например: 1421704 или 1753844" />
  </div>
  <div class="form-group">
  <label class="form-label">Заметки</label>
- <textarea class="textarea" rows="2" id="pl-notes" placeholder="Сервис, доп. запчасти, комментарии...">${esc(ex?.notes || '')}</textarea>
+ <textarea class="textarea" rows="2" id="pl-notes" placeholder="Сервис, доп. запчасти, комментарии...">${esc(src.notes || '')}</textarea>
  </div>
  <div class="form-actions">
  <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
@@ -3116,6 +3655,15 @@
  document.getElementById('hist-search').addEventListener('input', (e) => {
  state.historySearch = e.target.value;
  renderHistoryTab(getCar());
+ });
+
+ document.getElementById('cat-search').addEventListener('input', (e) => {
+ state.catalogSearch = e.target.value;
+ renderCatalogTab(getCar());
+ });
+
+ document.getElementById('btn-add-cat-item').addEventListener('click', () => {
+ openCatalogItemModal('to', null);
  });
  }
 
