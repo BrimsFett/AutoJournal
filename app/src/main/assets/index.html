@@ -1010,6 +1010,253 @@
  flex-wrap: wrap;
  }
 
+ /* Сворачиваемые блоки на главной (Доп. регламенты и Шины) */
+ .collapse-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ overflow: hidden;
+ }
+ .collapse-head {
+ width: 100%;
+ padding: 13px 14px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ text-align: left;
+ background: var(--card);
+ transition: background 0.15s;
+ }
+ .collapse-head:active {
+ background: var(--card-2);
+ }
+ .collapse-left {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ min-width: 0;
+ flex: 1;
+ }
+ .collapse-icon {
+ width: 32px;
+ height: 32px;
+ border-radius: 10px;
+ background: var(--card-2);
+ border: 1px solid var(--border);
+ color: #60a5fa;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .collapse-title {
+ font-size: 14px;
+ font-weight: 700;
+ color: var(--text);
+ line-height: 1.2;
+ }
+ .collapse-sub {
+ font-size: 11px;
+ color: var(--text-muted);
+ margin-top: 2px;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .collapse-right {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ flex-shrink: 0;
+ }
+ .collapse-chev {
+ color: var(--text-dim);
+ transition: transform 0.18s ease;
+ }
+ .collapse-card.open .collapse-chev {
+ transform: rotate(180deg);
+ color: #60a5fa;
+ }
+ .collapse-body {
+ display: none;
+ flex-direction: column;
+ gap: 10px;
+ padding: 12px;
+ border-top: 1px solid var(--border);
+ background: #11141a;
+ }
+ .collapse-card.open .collapse-body {
+ display: flex;
+ }
+
+ /* Карточки доп. регламентов */
+ .svc-item {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 11px 12px;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+ .svc-top {
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 8px;
+ }
+ .svc-meta-grid {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ font-size: 11.5px;
+ color: var(--text-muted);
+ }
+
+ /* Шины */
+ .tire-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 8px;
+ }
+ .tire-box {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 11px;
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .tire-box.active-set {
+ border-color: rgba(59, 130, 246, 0.55);
+ background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, var(--card) 100%);
+ }
+ .tire-km {
+ font-size: 17px;
+ font-weight: 800;
+ letter-spacing: -0.02em;
+ }
+ .tire-spec {
+ font-size: 11px;
+ color: var(--text-muted);
+ line-height: 1.35;
+ }
+
+ /* Вкладка СТО */
+ .sto-quick-bar {
+ display: flex;
+ gap: 8px;
+ align-items: center;
+ }
+ .sto-item {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ padding: 12px 13px;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+ .sto-item.done {
+ opacity: 0.65;
+ }
+ .sto-row {
+ display: flex;
+ align-items: flex-start;
+ gap: 10px;
+ }
+ .sto-check {
+ width: 22px;
+ height: 22px;
+ border-radius: 7px;
+ border: 2px solid var(--border-strong);
+ background: #11141a;
+ color: #07130e;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ margin-top: 1px;
+ font-size: 13px;
+ font-weight: 800;
+ }
+ .sto-check.checked {
+ background: var(--emerald);
+ border-color: var(--emerald);
+ }
+ .sto-item.done .item-title {
+ text-decoration: line-through;
+ color: var(--text-muted);
+ }
+
+ /* Разбивка статистики по годам и категориям */
+ .stat-bar-list {
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+ .stat-bar-row {
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
+ }
+ .stat-bar-row.clickable {
+ cursor: pointer;
+ padding: 4px 6px;
+ border-radius: 9px;
+ margin: -4px -6px;
+ }
+ .stat-bar-row.clickable:active {
+ background: var(--card-2);
+ }
+ .stat-bar-head {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ font-size: 12px;
+ }
+
+ /* Переключатели настроек */
+ .setting-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ background: #11141a;
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 10px 12px;
+ }
+ .toggle-pill {
+ width: 44px;
+ height: 25px;
+ border-radius: 999px;
+ background: var(--border-strong);
+ position: relative;
+ transition: background 0.18s;
+ flex-shrink: 0;
+ }
+ .toggle-pill::after {
+ content: '';
+ position: absolute;
+ top: 3px;
+ left: 3px;
+ width: 19px;
+ height: 19px;
+ border-radius: 50%;
+ background: #fff;
+ transition: transform 0.18s;
+ }
+ .toggle-pill.on {
+ background: var(--blue);
+ }
+ .toggle-pill.on::after {
+ transform: translateX(19px);
+ }
+
  .bottom-nav {
  position: fixed;
  bottom: 0;
@@ -1018,14 +1265,14 @@
  width: 100%;
  max-width: 480px;
  z-index: 25;
- background: rgba(14, 16, 20, 0.94);
+ background: rgba(14, 16, 20, 0.95);
  backdrop-filter: blur(14px);
  -webkit-backdrop-filter: blur(14px);
  border-top: 1px solid var(--border);
- padding: 6px 6px calc(8px + var(--safe-bottom));
+ padding: 6px 4px calc(8px + var(--safe-bottom));
  display: grid;
- grid-template-columns: repeat(5, 1fr);
- gap: 2px;
+ grid-template-columns: repeat(6, 1fr);
+ gap: 1px;
  }
  .nav-item {
  display: flex;
@@ -1033,10 +1280,10 @@
  align-items: center;
  justify-content: center;
  gap: 3px;
- padding: 6px 2px;
- border-radius: 12px;
+ padding: 6px 1px;
+ border-radius: 11px;
  color: var(--text-dim);
- font-size: 10.5px;
+ font-size: 10px;
  font-weight: 600;
  position: relative;
  transition: color 0.15s;
@@ -1314,6 +1561,12 @@
  <div id="oil-card-gearbox" class="oil-card"></div>
  </div>
 
+ <!-- Скрытый (сворачиваемый) блок дополнительных регламентов -->
+ <div id="home-extra-widget" class="collapse-card"></div>
+
+ <!-- Скрытый (сворачиваемый) блок сезонных шин -->
+ <div id="home-tires-widget" class="collapse-card"></div>
+
  <!-- Виджет VIN и подбора запчастей -->
  <div id="home-vin-widget" class="card"></div>
 
@@ -1332,12 +1585,15 @@
 
  <!-- ==================== 2. КАТАЛОГ ЗАПЧАСТЕЙ ==================== -->
  <section id="tab-catalog" class="tab-section">
- <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
- <div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+ <div style="min-width:0;flex:1;">
  <h1 class="section-title">Каталог запчастей</h1>
- <p id="cat-subtitle" class="section-sub">Ford Kuga 1 • 2.5T AWD • Ксенон • Подогревы</p>
+ <p id="cat-subtitle" class="section-sub">Ford Kuga 1 • 2.5T AWD</p>
  </div>
+ <div style="display:flex;gap:6px;flex-shrink:0;">
+ <button type="button" id="btn-cat-preset" class="btn btn-secondary btn-sm">Шаблон</button>
  <button type="button" id="btn-add-cat-item" class="btn btn-primary btn-sm">+ Деталь</button>
+ </div>
  </div>
 
  <div class="search-wrap">
@@ -1350,7 +1606,36 @@
  <div id="catalog-list" class="list-stack"></div>
  </section>
 
- <!-- ==================== 2. ОСАГО ==================== -->
+ <!-- ==================== 3. ЗАМЕТКИ ДЛЯ СТО ==================== -->
+ <section id="tab-sto" class="tab-section">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+ <div>
+ <h1 class="section-title">Заметки для СТО</h1>
+ <p id="sto-summary" class="section-sub">Симптомы и список на диагностику</p>
+ </div>
+ <div style="display:flex;gap:6px;">
+ <button type="button" id="btn-sto-copy" class="btn btn-secondary btn-sm" title="Скопировать список для мастера">Мастеру</button>
+ <button type="button" id="btn-sto-add" class="btn btn-primary btn-sm">+ Заметка</button>
+ </div>
+ </div>
+
+ <form id="sto-quick-form" class="sto-quick-bar">
+ <input type="text" id="sto-quick-input" class="input" placeholder="Быстро записать симптом (стук, скрип, течь)..." />
+ <button type="submit" class="btn btn-primary" style="padding:11px 14px;flex-shrink:0;">+</button>
+ </form>
+
+ <div id="sto-active-list" class="list-stack"></div>
+
+ <div id="sto-done-wrap" class="hidden" style="margin-top:4px;">
+ <div class="card-header" style="margin-bottom:8px;">
+ <strong style="font-size:13px;color:var(--text-muted);">Проверено / решено</strong>
+ <button type="button" id="btn-sto-clear-done" class="btn-ghost st-red" style="padding:3px 6px;">Очистить</button>
+ </div>
+ <div id="sto-done-list" class="list-stack"></div>
+ </div>
+ </section>
+
+ <!-- ==================== 4. ОСАГО ==================== -->
  <section id="tab-osago" class="tab-section">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
  <div>
@@ -1394,16 +1679,20 @@
  <button type="button" id="btn-add-history" class="btn btn-primary btn-sm">+ Запись</button>
  </div>
 
+ <div id="hist-years" class="filter-row"></div>
+
  <div class="stats-grid">
  <div class="stat-card">
- <div class="stat-label">Всего записей</div>
+ <div id="hist-stat-count-lbl" class="stat-label">Записей</div>
  <div id="hist-stat-count" class="stat-val tabular">0</div>
  </div>
  <div class="stat-card">
- <div class="stat-label">Общие затраты</div>
+ <div id="hist-stat-cost-lbl" class="stat-label">Затраты</div>
  <div id="hist-stat-cost" class="stat-val tabular st-green">0 ₽</div>
  </div>
  </div>
+
+ <div id="hist-breakdown-card" class="card hidden" style="padding:12px 14px;"></div>
 
  <div class="search-wrap">
  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -1431,11 +1720,23 @@
 
  <button type="button" class="nav-item" data-tab="catalog">
  <span class="nav-icon-wrap">
- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
  </svg>
  </span>
  <span>Каталог</span>
+ </button>
+
+ <button type="button" class="nav-item" data-tab="sto">
+ <span class="nav-icon-wrap">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+ <rect x="9" y="3" width="6" height="4" rx="1"/>
+ <path d="M9 12h6M9 16h4"/>
+ </svg>
+ <span id="badge-sto" class="nav-badge">0</span>
+ </span>
+ <span>СТО</span>
  </button>
 
  <button type="button" class="nav-item" data-tab="osago">
@@ -1503,15 +1804,30 @@
 
  const KUGA1_CATALOG = [{"id":"to","num":1,"title":"ТО и расходники","sub":"Фильтры, свечи, щетки","items":[{"id":"to_oil_flt","name":"Масляный фильтр (картридж)","codes":[{"l":"Ford","v":"1421704"},{"l":"Volvo","v":"8692305"}],"note":"Картридж с уплотнительным кольцом для 2.5T (HYDB)"},{"id":"to_drain_washer","name":"Шайба сливной пробки поддона","codes":[{"l":"Volvo","v":"977751"}],"note":"Алюминиевая прокладка под сливную пробку, менять при каждой замене масла"},{"id":"to_air_flt","name":"Воздушный фильтр двигателя","codes":[{"l":"Ford","v":"1418712"},{"l":"Volvo","v":"30637444"},{"l":"Bosch","v":"1457433583"}],"note":"Рекомендуемая замена каждые 10–15 тыс. км"},{"id":"to_cabin_flt","name":"Салонный фильтр (угольный)","codes":[{"l":"Ford","v":"1315687"},{"l":"Mann","v":"CUK 2559"}],"note":"Расположен за педалью газа; брать угольный"},{"id":"to_sparks","name":"Свечи зажигания (иридиевые, 5 шт.)","codes":[{"l":"Ford","v":"1583231"},{"l":"Volvo","v":"30751806"}],"note":"5 цилиндров; комплект Volvo 30751806 часто выгоднее поштучных Ford"},{"id":"to_wipers_f","name":"Щетки стеклоочистителя передние","codes":[],"note":"Размеры 600 мм (водитель) + 400 мм (пассажир), крепление Pinch Tab (боковая кнопка)"},{"id":"to_wiper_r","name":"Щетка стеклоочистителя задняя","codes":[],"note":"Длина 330–340 мм, пластиковый каркас"},{"id":"to_fuel_mesh","name":"Сетка топливного насоса (в баке)","codes":[],"note":"Отдельного магистрального топливного фильтра на 2.5T нет — стоит сетка в колбе бензонасоса"}]},{"id":"fluids","num":2,"title":"Масла и технические жидкости","sub":"ДВС, КПП, Haldex, ЭГУР, ОЖ","items":[{"id":"fl_engine","name":"Масло моторное ДВС (~5,8 л)","codes":[],"note":"Вязкость 5W-30 / 0W-30, допуск ACEA A5/B5 (WSS-M2C913-C/D). Заправочный объем ~5,8 л"},{"id":"fl_atf","name":"Масло АКПП Aisin AW55-51SN","codes":[{"l":"Volvo 4л","v":"1161640"},{"l":"Volvo 1л","v":"1161540"}],"note":"Допуск JWS 3309 / Toyota Type T-IV. Частичная замена ~4 л, полная ~8–12 л"},{"id":"fl_mtf","name":"Масло МКПП Getrag M66 (если механика)","codes":[],"note":"75W-90, допуск Ford WSS-M2C200-D2 (~2,0 л)"},{"id":"fl_haldex","name":"Масло муфты полного привода Haldex 4","codes":[{"l":"Ford","v":"1524498"},{"l":"Volvo","v":"31325136"}],"note":"Объем ~0,75–0,85 л (хватает 1 л). Менять раз в 30–40 тыс. км вместе с фильтром"},{"id":"fl_diff","name":"Масло угловой передачи и заднего редуктора","codes":[],"note":"Синтетика 75W-90 API GL-5 (~0,75 л угловая + ~0,7 л задний редуктор)"},{"id":"fl_ps","name":"Жидкость ЭГУР (зеленая)","codes":[{"l":"Volvo","v":"30741424"}],"note":"Допуск WSS-M2C204-A2 / Pentosin CHF 11S (~1 л)"},{"id":"fl_coolant","name":"Антифриз (G12 / G12+)","codes":[],"note":"Допуск Ford WSS-M97B44-D (оранжевый/красный), полный объем ~7–8 л"},{"id":"fl_brake","name":"Тормозная жидкость DOT 4 LV (Class 6)","codes":[],"note":"Низковязкая для систем ABS/ESP, ~1 л на полную прокачку раз в 2 года"}]},{"id":"engine","num":3,"title":"Двигатель 2.5T (HYDB)","sub":"ГРМ, ВКГ, ремни, опоры, турбина","items":[{"id":"eng_grm","name":"Комплект ГРМ (ремень + 2 ролика)","codes":[{"l":"Ford","v":"1388493"},{"l":"Volvo","v":"30758261"}],"note":"Рекомендуемый интервал замены — 80–90 тыс. км или 5 лет"},{"id":"eng_grm_pump","name":"Комплект ГРМ с помпой (в сборе)","codes":[{"l":"INA","v":"530046730"},{"l":"Graf","v":"KP1019-2"}],"note":"Удобный полный набор: ремень, ролики и водяной насос"},{"id":"eng_pump","name":"Водяной насос (помпа) отдельно","codes":[{"l":"Volvo","v":"30751700"}],"note":"Обязательно с прокладкой"},{"id":"eng_cam_seals","name":"Сальники распредвалов передние (2 шт.)","codes":[{"l":"Volvo","v":"9458309"}],"note":"Рекомендуется менять профилактически при замене ГРМ"},{"id":"eng_crank_seal","name":"Сальник коленвала передний","codes":[{"l":"Volvo","v":"6842273"}],"note":"Проверять на запотевание при снятии ГРМ"},{"id":"eng_pcv","name":"Маслоотделитель (корпус фильтра ВКГ)","codes":[{"l":"Ford","v":"1781598"}],"note":"Болячка 2.5T: при разрыве мембраны появляется свист и повышенное давление картерных газов"},{"id":"eng_tensioner","name":"Натяжитель приводного ремня генератора","codes":[{"l":"Ford","v":"1540603"}],"note":"Менять в сборе при люфте или перекосе ролика"},{"id":"eng_belt_gen","name":"Ремень приводной генератора","codes":[],"note":"Поликлиновой ремень, длину уточнять по VIN / дате выпуска"},{"id":"eng_belt_ac","name":"Ремень компрессора кондиционера","codes":[],"note":"Эластичный ремень (Stretch Fit), сверять по VIN"},{"id":"eng_mount_r","name":"Опора двигателя правая (гидроопора)","codes":[],"note":"Чаще всего проседает первой — появляется вибрация на кузов на ХХ"},{"id":"eng_mount_low","name":"Опора двигателя нижняя («гитара»)","codes":[],"note":"Реактивная тяга подрамника, зависит от типа КПП — сверять по VIN"},{"id":"eng_mount_l","name":"Опора КПП левая (под аккумулятором)","codes":[],"note":"Зависит от типа КПП — сверять по VIN"},{"id":"eng_n75","name":"Клапан управления турбиной (соленоид N75)","codes":[{"l":"Volvo","v":"30670449"}],"note":"Частая причина недодува или плавающих оборотов под нагрузкой (оригинал Pierburg)"},{"id":"eng_bypass","name":"Байпасный (перепускной) клапан турбины","codes":[],"note":"Проверять целостность резиновой мембраны при потере тяги"},{"id":"eng_gaskets","name":"Прокладки впускного / выпускного коллекторов","codes":[],"note":"Также проверять шпильки выпускного коллектора 2.5T"},{"id":"eng_intercooler","name":"Патрубки наддува и интеркулера","codes":[],"note":"Проверять на микротрещины, запотевание маслом и ослабшие хомуты"}]},{"id":"awd","num":4,"title":"Трансмиссия и полный привод (AWD)","sub":"Haldex 4, угловая, редуктор, приводы","items":[{"id":"awd_haldex_flt","name":"Фильтр муфты Haldex 4","codes":[{"l":"Ford","v":"1673828"},{"l":"Volvo","v":"31325173"}],"note":"Идет с пластиковой проставкой и уплотнительными кольцами крышки"},{"id":"awd_haldex_pump","name":"Насос подкачки муфты Haldex 4","codes":[],"note":"При отказе полного привода сначала проверяют сетку, щетки и ток насоса"},{"id":"awd_dem","name":"Блок управления муфтой Haldex (DEM)","codes":[],"note":"Установлен на редукторе; беречь от коррозии и попадания влаги в разъем"},{"id":"awd_angle_seals","name":"Сальники угловой передачи (раздатки)","codes":[],"note":"Типичное место запотевания по выходу правого привода — сверять по VIN"},{"id":"awd_diff_seals","name":"Сальники заднего редуктора","codes":[],"note":"Левый, правый (приводов) и сальник хвостовика — сверять по VIN"},{"id":"awd_shaft_r","name":"Привод передний правый / внутренний трипод","codes":[],"note":"Износ внутреннего ШРУС дает вибрацию при разгоне на 60–90 км/ч"},{"id":"awd_carrier_brg","name":"Подвесной подшипник правого привода","codes":[],"note":"Проверять на гул и люфт при обслуживании привода"},{"id":"awd_shaft_l","name":"Привод передний левый и пыльники ШРУС","codes":[],"note":"Наружные и внутренние пыльники подбирать по VIN"},{"id":"awd_cardan","name":"Карданный вал (подвесной подшипник, ШРУС)","codes":[],"note":"Сверять по VIN; отдельно подбираются подвесной и пыльники"}]},{"id":"brakes","num":5,"title":"Тормозная система","sub":"Колодки, диски, суппорты, ABS","items":[{"id":"brk_pads_f","name":"Колодки тормозные передние","codes":[{"l":"Ford","v":"1753844"},{"l":"ATE","v":"13.0460-7193.2"},{"l":"TRW","v":"GDB1583"}],"note":"Старые OEM-замены Ford: 1321517, 1712024"},{"id":"brk_disc_f","name":"Диск тормозной передний (300 мм)","codes":[{"l":"Ford","v":"1520297"}],"note":"Вентилируемый, диаметр 300 мм (менять парой)"},{"id":"brk_pads_r","name":"Колодки тормозные задние","codes":[{"l":"Ford","v":"2039739"},{"l":"Ford","v":"1917249"}],"note":"При замене вкручивать поршень суппорта специнструментом"},{"id":"brk_disc_r","name":"Диск тормозной задний (302×11 мм)","codes":[{"l":"TRW","v":"DF4766"}],"note":"Не вентилируемый 302×11 мм, перед заказом сверить по VIN"},{"id":"brk_caliper_kit_f","name":"Ремкомплект переднего суппорта","codes":[],"note":"Пыльник поршня + манжета (проверять диаметр поршня 57 мм)"},{"id":"brk_pins","name":"Направляющие суппортов (перед / зад) и пыльники","codes":[],"note":"Смазывать специальной смазкой для направляющих (не медной!)"},{"id":"brk_hose_f","name":"Тормозные шланги передние (лев / прав)","codes":[],"note":"Осматривать на трещины и грыжи при каждой смене колес"},{"id":"brk_hose_r","name":"Тормозные шланги задние (лев / прав)","codes":[],"note":"Сверять по VIN"},{"id":"brk_abs","name":"Датчики ABS (передние / задние)","codes":[],"note":"При ошибке ABS/ESP сначала проверять проводку и магнитное кольцо ступицы"}]},{"id":"suspension","num":6,"title":"Подвеска и рулевое управление","sub":"Рычаги, ступицы, стойки, рейка","items":[{"id":"sus_link_f","name":"Стойка стабилизатора передняя","codes":[{"l":"Ford","v":"1686594"}],"note":"Левая и правая одинаковые"},{"id":"sus_bush_f","name":"Втулки переднего стабилизатора","codes":[],"note":"Обязательно уточнять диаметр прутка стабилизатора по VIN"},{"id":"sus_shock_f","name":"Амортизатор передний (левый / правый)","codes":[],"note":"Левый и правый разные; для 2.5T усиленные под тяжелый мотор"},{"id":"sus_mount_f","name":"Опоры, опорные подшипники и пыльники передних стоек","codes":[],"note":"Менять комплектом при замене передних амортизаторов"},{"id":"sus_arm_f","name":"Рычаг передний нижний (левый / правый)","codes":[],"note":"Отдельно перепрессовываются задние гидросайлентблоки и шаровые опоры"},{"id":"sus_hub_f","name":"Ступица передняя (подшипник в сборе)","codes":[],"note":"Левая = правая, с магнитным кольцом ABS (менять на прессе)"},{"id":"sus_link_r","name":"Стойка стабилизатора задняя","codes":[{"l":"Ford","v":"1502681"},{"l":"Ford","v":"1783320"}],"note":"Также OEM 1425853; левая и правая одинаковые"},{"id":"sus_bush_r","name":"Втулки заднего стабилизатора","codes":[],"note":"Сверять диаметр по VIN"},{"id":"sus_hub_r","name":"Ступица задняя 4WD (в сборе с подшипником)","codes":[{"l":"Ford","v":"1769848"},{"l":"Ford","v":"1570736"}],"note":"Для полноприводной версии AWD, левая = правая"},{"id":"sus_trailing_r","name":"Сайлентблоки задних продольных рычагов («ушастые»)","codes":[],"note":"Частая причина стука и гуляния кормы на платформе C1"},{"id":"sus_arms_r","name":"Задние рычаги («серпы», развальные, косточки) + болты","codes":[],"note":"Развальные эксцентриковые болты часто закисают — брать сразу новые с гайками"},{"id":"sus_shock_r","name":"Амортизатор задний + опора + пыльник/отбойник","codes":[],"note":"Левый = правый, сверять по VIN"},{"id":"sus_steering","name":"Рулевые тяги, наконечники и пыльники рейки","codes":[],"note":"Левый и правый наконечники разные; после замены делать сход-развал"}]},{"id":"cooling","num":7,"title":"Система охлаждения и климат","sub":"Термостат, бачок, радиаторы, печка","items":[{"id":"cl_thermostat","name":"Термостат с корпусом в сборе (2.5T)","codes":[{"l":"Volvo","v":"31293698"}],"note":"На 2.5T идет единым узлом с корпусом, перед заказом сверить по VIN"},{"id":"cl_tank","name":"Расширительный бачок ОЖ","codes":[{"l":"Ford","v":"1425193"}],"note":"Типичная возрастная болячка Kuga 1 — микротрещины пластика снизу"},{"id":"cl_tank_cap","name":"Крышка расширительного бачка","codes":[],"note":"Менять вместе с бачком — заклинивший клапан рвет бачок и патрубки"},{"id":"cl_rad_main","name":"Радиатор охлаждения основной (2.5T)","codes":[],"note":"Сверять по VIN (АКПП/МКПП, наличие теплообменника)"},{"id":"cl_rad_ac","name":"Радиатор кондиционера (конденсор)","codes":[],"note":"Часто страдает от реагентов и камней; менять с уплотнительными кольцами"},{"id":"cl_heater_core","name":"Радиатор отопителя (печки) + колечки","codes":[],"note":"При слабом прогреве салона или запотевании проверять колечки и забитость"},{"id":"cl_blower","name":"Моторчик отопителя (печки) и резистор","codes":[],"note":"Свист на малых оборотах — износ втулок моторчика"},{"id":"cl_actuators","name":"Приводы (актуаторы) заслонок климат-контроля","codes":[],"note":"При утечках воздуха/неправильном распределении потоков проверять тяги и уплотнения заслонок"},{"id":"cl_temp_sensor","name":"Датчик температуры ОЖ (ДТОЖ)","codes":[],"note":"Установлен на корпусе термостата"}]},{"id":"electric","num":8,"title":"Электрика, зажигание и ксенон","sub":"Штатный ксенон D1S, катушки, датчики, АКБ","items":[{"id":"el_coil","name":"Катушка зажигания (индивидуальная, 5 шт.)","codes":[{"l":"Bosch","v":"0221604010"},{"l":"Volvo","v":"30713417"}],"note":"При пропусках зажигания проверять наконечник и свечу в проблемном цилиндре"},{"id":"el_maf","name":"Датчик массового расхода воздуха (ДМРВ / MAF)","codes":[],"note":"Оригинал Bosch; не мыть агрессивными очистителями карбюратора"},{"id":"el_map","name":"Датчик давления наддува и температуры (MAP)","codes":[],"note":"Установлен на выходе интеркулера / впускном патрубке"},{"id":"el_lambda","name":"Лямбда-зонд верхний (до кат.) / нижний","codes":[],"note":"Датчики разные — уточнять позицию и длину жгута по VIN"},{"id":"el_battery","name":"Аккумулятор (АКБ, низкий корпус)","codes":[],"note":"Низкий корпус 175 мм (278×175×175), обратная полярность, 60–75 А·ч"},{"id":"el_alt","name":"Генератор (обгонная муфта, регулятор, щетки)","codes":[],"note":"Проверять обгонную муфту при постороннем шелесте со стороны ремня"},{"id":"el_xenon_bulb","name":"Лампа штатного ксенона (ближний свет)","codes":[],"note":"Цоколь D1S, 35W, штатная температура 4300K (Osram Xenarc / Philips). Менять парой"},{"id":"el_xenon_ballast","name":"Блок розжига (балласт) штатного ксенона","codes":[],"note":"Крепится снизу фары; беречь от попадания влаги при запотевании фары"},{"id":"el_xenon_level","name":"Датчик положения кузова (автокорректор фар)","codes":[],"note":"Передний и задний датчики с тягами на рычагах подвески (штатный ксенон)"},{"id":"el_washer","name":"Форсунка и крышка омывателя фары (лев / прав)","codes":[],"note":"Обязательны для штатного ксенона; зимой беречь от примерзания крышек"},{"id":"el_fog_bulbs","name":"Лампы ПТФ, дальнего света и габаритов","codes":[],"note":"ПТФ: H11 (55W) • Габариты/подсветка: W5W (T10) • Поворотники: PY21W"},{"id":"el_fan_ctrl","name":"Блок управления вентилятором охлаждения","codes":[],"note":"Стоит на диффузоре радиатора; проверять фишку на окисление"}]},{"id":"body","num":9,"title":"Кузов, остекление и подогревы","sub":"Обогрев лобового и сидений, замки, упоры","items":[{"id":"bd_windshield","name":"Лобовое стекло с обогревом (Quickclear)","codes":[],"note":"Полный нитевой электрообогрев; при подборе по VIN учитывать датчик дождя/света"},{"id":"bd_ws_trim","name":"Молдинги и уплотнители лобового стекла","codes":[],"note":"Часто требуются новые клипсы/молдинги при замене стекла"},{"id":"bd_seat_heat_mat","name":"Нагревательный элемент (мат) подогрева сиденья","codes":[],"note":"Подушка и спинка отдельно; частая причина отказа — обрыв провода у боковины"},{"id":"bd_seat_heat_btn","name":"Регулятор / кнопка и блок подогрева сидений","codes":[],"note":"5-ступенчатые колесики на центральной консоли"},{"id":"bd_mirror_glass","name":"Зеркальный элемент с обогревом (лев / прав)","codes":[],"note":"Асферический с обогревом, сверять по VIN"},{"id":"bd_trunk_struts","name":"Газовые упоры (амортизаторы) крышки багажника","codes":[],"note":"Менять парой (левый и правый одинаковые)"},{"id":"bd_glass_struts","name":"Газовые упоры открывающегося стекла багажника","codes":[],"note":"Отдельные маленькие упоры на подъемное стекло пятой двери"},{"id":"bd_hood_lock","name":"Замок капота (личинка / тяга / замок)","codes":[],"note":"Слабое место платформы C1 — регулярно смазывать механизм"},{"id":"bd_trunk_btn","name":"Кнопка открытия багажника и замок пятой двери","codes":[],"note":"Болячка — попадание влаги в микрик кнопки крышки багажника"}]}];
 
+ const UNIVERSAL_CATALOG = [{"id":"to","num":1,"title":"ТО и расходники","sub":"Фильтры, свечи, щетки","items":[{"id":"u_oil_flt","name":"Масляный фильтр","codes":[],"note":"Уточнить по VIN"},{"id":"u_drain_w","name":"Шайба / пробка сливная поддона","codes":[],"note":""},{"id":"u_air_flt","name":"Воздушный фильтр двигателя","codes":[],"note":""},{"id":"u_cabin_flt","name":"Салонный фильтр","codes":[],"note":""},{"id":"u_fuel_flt","name":"Топливный фильтр","codes":[],"note":""},{"id":"u_sparks","name":"Свечи зажигания / накаливания","codes":[],"note":""},{"id":"u_wipers","name":"Щетки стеклоочистителя","codes":[],"note":""}]},{"id":"fluids","num":2,"title":"Масла и жидкости","sub":"ДВС, КПП, редуктор, ОЖ","items":[{"id":"u_fl_eng","name":"Масло моторное ДВС","codes":[],"note":"Укажите вязкость и объем"},{"id":"u_fl_gb","name":"Масло КПП / АКПП","codes":[],"note":""},{"id":"u_fl_diff","name":"Масло редуктора / раздатки","codes":[],"note":""},{"id":"u_fl_cool","name":"Антифриз","codes":[],"note":""},{"id":"u_fl_brk","name":"Тормозная жидкость","codes":[],"note":""},{"id":"u_fl_ps","name":"Жидкость ГУР / ЭГУР","codes":[],"note":""}]},{"id":"engine","num":3,"title":"Двигатель","sub":"ГРМ, ремни, сальники, опоры","items":[{"id":"u_grm","name":"Комплект ГРМ (ремень/цепь, ролики)","codes":[],"note":""},{"id":"u_pump","name":"Водяной насос (помпа)","codes":[],"note":""},{"id":"u_belt","name":"Приводной ремень и натяжитель","codes":[],"note":""},{"id":"u_mounts","name":"Опоры двигателя и КПП","codes":[],"note":""},{"id":"u_gaskets","name":"Прокладки и сальники ДВС","codes":[],"note":""}]},{"id":"awd","num":4,"title":"Трансмиссия и привод","sub":"Приводы, ШРУС, сцепление","items":[{"id":"u_cv","name":"Приводы, ШРУСы и пыльники","codes":[],"note":""},{"id":"u_tr_seals","name":"Сальники КПП и редуктора","codes":[],"note":""},{"id":"u_clutch","name":"Сцепление / фильтр АКПП","codes":[],"note":""}]},{"id":"brakes","num":5,"title":"Тормозная система","sub":"Колодки, диски, суппорты","items":[{"id":"u_pads_f","name":"Колодки тормозные передние","codes":[],"note":""},{"id":"u_disc_f","name":"Диски тормозные передние","codes":[],"note":""},{"id":"u_pads_r","name":"Колодки тормозные задние","codes":[],"note":""},{"id":"u_disc_r","name":"Диски тормозные задние","codes":[],"note":""},{"id":"u_caliper","name":"Ремкомплекты и направляющие суппортов","codes":[],"note":""},{"id":"u_hoses","name":"Тормозные шланги","codes":[],"note":""}]},{"id":"suspension","num":6,"title":"Подвеска и рулевое","sub":"Стойки, рычаги, ступицы","items":[{"id":"u_links","name":"Стойки и втулки стабилизатора","codes":[],"note":""},{"id":"u_shocks","name":"Амортизаторы, опоры и пружины","codes":[],"note":""},{"id":"u_arms","name":"Рычаги, шаровые и сайлентблоки","codes":[],"note":""},{"id":"u_hubs","name":"Ступицы и подшипники колес","codes":[],"note":""},{"id":"u_steer","name":"Рулевые тяги и наконечники","codes":[],"note":""}]},{"id":"cooling","num":7,"title":"Охлаждение и климат","sub":"Термостат, радиаторы, печка","items":[{"id":"u_therm","name":"Термостат","codes":[],"note":""},{"id":"u_rad","name":"Радиатор охлаждения и кондиционера","codes":[],"note":""},{"id":"u_tank","name":"Расширительный бачок и крышка","codes":[],"note":""},{"id":"u_heater","name":"Радиатор и моторчик печки","codes":[],"note":""}]},{"id":"electric","num":8,"title":"Электрика и свет","sub":"АКБ, датчики, лампы","items":[{"id":"u_akb","name":"Аккумулятор (АКБ)","codes":[],"note":""},{"id":"u_coils","name":"Катушки зажигания / провода","codes":[],"note":""},{"id":"u_sensors","name":"Датчики (ДМРВ, ABS, лямбда)","codes":[],"note":""},{"id":"u_lamps","name":"Лампы фар и фонарей","codes":[],"note":""}]},{"id":"body","num":9,"title":"Кузов и салон","sub":"Стекла, замки, упоры","items":[{"id":"u_glass","name":"Лобовое стекло и молдинги","codes":[],"note":""},{"id":"u_struts","name":"Газовые упоры капота / багажника","codes":[],"note":""},{"id":"u_locks","name":"Замки, ручки и клипсы","codes":[],"note":""}]}];
+ const EMPTY_CATALOG = [{"id":"to","num":1,"title":"ТО и расходники","sub":"Фильтры, свечи, щетки","items":[]},{"id":"fluids","num":2,"title":"Масла и жидкости","sub":"ДВС, КПП, редуктор, ОЖ","items":[]},{"id":"engine","num":3,"title":"Двигатель","sub":"ГРМ, ремни, сальники, опоры","items":[]},{"id":"awd","num":4,"title":"Трансмиссия и привод","sub":"Приводы, ШРУС, сцепление","items":[]},{"id":"brakes","num":5,"title":"Тормозная система","sub":"Колодки, диски, суппорты","items":[]},{"id":"suspension","num":6,"title":"Подвеска и рулевое","sub":"Стойки, рычаги, ступицы","items":[]},{"id":"cooling","num":7,"title":"Охлаждение и климат","sub":"Термостат, радиаторы, печка","items":[]},{"id":"electric","num":8,"title":"Электрика и свет","sub":"АКБ, датчики, лампы","items":[]},{"id":"body","num":9,"title":"Кузов и салон","sub":"Стекла, замки, упоры","items":[]}];
+ const CATALOG_PRESETS = {
+ kuga1: { id: 'kuga1', label: 'Ford Kuga 1 (2.5T AWD)', sub: 'Ford Kuga 1 • 2.5T AWD • Ксенон • Подогревы', data: KUGA1_CATALOG },
+ universal: { id: 'universal', label: 'Универсальный (9 разделов)', sub: 'Базовые разделы под любое авто', data: UNIVERSAL_CATALOG },
+ empty: { id: 'empty', label: 'Свой каталог (пустой)', sub: 'Только ваши добавленные детали', data: EMPTY_CATALOG }
+ };
+
  let state = {
  cars: [],
  activeCarId: null,
  activeTab: 'auto',
  historySearch: '',
  historyCategory: 'Все',
+ historyYear: 'Все',
  catalogSearch: '',
  catalogFilter: 'Все',
- openCatalogGroups: { to: true }
+ openCatalogGroups: { to: true },
+ openHomeExtra: false,
+ openHomeTires: false,
+ settings: {
+ pushEnabled: true,
+ mileageRemindDays: 14
+ }
  };
 
  // -------------------- УТИЛИТЫ --------------------
@@ -1544,6 +1860,14 @@
  function addYearsISO(iso, years) {
  const d = new Date(iso + 'T00:00:00');
  d.setFullYear(d.getFullYear() + years);
+ const off = d.getTimezoneOffset() * 60000;
+ return new Date(d - off).toISOString().slice(0, 10);
+ }
+
+ function addMonthsISO(iso, months) {
+ if (!iso) return '';
+ const d = new Date(iso + 'T00:00:00');
+ d.setMonth(d.getMonth() + Number(months || 0));
  const off = d.getTimezoneOffset() * 60000;
  return new Date(d - off).toISOString().slice(0, 10);
  }
@@ -1786,21 +2110,114 @@
  };
  }
 
+ function createDefaultExtraCounters(mileage) {
+ const km = Number(mileage) || 0;
+ const t = todayISO();
+ return [
+ { id: 'svc_haldex', name: 'Муфта Haldex 4 (масло + фильтр)', lastMileage: km, intervalKm: 35000, lastDate: t, intervalMonths: 36, note: 'Ford 1524498 / Volvo 31325173' },
+ { id: 'svc_grm', name: 'Ремень ГРМ и ролики', lastMileage: km, intervalKm: 85000, lastDate: t, intervalMonths: 60, note: 'Ford 1388493 / Volvo 30758261' },
+ { id: 'svc_brake_fl', name: 'Тормозная жидкость (DOT 4 LV)', lastMileage: km, intervalKm: 40000, lastDate: t, intervalMonths: 24, note: 'Полная прокачка ~1 л' },
+ { id: 'svc_sparks', name: 'Свечи зажигания (5 шт.)', lastMileage: km, intervalKm: 40000, lastDate: t, intervalMonths: 36, note: 'Ford 1583231 / Volvo 30751806' }
+ ];
+ }
+
+ function createDefaultTires(mileage) {
+ const km = Number(mileage) || 0;
+ const m = new Date().getMonth() + 1;
+ const isWinter = (m >= 10 || m <= 3);
+ return {
+ active: isWinter ? 'winter' : 'summer',
+ swappedAtMileage: km,
+ swappedAtDate: todayISO(),
+ winter: {
+ brand: '',
+ size: '235/55 R17',
+ pressure: '2.2 / 2.2 бар',
+ dotYear: '',
+ storage: '',
+ savedKm: 0,
+ note: ''
+ },
+ summer: {
+ brand: '',
+ size: '235/55 R17',
+ pressure: '2.2 / 2.2 бар',
+ dotYear: '',
+ storage: '',
+ savedKm: 0,
+ note: ''
+ }
+ };
+ }
+
+ function ensureCarDefaults(car) {
+ if (!car) return car;
+ if (!car.lastMileageUpdatedAt) car.lastMileageUpdatedAt = todayISO();
+ if (!car.catalogPreset) {
+ car.catalogPreset = 'kuga1';
+ }
+ if (!Array.isArray(car.extraServices)) {
+ car.extraServices = createDefaultExtraCounters(car.mileage);
+ }
+ if (!car.tires || !car.tires.winter || !car.tires.summer) {
+ car.tires = createDefaultTires(car.mileage);
+ }
+ if (!Array.isArray(car.stoNotes)) {
+ car.stoNotes = [];
+ }
+ return car;
+ }
+
+ function getActiveCatalogPreset(car) {
+ const key = (car && car.catalogPreset && CATALOG_PRESETS[car.catalogPreset]) ? car.catalogPreset : 'kuga1';
+ return CATALOG_PRESETS[key];
+ }
+
+ function syncAndroidBridge() {
+ if (!window.AndroidBridge || typeof window.AndroidBridge.syncReminderData !== 'function') return;
+ try {
+ const payload = {
+ pushEnabled: state.settings?.pushEnabled !== false,
+ mileageRemindDays: Number(state.settings?.mileageRemindDays || 14),
+ cars: state.cars.map(c => ({
+ id: c.id,
+ name: c.name || 'Автомобиль',
+ mileage: Number(c.mileage) || 0,
+ lastMileageUpdatedAt: c.lastMileageUpdatedAt || todayISO(),
+ osagoEndDate: c.osago?.endDate || ''
+ }))
+ };
+ window.AndroidBridge.syncReminderData(JSON.stringify(payload));
+ } catch (e) {}
+ }
+
+ function touchCarMileage(car, newKm) {
+ car.mileage = Math.max(0, Number(newKm) || 0);
+ car.lastMileageUpdatedAt = todayISO();
+ }
+
  function loadState() {
  try {
  const raw = localStorage.getItem(STORAGE_KEY);
  if (raw) {
  const parsed = JSON.parse(raw);
+ if (parsed.settings) {
+ state.settings = {
+ pushEnabled: parsed.settings.pushEnabled !== false,
+ mileageRemindDays: Number(parsed.settings.mileageRemindDays || 14)
+ };
+ }
  if (Array.isArray(parsed.cars) && parsed.cars.length > 0) {
- state.cars = parsed.cars;
+ state.cars = parsed.cars.map(ensureCarDefaults);
  state.activeCarId = parsed.activeCarId || parsed.cars[0].id;
+ syncAndroidBridge();
  return;
  }
  }
  } catch (e) {
  console.error('Ошибка чтения localStorage:', e);
  }
- const demo = createDemoCar();
+ const demo = ensureCarDefaults(createDemoCar());
  state.cars = [demo];
  state.activeCarId = demo.id;
  saveState();
@@ -1810,11 +2227,13 @@
  try {
  localStorage.setItem(STORAGE_KEY, JSON.stringify({
  cars: state.cars,
- activeCarId: state.activeCarId
+ activeCarId: state.activeCarId,
+ settings: state.settings
  }));
  } catch (e) {
  showToast('Недостаточно памяти (попробуйте меньшее фото)', true);
  }
+ syncAndroidBridge();
  }
 
  function getCar() {
@@ -1828,11 +2247,12 @@
 
  // -------------------- РЕНДЕРИНГ --------------------
  function renderAll() {
- const car = getCar();
+ const car = ensureCarDefaults(getCar());
  if (!car) return;
  renderHeader(car);
  renderAutoTab(car);
  renderCatalogTab(car);
+ renderStoTab(car);
  renderOsagoTab(car);
  renderPlanTab(car);
  renderHistoryTab(car);
@@ -1846,6 +2266,14 @@
  }
 
  function renderNavBadges(car) {
+ // СТО
+ const stoBadge = document.getElementById('badge-sto');
+ if (stoBadge) {
+ const sCount = (car.stoNotes || []).filter(x => !x.done).length;
+ stoBadge.textContent = sCount > 99 ? '99+' : sCount;
+ stoBadge.classList.toggle('show', sCount > 0);
+ }
+
  // План
  const planBadge = document.getElementById('badge-plan');
  const pCount = (car.plans || []).length;
@@ -1887,6 +2315,10 @@
  // Масла
  renderOilCard('oil-card-engine', 'engine', 'Масло ДВС', car.engineOil, car.mileage);
  renderOilCard('oil-card-gearbox', 'gearbox', 'Масло КПП', car.gearboxOil, car.mileage);
+
+ // Скрытые блоки: доп. регламенты и шины
+ renderHomeExtraWidget(car);
+ renderHomeTiresWidget(car);
 
  // Виджет VIN и подбора запчастей
  renderHomeVinWidget(car);
@@ -2002,6 +2434,685 @@
  return { state: 'ok', badgeCls: 'badge-green', barCls: 'bg-green', textCls: 'st-green', label: `Осталось ${days} ${pluralDays(days)}`, days };
  }
 
+ function evalExtraService(svc, currentMileage) {
+ const hasKm = Number(svc.intervalKm) > 0;
+ const hasMo = Number(svc.intervalMonths) > 0 && !!svc.lastDate;
+ let kmRemain = null, kmPct = 0, nextKm = null;
+ if (hasKm) {
+ const lastKm = Number(svc.lastMileage || 0);
+ const intKm = Number(svc.intervalKm);
+ nextKm = lastKm + intKm;
+ kmRemain = nextKm - currentMileage;
+ kmPct = Math.min(100, Math.max(0, ((currentMileage - lastKm) / intKm) * 100));
+ }
+ let daysRemain = null, datePct = 0, nextDate = '';
+ if (hasMo) {
+ nextDate = addMonthsISO(svc.lastDate, Number(svc.intervalMonths));
+ daysRemain = diffDaysFromToday(nextDate);
+ const totalD = Math.max(1, Math.round((new Date(nextDate + 'T00:00:00') - new Date(svc.lastDate + 'T00:00:00')) / 86400000));
+ datePct = Math.min(100, Math.max(0, ((totalD - (daysRemain || 0)) / totalD) * 100));
+ }
+
+ let level = 'ok'; // ok | soon | overdue
+ if ((kmRemain !== null && kmRemain <= 0) || (daysRemain !== null && daysRemain <= 0)) {
+ level = 'overdue';
+ } else if (
+ (kmRemain !== null && kmRemain < Number(svc.intervalKm) * 0.15) ||
+ (daysRemain !== null && daysRemain <= 30)
+ ) {
+ level = 'soon';
+ }
+ const pct = Math.max(kmPct, datePct);
+ return { kmRemain, nextKm, daysRemain, nextDate, level, pct };
+ }
+
+ function renderHomeExtraWidget(car) {
+ const el = document.getElementById('home-extra-widget');
+ const list = car.extraServices || [];
+ let overdue = 0, soon = 0;
+ const evaluated = list.map(s => {
+ const st = evalExtraService(s, car.mileage);
+ if (st.level === 'overdue') overdue++;
+ else if (st.level === 'soon') soon++;
+ return { s, st };
+ });
+
+ let summaryBadge = `<span class="badge badge-green">Всё ок</span>`;
+ if (overdue > 0) summaryBadge = `<span class="badge badge-red">Просрочено: ${overdue}</span>`;
+ else if (soon > 0) summaryBadge = `<span class="badge badge-amber">Скоро: ${soon}</span>`;
+ else if (!list.length) summaryBadge = `<span class="badge badge-gray">Пусто</span>`;
+
+ el.classList.toggle('open', !!state.openHomeExtra);
+ el.innerHTML = `
+ <button type="button" class="collapse-head" id="btn-toggle-extra">
+ <div class="collapse-left">
+ <span class="collapse-icon">
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+ </span>
+ <div style="min-width:0;">
+ <div class="collapse-title">Дополнительные счётчики</div>
+ <div class="collapse-sub">Haldex, ГРМ, тормозная, свечи (${list.length})</div>
+ </div>
+ </div>
+ <div class="collapse-right">
+ ${summaryBadge}
+ <svg class="collapse-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+ </div>
+ </button>
+ <div class="collapse-body">
+ ${!evaluated.length ? `<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:8px 0;">Дополнительных счётчиков нет</div>` : evaluated.map(({ s, st }) => {
+ const colorCls = st.level === 'overdue' ? 'st-red' : (st.level === 'soon' ? 'st-amber' : 'st-green');
+ const barCls = st.level === 'overdue' ? 'bg-red' : (st.level === 'soon' ? 'bg-amber' : 'bg-green');
+ const kmText = st.kmRemain !== null
+ ? (st.kmRemain <= 0 ? `Просрочено ${fmtNum(Math.abs(st.kmRemain))} км` : `Осталось ${fmtNum(st.kmRemain)} км (на ${fmtNum(st.nextKm)})`)
+ : '';
+ const dateText = st.daysRemain !== null
+ ? (st.daysRemain <= 0 ? `Срок истёк (${fmtDate(st.nextDate)})` : `До ${fmtDate(st.nextDate)} (${st.daysRemain} ${pluralDays(st.daysRemain)})`)
+ : '';
+ return `
+ <div class="svc-item">
+ <div class="svc-top">
+ <div style="min-width:0;flex:1;">
+ <div style="display:flex;align-items:center;gap:6px;">
+ <span class="status-dot ${barCls}"></span>
+ <strong style="font-size:13px;">${esc(s.name)}</strong>
+ </div>
+ ${s.note ? `<div style="font-size:11px;color:var(--text-dim);margin-top:2px;">${esc(s.note)}</div>` : ''}
+ </div>
+ <button type="button" class="oil-gear-btn" data-svc-edit="${esc(s.id)}" title="Настроить">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+ </button>
+ </div>
+ <div class="svc-meta-grid tabular">
+ ${kmText ? `<span class="${st.kmRemain <= 0 ? 'st-red' : colorCls}" style="font-weight:700;">${kmText}</span>` : ''}
+ ${dateText ? `<span class="${st.daysRemain <= 0 ? 'st-red' : ''}">${dateText}</span>` : ''}
+ </div>
+ <div class="progress-track">
+ <div class="progress-fill ${barCls}" style="width:${st.pct}%"></div>
+ </div>
+ <div style="display:flex;justify-content:flex-end;">
+ <button type="button" class="btn btn-emerald-soft btn-sm" data-svc-done="${esc(s.id)}">✓ Заменил</button>
+ </div>
+ </div>
+ `;
+ }).join('')}
+ <button type="button" id="btn-add-extra-svc" class="btn btn-secondary btn-sm btn-full">+ Добавить счётчик</button>
+ </div>
+ `;
+
+ document.getElementById('btn-toggle-extra').addEventListener('click', () => {
+ state.openHomeExtra = !state.openHomeExtra;
+ el.classList.toggle('open', state.openHomeExtra);
+ });
+ document.getElementById('btn-add-extra-svc').addEventListener('click', () => openExtraServiceModal(null));
+ el.querySelectorAll('[data-svc-edit]').forEach(b => b.addEventListener('click', () => openExtraServiceModal(b.dataset.svcEdit)));
+ el.querySelectorAll('[data-svc-done]').forEach(b => b.addEventListener('click', () => openExtraServiceDoneModal(b.dataset.svcDone)));
+ }
+
+ function openExtraServiceModal(svcId) {
+ const car = getCar();
+ const ex = svcId ? (car.extraServices || []).find(x => x.id === svcId) : null;
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${ex ? 'Настройка счётчика' : 'Новый счётчик ТО'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-extra-svc">
+ <div class="form-group">
+ <label class="form-label">Название узла / работы *</label>
+ <input class="input" id="es-name" required value="${esc(ex?.name || '')}" placeholder="Например: Антифриз или Угловая передача" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Прошлая замена (км)</label>
+ <input class="input tabular" type="number" id="es-last-km" value="${ex ? (ex.lastMileage ?? '') : car.mileage}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Интервал (км)</label>
+ <input class="input tabular" type="number" id="es-int-km" value="${ex ? (ex.intervalKm || '') : 40000}" placeholder="0 — без учёта км" />
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Дата прошлой замены</label>
+ <input class="input" type="date" id="es-last-date" value="${ex?.lastDate || todayISO()}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Интервал (месяцев)</label>
+ <input class="input tabular" type="number" id="es-int-mo" value="${ex ? (ex.intervalMonths || '') : 24}" placeholder="0 — без срока" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Заметка / артикул</label>
+ <input class="input" id="es-note" value="${esc(ex?.note || '')}" placeholder="Артикулы, спецификация..." />
+ </div>
+ <div class="form-actions">
+ ${ex ? `<button type="button" class="btn btn-danger-soft" id="es-del">Удалить</button>` : `<button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>`}
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ const cBtn = document.getElementById('f-cancel');
+ if (cBtn) cBtn.onclick = closeModal;
+ const dBtn = document.getElementById('es-del');
+ if (dBtn) {
+ dBtn.onclick = () => {
+ car.extraServices = (car.extraServices || []).filter(x => x.id !== ex.id);
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Счётчик удалён');
+ };
+ }
+ document.getElementById('f-extra-svc').onsubmit = (e) => {
+ e.preventDefault();
+ const data = {
+ id: ex ? ex.id : uid(),
+ name: document.getElementById('es-name').value.trim(),
+ lastMileage: Math.max(0, Number(document.getElementById('es-last-km').value) || 0),
+ intervalKm: Math.max(0, Number(document.getElementById('es-int-km').value) || 0),
+ lastDate: document.getElementById('es-last-date').value || todayISO(),
+ intervalMonths: Math.max(0, Number(document.getElementById('es-int-mo').value) || 0),
+ note: document.getElementById('es-note').value.trim()
+ };
+ if (!data.name) return;
+ car.extraServices = car.extraServices || [];
+ if (ex) {
+ const idx = car.extraServices.findIndex(x => x.id === ex.id);
+ if (idx >= 0) car.extraServices[idx] = data;
+ } else {
+ car.extraServices.push(data);
+ }
+ state.openHomeExtra = true;
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(ex ? 'Счётчик обновлён' : 'Счётчик добавлен');
+ };
+ }
+
+ function openExtraServiceDoneModal(svcId) {
+ const car = getCar();
+ const svc = (car.extraServices || []).find(x => x.id === svcId);
+ if (!svc) return;
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Зафиксировать замену</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;"><strong>${esc(svc.name)}</strong>. Счётчик обнулится, а запись попадёт в Историю.</p>
+ <form id="f-es-done">
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Пробег (км)</label>
+ <input class="input tabular" type="number" id="esd-km" required value="${car.mileage}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Дата</label>
+ <input class="input" type="date" id="esd-date" required value="${todayISO()}" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Стоимость (₽)</label>
+ <input class="input tabular" type="number" id="esd-cost" placeholder="0" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Заметка / бренд</label>
+ <input class="input" id="esd-note" value="${esc(svc.note || '')}" />
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-emerald">Заменил</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-es-done').onsubmit = (e) => {
+ e.preventDefault();
+ const km = Math.max(0, Number(document.getElementById('esd-km').value) || car.mileage);
+ const dt = document.getElementById('esd-date').value || todayISO();
+ const cost = Math.max(0, Number(document.getElementById('esd-cost').value) || 0);
+ const note = document.getElementById('esd-note').value.trim();
+ if (km > car.mileage) touchCarMileage(car, km);
+ svc.lastMileage = km;
+ svc.lastDate = dt;
+ if (note) svc.note = note;
+ car.history = car.history || [];
+ car.history.unshift({
+ id: uid(),
+ title: svc.name,
+ date: dt,
+ mileage: km,
+ cost,
+ category: 'ТО и масла',
+ notes: note
+ });
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Замена записана');
+ };
+ }
+
+ // -------------------- ШИНЫ (СКРЫТЫЙ БЛОК НА ГЛАВНОЙ) --------------------
+ function getTireLiveKm(car, seasonKey) {
+ const t = car.tires;
+ const set = t[seasonKey];
+ const base = Number(set?.savedKm || 0);
+ if (t.active === seasonKey) {
+ const delta = Math.max(0, (Number(car.mileage) || 0) - (Number(t.swappedAtMileage) || 0));
+ return base + delta;
+ }
+ return base;
+ }
+
+ function renderHomeTiresWidget(car) {
+ const el = document.getElementById('home-tires-widget');
+ const t = car.tires;
+ const isWin = t.active === 'winter';
+ const activeLabel = isWin ? '❄️ Зима' : '☀️ Лето';
+ const activeKm = getTireLiveKm(car, t.active);
+ const wKm = getTireLiveKm(car, 'winter');
+ const sKm = getTireLiveKm(car, 'summer');
+
+ el.classList.toggle('open', !!state.openHomeTires);
+ el.innerHTML = `
+ <button type="button" class="collapse-head" id="btn-toggle-tires">
+ <div class="collapse-left">
+ <span class="collapse-icon" style="color:${isWin ? '#60a5fa' : '#fbbf24'};">
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>
+ </span>
+ <div style="min-width:0;">
+ <div class="collapse-title">Шины и сезон</div>
+ <div class="collapse-sub tabular">Сейчас: ${activeLabel} • Пробег комплекта ${fmtNum(activeKm)} км</div>
+ </div>
+ </div>
+ <div class="collapse-right">
+ <span class="badge ${isWin ? 'badge-blue' : 'badge-amber'}">${activeLabel}</span>
+ <svg class="collapse-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+ </div>
+ </button>
+ <div class="collapse-body">
+ <div class="tire-grid">
+ ${renderTireCardHtml('winter', '❄️ Зима', t.winter, wKm, isWin)}
+ ${renderTireCardHtml('summer', '☀️ Лето', t.summer, sKm, !isWin)}
+ </div>
+ <div style="font-size:11px;color:var(--text-dim);text-align:center;" class="tabular">
+ Последняя переобувка: ${fmtDate(t.swappedAtDate)} на ${fmtNum(t.swappedAtMileage)} км
+ </div>
+ <button type="button" id="btn-swap-tires" class="btn btn-primary btn-sm btn-full">
+ Переобуться на ${isWin ? '☀️ Лето' : '❄️ Зиму'}
+ </button>
+ </div>
+ `;
+
+ document.getElementById('btn-toggle-tires').addEventListener('click', () => {
+ state.openHomeTires = !state.openHomeTires;
+ el.classList.toggle('open', state.openHomeTires);
+ });
+ document.getElementById('btn-swap-tires').addEventListener('click', openSwapTiresModal);
+ el.querySelectorAll('[data-edit-tire]').forEach(b => b.addEventListener('click', () => openEditTireModal(b.dataset.editTire)));
+ }
+
+ function renderTireCardHtml(key, title, set, liveKm, isActive) {
+ return `
+ <div class="tire-box ${isActive ? 'active-set' : ''}">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+ <strong style="font-size:13px;">${title}</strong>
+ ${isActive ? '<span class="badge badge-blue" style="font-size:10px;padding:2px 6px;">На авто</span>' : ''}
+ </div>
+ <div class="tire-km tabular">${fmtNum(liveKm)} <span style="font-size:11px;font-weight:600;color:var(--text-muted);">км</span></div>
+ <div class="tire-spec">
+ ${set.brand ? `<div style="color:var(--text);font-weight:600;">${esc(set.brand)}</div>` : '<div style="color:var(--text-dim);">Марка не указана</div>'}
+ ${set.size ? `<div>Размер: ${esc(set.size)}</div>` : ''}
+ ${set.pressure ? `<div>Давление: ${esc(set.pressure)}</div>` : ''}
+ ${set.dotYear ? `<div>Год (DOT): ${esc(set.dotYear)}</div>` : ''}
+ ${set.storage ? `<div>Хранение: ${esc(set.storage)}</div>` : ''}
+ </div>
+ <button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-top:auto;" data-edit-tire="${key}">Настроить</button>
+ </div>
+ `;
+ }
+
+ function openEditTireModal(key) {
+ const car = getCar();
+ const set = car.tires[key];
+ const isWin = key === 'winter';
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${isWin ? '❄️ Зимние шины' : '☀️ Летние шины'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-tire">
+ <div class="form-group">
+ <label class="form-label">Марка и модель резины</label>
+ <input class="input" id="tr-brand" value="${esc(set.brand || '')}" placeholder="Например: Nokian Hakkapeliitta 9" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Размерность</label>
+ <input class="input" id="tr-size" value="${esc(set.size || '')}" placeholder="235/55 R17" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Давление (перед/зад)</label>
+ <input class="input" id="tr-pres" value="${esc(set.pressure || '')}" placeholder="2.2 / 2.2 бар" />
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Год выпуска (DOT)</label>
+ <input class="input tabular" id="tr-dot" value="${esc(set.dotYear || '')}" placeholder="2023" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Накопленный пробег (км)</label>
+ <input class="input tabular" type="number" id="tr-km" value="${getTireLiveKm(car, key)}" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Где хранятся</label>
+ <input class="input" id="tr-stor" value="${esc(set.storage || '')}" placeholder="Например: Гараж / Балкон / Шинный отель" />
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-tire').onsubmit = (e) => {
+ e.preventDefault();
+ set.brand = document.getElementById('tr-brand').value.trim();
+ set.size = document.getElementById('tr-size').value.trim();
+ set.pressure = document.getElementById('tr-pres').value.trim();
+ set.dotYear = document.getElementById('tr-dot').value.trim();
+ set.storage = document.getElementById('tr-stor').value.trim();
+ set.savedKm = Math.max(0, Number(document.getElementById('tr-km').value) || 0);
+ if (car.tires.active === key) {
+ car.tires.swappedAtMileage = Number(car.mileage) || 0;
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Данные шин сохранены');
+ };
+ }
+
+ function openSwapTiresModal() {
+ const car = getCar();
+ const oldKey = car.tires.active;
+ const newKey = oldKey === 'winter' ? 'summer' : 'winter';
+ const newLabel = newKey === 'winter' ? '❄️ Зиму' : '☀️ Лето';
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Переобуться на ${newLabel}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">Пройденные километры зафиксируются на текущем комплекте, а новый комплект начнёт считать пробег от указанного значения.</p>
+ <form id="f-swap">
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Пробег переобувки (км)</label>
+ <input class="input tabular" type="number" id="sw-km" required value="${car.mileage}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Дата</label>
+ <input class="input" type="date" id="sw-date" required value="${todayISO()}" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Стоимость шиномонтажа (₽)</label>
+ <input class="input tabular" type="number" id="sw-cost" placeholder="0" />
+ </div>
+ <label class="checkbox-row">
+ <input type="checkbox" id="sw-hist" checked />
+ <span>Добавить запись о шиномонтаже в Историю</span>
+ </label>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Переобуться</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-swap').onsubmit = (e) => {
+ e.preventDefault();
+ const km = Math.max(0, Number(document.getElementById('sw-km').value) || car.mileage);
+ const dt = document.getElementById('sw-date').value || todayISO();
+ const cost = Math.max(0, Number(document.getElementById('sw-cost').value) || 0);
+ const addHist = document.getElementById('sw-hist').checked;
+ const delta = Math.max(0, km - (Number(car.tires.swappedAtMileage) || 0));
+ car.tires[oldKey].savedKm = (Number(car.tires[oldKey].savedKm) || 0) + delta;
+ car.tires.active = newKey;
+ car.tires.swappedAtMileage = km;
+ car.tires.swappedAtDate = dt;
+ if (km > car.mileage) touchCarMileage(car, km);
+ if (addHist) {
+ car.history = car.history || [];
+ car.history.unshift({
+ id: uid(),
+ title: `Сезонная переобувка (${newKey === 'winter' ? 'Зима' : 'Лето'})`,
+ date: dt,
+ mileage: km,
+ cost,
+ category: 'ТО и масла',
+ notes: car.tires[newKey].brand ? `${car.tires[newKey].brand} ${car.tires[newKey].size || ''}`.trim() : ''
+ });
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(`Установлен комплект: ${newKey === 'winter' ? 'Зима' : 'Лето'}`);
+ };
+ }
+
+ // -------------------- ВКЛАДКА «ЗАМЕТКИ ДЛЯ СТО» --------------------
+ function renderStoTab(car) {
+ const all = car.stoNotes || [];
+ const active = all.filter(x => !x.done).sort((a, b) => {
+ const ua = a.urgent ? 0 : 1;
+ const ub = b.urgent ? 0 : 1;
+ if (ua !== ub) return ua - ub;
+ return (b.createdAt || '').localeCompare(a.createdAt || '');
+ });
+ const done = all.filter(x => x.done);
+
+ document.getElementById('sto-summary').textContent = active.length
+ ? `Активных пунктов: ${active.length}`
+ : 'Симптомы и список на диагностику';
+
+ const actEl = document.getElementById('sto-active-list');
+ if (!active.length) {
+ actEl.innerHTML = `
+ <div class="empty-box">
+ <strong>Список для СТО пуст</strong>
+ <p>Записывайте сюда стуки, скрипы, подтёки и вопросы мастеру — на следующем заезде всё будет перед глазами.</p>
+ </div>
+ `;
+ } else {
+ actEl.innerHTML = active.map(n => renderStoItemHtml(n)).join('');
+ }
+
+ const doneWrap = document.getElementById('sto-done-wrap');
+ const doneEl = document.getElementById('sto-done-list');
+ if (done.length) {
+ doneWrap.classList.remove('hidden');
+ doneEl.innerHTML = done.map(n => renderStoItemHtml(n)).join('');
+ } else {
+ doneWrap.classList.add('hidden');
+ doneEl.innerHTML = '';
+ }
+
+ document.querySelectorAll('[data-sto-toggle]').forEach(b => b.addEventListener('click', () => {
+ const it = (car.stoNotes || []).find(x => x.id === b.dataset.stoToggle);
+ if (!it) return;
+ it.done = !it.done;
+ saveState();
+ renderAll();
+ }));
+ document.querySelectorAll('[data-sto-edit]').forEach(b => b.addEventListener('click', () => openStoModal(b.dataset.stoEdit)));
+ document.querySelectorAll('[data-sto-del]').forEach(b => b.addEventListener('click', () => {
+ car.stoNotes = (car.stoNotes || []).filter(x => x.id !== b.dataset.stoDel);
+ saveState();
+ renderAll();
+ showToast('Заметка удалена');
+ }));
+ document.querySelectorAll('[data-sto-toplan]').forEach(b => b.addEventListener('click', () => {
+ const it = (car.stoNotes || []).find(x => x.id === b.dataset.stoToplan);
+ if (!it) return;
+ const noteParts = [];
+ if (it.condition) noteParts.push(`Условия: ${it.condition}`);
+ if (it.notes) noteParts.push(it.notes);
+ openPlanModal(null, { title: it.title, notes: noteParts.join('\n') });
+ }));
+ }
+
+ function renderStoItemHtml(n) {
+ return `
+ <div class="sto-item ${n.done ? 'done' : ''}">
+ <div class="sto-row">
+ <button type="button" class="sto-check ${n.done ? 'checked' : ''}" data-sto-toggle="${esc(n.id)}">${n.done ? '✓' : ''}</button>
+ <div style="min-width:0;flex:1;">
+ <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">
+ <h3 class="item-title">${esc(n.title)}</h3>
+ ${n.urgent && !n.done ? '<span class="badge badge-red">Важно</span>' : ''}
+ </div>
+ <div class="item-meta tabular" style="margin-top:3px;">
+ ${n.condition ? `<span>${esc(n.condition)}</span>` : ''}
+ ${n.mileage ? `<span>• ${fmtNum(n.mileage)} км</span>` : ''}
+ ${n.createdAt ? `<span>• ${fmtDate(n.createdAt)}</span>` : ''}
+ </div>
+ </div>
+ </div>
+ ${n.notes ? `<div class="item-notes">${esc(n.notes)}</div>` : ''}
+ <div class="item-actions">
+ <div style="display:flex;gap:4px;">
+ <button type="button" class="btn-ghost" data-sto-edit="${esc(n.id)}">Изм.</button>
+ <button type="button" class="btn-ghost st-red" data-sto-del="${esc(n.id)}">Уд.</button>
+ </div>
+ ${!n.done ? `<button type="button" class="part-mini-btn" data-sto-toplan="${esc(n.id)}">→ В план</button>` : ''}
+ </div>
+ </div>
+ `;
+ }
+
+ function openStoModal(noteId) {
+ const car = getCar();
+ const ex = noteId ? (car.stoNotes || []).find(x => x.id === noteId) : null;
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${ex ? 'Редактировать заметку СТО' : 'Новая заметка для СТО'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-sto">
+ <div class="form-group">
+ <label class="form-label">Что беспокоит / что проверить *</label>
+ <input class="input" id="st-title" required value="${esc(ex?.title || '')}" placeholder="Например: Поддувает холодным под рулём" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Когда проявляется</label>
+ <input class="input" id="st-cond" value="${esc(ex?.condition || '')}" placeholder="На холодную, на кочках, при разгоне 60-80..." />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Подробности</label>
+ <textarea class="textarea" rows="2" id="st-notes" placeholder="Дополнительные наблюдения...">${esc(ex?.notes || '')}</textarea>
+ </div>
+ <label class="checkbox-row">
+ <input type="checkbox" id="st-urgent" ${ex?.urgent ? 'checked' : ''} />
+ <span>Отметить как важное (проверить в первую очередь)</span>
+ </label>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-sto').onsubmit = (e) => {
+ e.preventDefault();
+ const title = document.getElementById('st-title').value.trim();
+ if (!title) return;
+ const data = {
+ id: ex ? ex.id : uid(),
+ title,
+ condition: document.getElementById('st-cond').value.trim(),
+ notes: document.getElementById('st-notes').value.trim(),
+ urgent: document.getElementById('st-urgent').checked,
+ done: ex ? !!ex.done : false,
+ mileage: ex ? ex.mileage : car.mileage,
+ createdAt: ex ? ex.createdAt : todayISO()
+ };
+ car.stoNotes = car.stoNotes || [];
+ if (ex) {
+ const idx = car.stoNotes.findIndex(x => x.id === ex.id);
+ if (idx >= 0) car.stoNotes[idx] = data;
+ } else {
+ car.stoNotes.unshift(data);
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(ex ? 'Заметка обновлена' : 'Добавлено в список СТО');
+ };
+ }
+
+ function copyStoChecklistForMaster() {
+ const car = getCar();
+ const active = (car.stoNotes || []).filter(x => !x.done);
+ if (!active.length) {
+ showToast('Нет активных заметок для СТО', true);
+ return;
+ }
+ const lines = [`Список на проверку (${car.name}${car.year ? ' ' + car.year : ''}, пробег ${fmtNum(car.mileage)} км):`];
+ active.forEach((n, idx) => {
+ let line = `${idx + 1}. ${n.urgent ? '[ВАЖНО] ' : ''}${n.title}`;
+ if (n.condition) line += ` (${n.condition})`;
+ if (n.notes) line += ` — ${n.notes}`;
+ lines.push(line);
+ });
+ copyText(lines.join('\n'), 'Список для мастера скопирован');
+ }
+
+ function openCatalogPresetModal() {
+ const car = getCar();
+ const cur = car.catalogPreset || 'kuga1';
+ const optsHtml = Object.values(CATALOG_PRESETS).map(p => {
+ const isCur = p.id === cur;
+ return `
+ <button type="button" data-pick-preset="${p.id}" style="width:100%;text-align:left;padding:12px;border-radius:14px;border:1px solid ${isCur ? 'var(--blue)' : 'var(--border)'};background:${isCur ? 'var(--blue-bg)' : '#11141a'};">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+ <strong style="font-size:14px;color:${isCur ? '#60a5fa' : 'var(--text)'};">${esc(p.label)}</strong>
+ ${isCur ? '<span class="badge badge-blue">Выбран</span>' : ''}
+ </div>
+ <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">${esc(p.sub)}</div>
+ </button>
+ `;
+ }).join('');
+
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Каталог для «${esc(car.name)}»</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">Выберите шаблон каталога для этой машины. Все ваши добавленные детали и сохранённые артикулы останутся на месте.</p>
+ <div class="list-stack">${optsHtml}</div>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.querySelectorAll('[data-pick-preset]').forEach(btn => {
+ btn.onclick = () => {
+ car.catalogPreset = btn.dataset.pickPreset;
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Шаблон каталога обновлён');
+ };
+ });
+ }
+
  function renderHomeVinWidget(car) {
  const el = document.getElementById('home-vin-widget');
  const vin = normalizeVin(car.vin);
@@ -2047,7 +3158,7 @@
  </div>
  <div class="vin-hint">С артикулом откроет сразу цены. Если поле пустое — скопирует VIN и откроет подбор запчастей.</div>
  <button type="button" id="btn-open-catalog-from-home" class="btn btn-secondary btn-sm btn-full" style="margin-top:10px;justify-content:space-between;">
- <span>Справочник запчастей Kuga 1 (9 разделов)</span>
+ <span>Каталог: ${esc(getActiveCatalogPreset(car).label)}</span>
  <span style="color:#60a5fa;">Открыть →</span>
  </button>
  `;
@@ -2157,6 +3268,10 @@
  }
 
  function renderCatalogTab(car) {
+ const preset = getActiveCatalogPreset(car);
+ const catalogData = preset.data;
+ const subEl = document.getElementById('cat-subtitle');
+ if (subEl) subEl.textContent = preset.sub;
  const filtersEl = document.getElementById('cat-filters');
  const filterOpts = ['Все', 'С артикулом', 'По VIN', 'Мои номера'];
  filtersEl.innerHTML = filterOpts.map(f => `
@@ -2173,7 +3288,7 @@
  const listEl = document.getElementById('catalog-list');
  let totalMatched = 0;
 
- const groupsHtml = KUGA1_CATALOG.map(group => {
+ const groupsHtml = catalogData.map(group => {
  let items = getCatalogItemsForGroup(car, group);
 
  if (state.catalogFilter === 'С артикулом') {
@@ -2322,7 +3437,7 @@
  searchOnDrom(code, car);
  } else {
  const cleanName = name.replace(/\([^)]*\)/g, '').trim();
- const dromCar = { ...car, name: car.name && /kuga/i.test(car.name) ? car.name : 'Ford Kuga 1 2.5' };
+ const dromCar = { ...car, name: car.name || (preset.id === 'kuga1' ? 'Ford Kuga 1 2.5' : '') };
  searchOnDrom(cleanName, dromCar);
  }
  });
@@ -2333,7 +3448,7 @@
  btn.addEventListener('click', () => {
  const gid = btn.dataset.catGid;
  const itemId = btn.dataset.catPlan;
- const grp = KUGA1_CATALOG.find(g => g.id === gid);
+ const grp = catalogData.find(g => g.id === gid);
  if (!grp) return;
  const item = getCatalogItemsForGroup(car, grp).find(i => i.id === itemId);
  if (!item) return;
@@ -2364,13 +3479,14 @@
 
  function openCatalogItemModal(groupId, itemId) {
  const car = getCar();
- const group = KUGA1_CATALOG.find(g => g.id === groupId) || KUGA1_CATALOG[0];
+ const catalogData = getActiveCatalogPreset(car).data;
+ const group = catalogData.find(g => g.id === groupId) || catalogData[0];
  const allItems = getCatalogItemsForGroup(car, group);
  const existing = itemId ? allItems.find(i => i.id === itemId) : null;
  const isBuiltIn = existing && !existing.isCustomItem;
  const isCustomEdit = existing && existing.isCustomItem;
 
- const groupOpts = KUGA1_CATALOG.map(g =>
+ const groupOpts = catalogData.map(g =>
  `<option value="${esc(g.id)}" ${g.id === group.id ? 'selected' : ''}>${g.num}. ${esc(g.title)}</option>`
  ).join('');
 
@@ -2676,6 +3792,29 @@
  }
 
  function renderHistoryTab(car) {
+ const allHist = car.history || [];
+
+ // Доступные годы
+ const yearSet = new Set([String(new Date().getFullYear())]);
+ allHist.forEach(x => {
+ if (x.date && x.date.length >= 4) yearSet.add(x.date.slice(0, 4));
+ });
+ const years = Array.from(yearSet).sort((a, b) => b.localeCompare(a));
+ if (state.historyYear !== 'Все' && !years.includes(state.historyYear)) {
+ state.historyYear = 'Все';
+ }
+
+ const yearsEl = document.getElementById('hist-years');
+ yearsEl.innerHTML = ['Все', ...years].map(y => `
+ <button type="button" class="filter-chip ${state.historyYear === y ? 'active' : ''}" data-yr="${esc(y)}">${y === 'Все' ? 'Все годы' : y + ' г.'}</button>
+ `).join('');
+ yearsEl.querySelectorAll('[data-yr]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ state.historyYear = btn.dataset.yr;
+ renderHistoryTab(car);
+ });
+ });
+
  // Фильтры категорий
  const filtersEl = document.getElementById('hist-filters');
  const allCats = ['Все', ...HISTORY_CATEGORIES];
@@ -2689,9 +3828,80 @@
  });
  });
 
- // Фильтрация и сортировка
+ // Фильтрация по году (для разбивки)
+ const byYear = state.historyYear === 'Все'
+ ? allHist
+ : allHist.filter(x => (x.date || '').startsWith(state.historyYear));
+
+ // Разбивка по годам / категориям
+ const brCard = document.getElementById('hist-breakdown-card');
+ const byYearTotal = byYear.reduce((s, x) => s + (Number(x.cost) || 0), 0);
+ if (byYearTotal > 0) {
+ brCard.classList.remove('hidden');
+ let inner = '';
+ if (state.historyYear === 'Все' && years.length > 1) {
+ const yTotals = years.map(y => ({
+ y,
+ sum: allHist.filter(x => (x.date || '').startsWith(y)).reduce((s, x) => s + (Number(x.cost) || 0), 0)
+ })).filter(item => item.sum > 0);
+ const maxY = Math.max(...yTotals.map(i => i.sum), 1);
+ inner += `
+ <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">Расходы по годам (нажмите на год для фильтра)</div>
+ <div class="stat-bar-list" style="margin-bottom:12px;">
+ ${yTotals.map(item => `
+ <div class="stat-bar-row clickable" data-pick-yr="${item.y}">
+ <div class="stat-bar-head tabular">
+ <strong>${item.y} год</strong>
+ <span class="st-green" style="font-weight:700;">${fmtMoney(item.sum)}</span>
+ </div>
+ <div class="progress-track">
+ <div class="progress-fill bg-green" style="width:${Math.max(4, Math.round((item.sum / maxY) * 100))}%"></div>
+ </div>
+ </div>
+ `).join('')}
+ </div>
+ `;
+ }
+
+ const catSums = HISTORY_CATEGORIES.map(c => ({
+ c,
+ sum: byYear.filter(x => (x.category || 'Прочее') === c).reduce((s, x) => s + (Number(x.cost) || 0), 0)
+ })).filter(i => i.sum > 0).sort((a, b) => b.sum - a.sum);
+
+ inner += `
+ <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">По категориям ${state.historyYear === 'Все' ? '(за всё время)' : 'за ' + state.historyYear + ' г.'}</div>
+ <div class="stat-bar-list">
+ ${catSums.map(item => {
+ const pct = Math.round((item.sum / byYearTotal) * 100);
+ return `
+ <div class="stat-bar-row">
+ <div class="stat-bar-head tabular">
+ <span>${esc(item.c)}</span>
+ <span><strong>${fmtMoney(item.sum)}</strong> <span style="color:var(--text-dim);">(${pct}%)</span></span>
+ </div>
+ <div class="progress-track">
+ <div class="progress-fill" style="background:var(--blue);width:${Math.max(3, pct)}%"></div>
+ </div>
+ </div>
+ `;
+ }).join('')}
+ </div>
+ `;
+ brCard.innerHTML = inner;
+ brCard.querySelectorAll('[data-pick-yr]').forEach(row => {
+ row.addEventListener('click', () => {
+ state.historyYear = row.dataset.pickYr;
+ renderHistoryTab(car);
+ });
+ });
+ } else {
+ brCard.classList.add('hidden');
+ brCard.innerHTML = '';
+ }
+
+ // Полная фильтрация списка (год + категория + поиск)
  const q = state.historySearch.trim().toLowerCase();
- let list = [...(car.history || [])].sort((a, b) => {
+ let list = [...byYear].sort((a, b) => {
  if (a.date !== b.date) return (b.date || '').localeCompare(a.date || '');
  return (Number(b.mileage) || 0) - (Number(a.mileage) || 0);
  });
@@ -2709,6 +3919,8 @@
  }
 
  const totalCost = list.reduce((s, x) => s + (Number(x.cost) || 0), 0);
+ document.getElementById('hist-stat-count-lbl').textContent = state.historyYear === 'Все' ? 'Всего записей' : `Записей за ${state.historyYear} г.`;
+ document.getElementById('hist-stat-cost-lbl').textContent = state.historyYear === 'Все' ? 'Затраты всего' : `Затраты за ${state.historyYear} г.`;
  document.getElementById('hist-stat-count').textContent = fmtNum(list.length);
  document.getElementById('hist-stat-cost').textContent = fmtMoney(totalCost);
 
@@ -2831,7 +4043,17 @@
  <div class="list-stack" style="margin-bottom:14px;">${carsHtml}</div>
  <button type="button" id="btn-new-car" class="btn btn-primary btn-full">+ Добавить автомобиль</button>
 
- <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+ <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+ <div class="form-label">Защита входа и Push-уведомления</div>
+ <div class="list-stack" style="gap:8px;">
+ <button type="button" id="btn-open-security" class="btn btn-secondary btn-full" style="justify-content:space-between;">
+ <span>🔒 Отпечаток / PIN и Push-напоминания</span>
+ <span style="color:#60a5fa;">Открыть →</span>
+ </button>
+ </div>
+ </div>
+
+ <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
  <div class="form-label">Резервная копия (JSON)</div>
  <div class="form-row">
  <button type="button" id="btn-export" class="btn btn-secondary btn-sm">Экспорт JSON</button>
@@ -2843,6 +4065,7 @@
 
  document.getElementById('m-close').onclick = closeModal;
  document.getElementById('btn-new-car').onclick = () => openCarFormModal(null);
+ document.getElementById('btn-open-security').onclick = () => openSecurityAndPushModal();
 
  document.querySelectorAll('[data-pick-car]').forEach(b => {
  b.onclick = () => {
@@ -2906,6 +4129,176 @@
  };
  }
 
+ function getNativeSecurityState() {
+ if (window.AndroidBridge && typeof window.AndroidBridge.getSecurityState === 'function') {
+ try {
+ return JSON.parse(window.AndroidBridge.getSecurityState());
+ } catch (e) {}
+ }
+ return { supported: false, biometricEnabled: false, hasPin: false, biometricAvailable: false };
+ }
+
+ function openSecurityAndPushModal() {
+ const sec = getNativeSecurityState();
+ const pushOn = state.settings?.pushEnabled !== false;
+ const daysVal = Number(state.settings?.mileageRemindDays || 14);
+ const isApp = !!window.AndroidBridge;
+
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Защита и уведомления</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+
+ <div class="list-stack">
+ <div class="form-label" style="margin:0;">Push-уведомления (Android)</div>
+
+ <div class="setting-row">
+ <div>
+ <div style="font-size:13.5px;font-weight:700;">Уведомления ОСАГО и пробега</div>
+ <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">ОСАГО за 30, 14, 7, 3 и 1 день + напоминание о пробеге</div>
+ </div>
+ <button type="button" id="tog-push" class="toggle-pill ${pushOn ? 'on' : ''}" aria-label="Включить Push"></button>
+ </div>
+
+ <div class="setting-row">
+ <div>
+ <div style="font-size:13px;font-weight:700;">Напоминать о пробеге через</div>
+ <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Если давно не обновляли одометр</div>
+ </div>
+ <select class="select" id="sel-km-days" style="width:auto;padding:7px 10px;font-size:12.5px;">
+ <option value="7" ${daysVal === 7 ? 'selected' : ''}>7 дней</option>
+ <option value="14" ${daysVal === 14 ? 'selected' : ''}>14 дней</option>
+ <option value="30" ${daysVal === 30 ? 'selected' : ''}>30 дней</option>
+ </select>
+ </div>
+
+ ${isApp ? `<button type="button" id="btn-test-push" class="btn btn-secondary btn-sm btn-full">Отправить тестовое уведомление</button>` : `<div style="font-size:11.5px;color:var(--text-dim);">Системные Push-уведомления и биометрия работают в установленном Android-приложении (APK).</div>`}
+
+ <div class="form-label" style="margin:10px 0 0;">Вход в приложение</div>
+
+ <div class="setting-row">
+ <div>
+ <div style="font-size:13.5px;font-weight:700;">Отпечаток / Face ID</div>
+ <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${isApp ? (sec.biometricAvailable ? 'Системная защита при открытии' : 'Биометрия на телефоне не настроена') : 'Доступно в Android APK'}</div>
+ </div>
+ <button type="button" id="tog-bio" class="toggle-pill ${sec.biometricEnabled ? 'on' : ''}" ${!isApp ? 'disabled style="opacity:0.45;"' : ''}></button>
+ </div>
+
+ <div class="setting-row">
+ <div>
+ <div style="font-size:13.5px;font-weight:700;">4-значный PIN-код</div>
+ <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${sec.hasPin ? 'PIN-код установлен' : 'Не задан'}</div>
+ </div>
+ <div style="display:flex;gap:6px;">
+ <button type="button" id="btn-set-pin" class="btn btn-secondary btn-sm" ${!isApp ? 'disabled style="opacity:0.45;"' : ''}>${sec.hasPin ? 'Сменить' : 'Задать'}</button>
+ ${sec.hasPin && isApp ? `<button type="button" id="btn-del-pin" class="btn btn-danger-soft btn-sm">Убрать</button>` : ''}
+ </div>
+ </div>
+
+ ${(sec.biometricEnabled || sec.hasPin) && isApp ? `
+ <button type="button" id="btn-lock-now" class="btn btn-secondary btn-sm btn-full">Проверить экран блокировки сейчас</button>
+ ` : ''}
+ </div>
+ `);
+
+ document.getElementById('m-close').onclick = closeModal;
+
+ document.getElementById('tog-push').onclick = () => {
+ state.settings.pushEnabled = !state.settings.pushEnabled;
+ saveState();
+ openSecurityAndPushModal();
+ showToast(state.settings.pushEnabled ? 'Push-уведомления включены' : 'Push-уведомления выключены');
+ };
+
+ document.getElementById('sel-km-days').onchange = (e) => {
+ state.settings.mileageRemindDays = Number(e.target.value) || 14;
+ saveState();
+ showToast(`Напоминание о пробеге: раз в ${state.settings.mileageRemindDays} дн.`);
+ };
+
+ const testPushBtn = document.getElementById('btn-test-push');
+ if (testPushBtn) {
+ testPushBtn.onclick = () => {
+ if (window.AndroidBridge && typeof window.AndroidBridge.testNotification === 'function') {
+ window.AndroidBridge.testNotification();
+ showToast('Тестовое уведомление отправлено');
+ }
+ };
+ }
+
+ const bioBtn = document.getElementById('tog-bio');
+ if (bioBtn && isApp) {
+ bioBtn.onclick = () => {
+ if (!sec.biometricAvailable) {
+ showToast('Сначала настройте отпечаток или блокировку экрана в Android', true);
+ return;
+ }
+ const next = !sec.biometricEnabled;
+ window.AndroidBridge.setBiometricEnabled(next);
+ openSecurityAndPushModal();
+ showToast(next ? 'Вход по отпечатку включён' : 'Вход по отпечатку отключён');
+ };
+ }
+
+ const setPinBtn = document.getElementById('btn-set-pin');
+ if (setPinBtn && isApp) {
+ setPinBtn.onclick = () => openSetPinModal();
+ }
+ const delPinBtn = document.getElementById('btn-del-pin');
+ if (delPinBtn && isApp) {
+ delPinBtn.onclick = () => {
+ window.AndroidBridge.setPinCode('');
+ openSecurityAndPushModal();
+ showToast('PIN-код удалён');
+ };
+ }
+ const lockNowBtn = document.getElementById('btn-lock-now');
+ if (lockNowBtn && isApp) {
+ lockNowBtn.onclick = () => {
+ closeModal();
+ if (typeof window.AndroidBridge.lockNow === 'function') window.AndroidBridge.lockNow();
+ };
+ }
+ }
+
+ function openSetPinModal() {
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Задать 4-значный PIN</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-pin">
+ <div class="form-group">
+ <label class="form-label">Введите 4 цифры</label>
+ <input class="input tabular" style="font-size:22px;letter-spacing:0.35em;text-align:center;" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" required id="pin-1" placeholder="••••" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Повторите PIN</label>
+ <input class="input tabular" style="font-size:22px;letter-spacing:0.35em;text-align:center;" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" required id="pin-2" placeholder="••••" />
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Назад</button>
+ <button type="submit" class="btn btn-primary">Сохранить PIN</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = openSecurityAndPushModal;
+ document.getElementById('f-cancel').onclick = openSecurityAndPushModal;
+ document.getElementById('f-pin').onsubmit = (e) => {
+ e.preventDefault();
+ const p1 = document.getElementById('pin-1').value.trim();
+ const p2 = document.getElementById('pin-2').value.trim();
+ if (!/^\d{4}$/.test(p1)) { showToast('Нужно ровно 4 цифры', true); return; }
+ if (p1 !== p2) { showToast('PIN-коды не совпадают', true); return; }
+ if (window.AndroidBridge && typeof window.AndroidBridge.setPinCode === 'function') {
+ window.AndroidBridge.setPinCode(p1);
+ }
+ openSecurityAndPushModal();
+ showToast('PIN-код сохранён');
+ };
+ }
+
  function openCarFormModal(carId) {
  const ex = carId ? state.cars.find(c => c.id === carId) : null;
  openModal(`
@@ -2932,6 +4325,14 @@
  <label class="form-label">VIN-номер (или Frame)</label>
  <input class="input vin-code" id="f-car-vin" maxlength="20" value="${esc(ex?.vin || '')}" placeholder="Например: WF0RXXGCDR..." />
  </div>
+ <div class="form-group">
+ <label class="form-label">Каталог запчастей для этой машины</label>
+ <select class="select" id="f-car-preset">
+ <option value="kuga1" ${(ex?.catalogPreset || 'kuga1') === 'kuga1' ? 'selected' : ''}>Ford Kuga 1 (2.5T AWD)</option>
+ <option value="universal" ${ex?.catalogPreset === 'universal' ? 'selected' : ''}>Универсальный (9 разделов)</option>
+ <option value="empty" ${ex?.catalogPreset === 'empty' ? 'selected' : ''}>Свой каталог (пустой)</option>
+ </select>
+ </div>
  <div class="form-actions">
  <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
  <button type="submit" class="btn btn-primary">Сохранить</button>
@@ -2948,19 +4349,23 @@
  const year = Number(document.getElementById('f-car-year').value) || null;
  const km = Math.max(0, Number(document.getElementById('f-car-km').value) || 0);
  const vin = normalizeVin(vinInput.value);
+ const catalogPreset = document.getElementById('f-car-preset').value || 'universal';
  if (!name) return;
  if (ex) {
  ex.name = name;
  ex.year = year;
- ex.mileage = km;
+ touchCarMileage(ex, km);
  ex.vin = vin;
+ ex.catalogPreset = catalogPreset;
  } else {
- const nc = {
+ const nc = ensureCarDefaults({
  id: uid(),
  name,
  year,
  vin,
+ catalogPreset,
  mileage: km,
+ lastMileageUpdatedAt: todayISO(),
  photo: '',
  engineOil: { lastMileage: km, interval: 7500, brand: '' },
  gearboxOil: { lastMileage: km, interval: 50000, brand: '' },
@@ -2968,7 +4373,7 @@
  osagoArchive: [],
  plans: [],
  history: []
- };
+ });
  state.cars.push(nc);
  state.activeCarId = nc.id;
  }
@@ -3052,7 +4457,7 @@
  document.getElementById('f-cancel').onclick = closeModal;
  document.getElementById('f-km').onsubmit = (e) => {
  e.preventDefault();
- car.mileage = Math.max(0, Number(inp.value) || 0);
+ touchCarMileage(car, inp.value);
  saveState();
  renderAll();
  closeModal();
@@ -3149,7 +4554,7 @@
  const km = Math.max(0, Number(document.getElementById('od-km').value) || car.mileage);
  const cost = Math.max(0, Number(document.getElementById('od-cost').value) || 0);
  const note = document.getElementById('od-note').value.trim();
- if (km > car.mileage) car.mileage = km;
+ if (km > car.mileage) touchCarMileage(car, km);
  if (isEng) {
  car.engineOil.lastMileage = km;
  if (note) car.engineOil.brand = note;
@@ -3464,7 +4869,7 @@
  document.getElementById('f-comp').onsubmit = (e) => {
  e.preventDefault();
  const km = Math.max(0, Number(document.getElementById('cp-km').value) || 0);
- if (km > car.mileage) car.mileage = km;
+ if (km > car.mileage) touchCarMileage(car, km);
  car.history = car.history || [];
  car.history.unshift({
  id: uid(),
@@ -3598,7 +5003,7 @@
  btn.addEventListener('click', () => {
  const car = getCar();
  const add = Number(btn.dataset.quickKm);
- car.mileage = (Number(car.mileage) || 0) + add;
+ touchCarMileage(car, (Number(car.mileage) || 0) + add);
  saveState();
  renderAll();
  showToast(`+${fmtNum(add)} км → ${fmtNum(car.mileage)} км`);
@@ -3664,6 +5069,41 @@
 
  document.getElementById('btn-add-cat-item').addEventListener('click', () => {
  openCatalogItemModal('to', null);
+ });
+
+ document.getElementById('btn-cat-preset').addEventListener('click', openCatalogPresetModal);
+
+ // Заметки СТО
+ document.getElementById('btn-sto-add').addEventListener('click', () => openStoModal(null));
+ document.getElementById('btn-sto-copy').addEventListener('click', copyStoChecklistForMaster);
+ document.getElementById('btn-sto-clear-done').addEventListener('click', () => {
+ const car = getCar();
+ car.stoNotes = (car.stoNotes || []).filter(x => !x.done);
+ saveState();
+ renderAll();
+ showToast('Проверенные заметки очищены');
+ });
+ document.getElementById('sto-quick-form').addEventListener('submit', (e) => {
+ e.preventDefault();
+ const inp = document.getElementById('sto-quick-input');
+ const txt = inp.value.trim();
+ if (!txt) return;
+ const car = getCar();
+ car.stoNotes = car.stoNotes || [];
+ car.stoNotes.unshift({
+ id: uid(),
+ title: txt,
+ condition: '',
+ notes: '',
+ urgent: false,
+ done: false,
+ mileage: car.mileage,
+ createdAt: todayISO()
+ });
+ inp.value = '';
+ saveState();
+ renderAll();
+ showToast('Добавлено в список СТО');
  });
  }
 
