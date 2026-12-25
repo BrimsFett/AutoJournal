@@ -1219,6 +1219,205 @@
  font-size: 12px;
  }
 
+ /* Быстрые инструменты на главной (Документы + OBD-II) */
+ .tools-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 10px;
+ }
+ .tool-tile {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-lg);
+ padding: 12px;
+ text-align: left;
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ transition: background 0.15s, border-color 0.15s, transform 0.12s;
+ }
+ .tool-tile:active {
+ transform: scale(0.98);
+ background: var(--card-2);
+ }
+ .tool-tile-top {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+ }
+ .tool-icon {
+ width: 32px;
+ height: 32px;
+ border-radius: 10px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .tool-title {
+ font-size: 13.5px;
+ font-weight: 700;
+ color: var(--text);
+ line-height: 1.2;
+ }
+ .tool-sub {
+ font-size: 11px;
+ color: var(--text-muted);
+ line-height: 1.25;
+ }
+
+ /* Шапка подэкрана с кнопкой «Назад» */
+ .subpage-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ }
+ .subpage-left {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ min-width: 0;
+ flex: 1;
+ }
+ .back-btn {
+ width: 36px;
+ height: 36px;
+ border-radius: 11px;
+ background: var(--card);
+ border: 1px solid var(--border);
+ color: var(--text);
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .back-btn:active {
+ transform: scale(0.95);
+ background: var(--card-2);
+ }
+
+ /* Переключатель подвкладок (сегментный контрол) */
+ .seg-tabs {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 6px;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 4px;
+ }
+ .seg-tabs.cols-3 {
+ grid-template-columns: 1fr 1fr 1fr;
+ }
+ .seg-btn {
+ padding: 8px 6px;
+ border-radius: 10px;
+ font-size: 12px;
+ font-weight: 700;
+ color: var(--text-muted);
+ text-align: center;
+ transition: background 0.15s, color 0.15s;
+ }
+ .seg-btn.active {
+ background: var(--blue-bg);
+ color: #60a5fa;
+ }
+
+ /* Госномер РФ */
+ .plate-badge {
+ display: inline-flex;
+ align-items: center;
+ background: #f3f5f8;
+ color: #11141a;
+ border: 2px solid #323a48;
+ border-radius: 8px;
+ padding: 4px 10px;
+ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ font-size: 16px;
+ font-weight: 800;
+ letter-spacing: 0.08em;
+ }
+
+ /* Сетка сканов документов */
+ .doc-photos-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 10px;
+ }
+ .doc-photo-card {
+ background: #11141a;
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ }
+ .doc-photo-thumb {
+ width: 100%;
+ height: 105px;
+ object-fit: cover;
+ display: block;
+ cursor: pointer;
+ background: #0c0e12;
+ }
+ .doc-photo-empty {
+ width: 100%;
+ height: 105px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 5px;
+ color: var(--text-dim);
+ font-size: 11px;
+ cursor: pointer;
+ }
+ .doc-photo-foot {
+ padding: 7px 9px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 4px;
+ border-top: 1px solid var(--border);
+ }
+
+ /* Шпаргалка ТТХ */
+ .spec-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ padding: 9px 11px;
+ background: #11141a;
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ }
+ .spec-label {
+ font-size: 12px;
+ color: var(--text-muted);
+ }
+ .spec-val {
+ font-size: 13px;
+ font-weight: 700;
+ color: var(--text);
+ margin-top: 2px;
+ }
+
+ /* OBD-II карточки */
+ .obd-code-pill {
+ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ font-size: 14px;
+ font-weight: 800;
+ letter-spacing: 0.06em;
+ padding: 3px 9px;
+ border-radius: 8px;
+ background: var(--blue-bg);
+ color: #60a5fa;
+ border: 1px solid rgba(59, 130, 246, 0.35);
+ }
+
  /* Переключатели настроек */
  .setting-row {
  display: flex;
@@ -1573,6 +1772,9 @@
  <!-- Компактный виджет ОСАГО на главной -->
  <div id="home-osago-widget" class="card osago-mini"></div>
 
+ <!-- Инструменты: Документы/Шпаргалка и OBD-II -->
+ <div id="home-tools-grid" class="tools-grid"></div>
+
  <!-- Блок «Ближайшие планы» -->
  <div class="card">
  <div class="card-header">
@@ -1676,7 +1878,10 @@
  <h1 class="section-title">История ремонтов</h1>
  <p class="section-sub">Выполненные работы и затраты</p>
  </div>
+ <div style="display:flex;gap:6px;flex-shrink:0;">
+ <button type="button" id="btn-service-book-hist" class="btn btn-secondary btn-sm">📄 Книжка</button>
  <button type="button" id="btn-add-history" class="btn btn-primary btn-sm">+ Запись</button>
+ </div>
  </div>
 
  <div id="hist-years" class="filter-row"></div>
@@ -1702,6 +1907,52 @@
  <div id="hist-filters" class="filter-row"></div>
 
  <div id="history-list" class="list-stack"></div>
+ </section>
+ <!-- ==================== 7. ДОКУМЕНТЫ И ШПАРГАЛКА ==================== -->
+ <section id="tab-docs" class="tab-section">
+ <div class="subpage-head">
+ <div class="subpage-left">
+ <button type="button" class="back-btn" data-back-home="1" title="Назад">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+ </button>
+ <div style="min-width:0;">
+ <h1 class="section-title">Документы и шпаргалка</h1>
+ <p class="section-sub">Цифровой бардачок, ТТХ и мастера</p>
+ </div>
+ </div>
+ </div>
+
+ <div id="docs-subtabs" class="seg-tabs cols-3">
+ <button type="button" class="seg-btn active" data-docs-sub="docs">Документы</button>
+ <button type="button" class="seg-btn" data-docs-sub="specs">Шпаргалка</button>
+ <button type="button" class="seg-btn" data-docs-sub="contacts">Мастера</button>
+ </div>
+
+ <div id="docs-content" class="list-stack"></div>
+ <input type="file" id="input-doc-photo" accept="image/*" class="hidden" />
+ </section>
+
+ <!-- ==================== 8. СПРАВОЧНИК И ЖУРНАЛ OBD-II ==================== -->
+ <section id="tab-obd" class="tab-section">
+ <div class="subpage-head">
+ <div class="subpage-left">
+ <button type="button" class="back-btn" data-back-home="1" title="Назад">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+ </button>
+ <div style="min-width:0;">
+ <h1 class="section-title">OBD-II ошибки</h1>
+ <p class="section-sub">Офлайн-справочник и журнал диагностики</p>
+ </div>
+ </div>
+ <button type="button" id="btn-obd-add-log" class="btn btn-primary btn-sm">+ В журнал</button>
+ </div>
+
+ <div id="obd-subtabs" class="seg-tabs">
+ <button type="button" class="seg-btn active" data-obd-sub="ref">Справочник</button>
+ <button type="button" class="seg-btn" data-obd-sub="log">Журнал (<span id="obd-log-cnt">0</span>)</button>
+ </div>
+
+ <div id="obd-content" class="list-stack"></div>
  </section>
  </main>
 
@@ -1824,11 +2075,18 @@
  openCatalogGroups: { to: true },
  openHomeExtra: false,
  openHomeTires: false,
+ docsSubTab: 'docs',
+ obdSubTab: 'ref',
+ obdSearch: '',
+ obdGroup: 'Все',
+ pendingDocPhotoSlot: null,
  settings: {
  pushEnabled: true,
  mileageRemindDays: 14
  }
  };
+
+ const OBD_CODES = [{"c":"P0299","g":"2.5T / Турбина","s":"high","t":"Недодув турбокомпрессора (низкое давление наддува)","p":"Негерметичность патрубков интеркулера, рваная мембрана байпаса, неисправность клапана N75 (Volvo 30670449) или заклинивание вестгейта."},{"c":"P0234","g":"2.5T / Турбина","s":"high","t":"Передув турбокомпрессора (превышен предел наддува)","p":"Подклинивание актуатора вестгейта, неисправность соленоида N75, перепутанные/слетевшие вакуумные трубки, датчик MAP."},{"c":"P0243","g":"2.5T / Турбина","s":"high","t":"Неисправность цепи соленоида управления турбиной (N75)","p":"Обрыв проводки, окисление разъёма или выход из строя самого клапана управления наддувом."},{"c":"P0244","g":"2.5T / Турбина","s":"med","t":"Клапан управления турбиной (N75) — выход из диапазона","p":"Подклинивание соленоида N75, утечка вакуума/давления в управляющей магистрали."},{"c":"P2263","g":"2.5T / Турбина","s":"high","t":"Нарушение эффективности системы турбонаддува","p":"Подсос/утечка в контуре интеркулера, заедание актуатора, грязный датчик MAP/MAF."},{"c":"P0016","g":"2.5T / Турбина","s":"high","t":"Рассогласование положения коленвала и впускного распредвала","p":"Перескок ремня ГРМ, износ муфты VVT, неисправность клапана VVT или грязное масло."},{"c":"P0017","g":"2.5T / Турбина","s":"high","t":"Рассогласование положения коленвала и выпускного распредвала","p":"Смещение меток ГРМ, износ муфты/клапана фазорегулятора выпуска."},{"c":"P0026","g":"2.5T / Турбина","s":"med","t":"Клапан управления фазами (VVT) впуска — диапазон/эффективность","p":"Засорение сетки соленоида VVT, низкий уровень/качество масла, износ муфты."},{"c":"P0027","g":"2.5T / Турбина","s":"med","t":"Клапан управления фазами (VVT) выпуска — диапазон/эффективность","p":"Загрязнение клапана VVT, падение давления масла, неисправность проводки."},{"c":"P0011","g":"2.5T / Турбина","s":"med","t":"Чрезмерное опережение фаз впускного распредвала","p":"Подклинивание электромагнитного клапана VVT, загрязнение масляных каналов."},{"c":"P0014","g":"2.5T / Турбина","s":"med","t":"Чрезмерное опережение фаз выпускного распредвала","p":"Клапан VVT выпуска, грязное масло, износ муфты распредвала."},{"c":"P0128","g":"2.5T / Турбина","s":"med","t":"Температура ОЖ ниже температуры открытия термостата","p":"Заклинил термостат в открытом положении (частая проблема 2.5T) или врёт ДТОЖ."},{"c":"P0117","g":"2.5T / Турбина","s":"med","t":"Датчик температуры ОЖ (ДТОЖ) — низкий уровень сигнала","p":"Короткое замыкание в цепи датчика или неисправность самого ДТОЖ."},{"c":"P0118","g":"2.5T / Турбина","s":"med","t":"Датчик температуры ОЖ (ДТОЖ) — высокий уровень сигнала","p":"Обрыв провода, снята фишка датчика или неисправность ДТОЖ."},{"c":"P0480","g":"2.5T / Турбина","s":"high","t":"Неисправность цепи управления вентилятором охлаждения","p":"Сгнил тонкий управляющий провод на блок вентилятора (типичная болячка Ford C1) или отказал сам блок."},{"c":"P0171","g":"Топливо / Воздух","s":"med","t":"Слишком бедная топливовоздушная смесь (Банк 1)","p":"Для 2.5T в первую очередь проверить мембрану маслоотделителя ВКГ (свист!), подсос воздуха во впуске, ДМРВ (MAF) и давление топлива."},{"c":"P0172","g":"Топливо / Воздух","s":"med","t":"Слишком богатая топливовоздушная смесь (Банк 1)","p":"Утечка наддува после MAF, подтекание форсунок, грязный ДМРВ, неисправный верхний лямбда-зонд или клапан абсорбера EVAP."},{"c":"P2187","g":"Топливо / Воздух","s":"med","t":"Бедная смесь на холостом ходу","p":"Подсос неучтённого воздуха на ХХ, прорыв мембраны маслоотделителя (ВКГ), треснувший вакуумный шланг."},{"c":"P2188","g":"Топливо / Воздух","s":"med","t":"Богатая смесь на холостом ходу","p":"Заклинивший в открытом состоянии клапан продувки абсорбера, льющие форсунки, повышенное давление топлива."},{"c":"P2177","g":"Топливо / Воздух","s":"med","t":"Бедная смесь под нагрузкой (вне холостого хода)","p":"Падение производительности бензонасоса (забита сетка в баке), грязный MAF, датчик давления топлива."},{"c":"P2178","g":"Топливо / Воздух","s":"med","t":"Богатая смесь под нагрузкой","p":"Утечка воздуха в патрубках интеркулера под наддувом, неисправность MAF или лямбда-зонда."},{"c":"P0100","g":"Топливо / Воздух","s":"med","t":"Неисправность цепи датчика расхода воздуха (ДМРВ / MAF)","p":"Обрыв проводки, плохой контакт в фишке или выход датчика MAF из строя."},{"c":"P0101","g":"Топливо / Воздух","s":"med","t":"ДМРВ (MAF) — выход сигнала из допустимого диапазона","p":"Загрязнение чувствительного элемента MAF, подсос воздуха после фильтра, трещина патрубка интеркулера."},{"c":"P0102","g":"Топливо / Воздух","s":"med","t":"ДМРВ (MAF) — низкий уровень сигнала","p":"Замыкание на массу, неисправность датчика или обрыв питания."},{"c":"P0106","g":"Топливо / Воздух","s":"med","t":"Датчик давления наддува (MAP) — неверный диапазон сигнала","p":"Замасливание датчика MAP на интеркулере, утечка наддува или неисправность самого датчика."},{"c":"P0107","g":"Топливо / Воздух","s":"med","t":"Датчик MAP — низкий уровень сигнала","p":"Замыкание сигнального провода на массу, неисправность MAP."},{"c":"P0108","g":"Топливо / Воздух","s":"med","t":"Датчик MAP — высокий уровень сигнала","p":"Обрыв массы датчика, замыкание на +5В или отказ MAP."},{"c":"P0113","g":"Топливо / Воздух","s":"low","t":"Датчик температуры впускаемого воздуха (IAT) — высокий сигнал","p":"Обрыв цепи или снята фишка датчика (встроен в MAP/MAF)."},{"c":"P0087","g":"Топливо / Воздух","s":"high","t":"Слишком низкое давление в топливной рампе","p":"Умирающий бензонасос, забитая сетка в баке, неисправный блок управления насосом (PEM) или датчик давления топлива."},{"c":"P0089","g":"Топливо / Воздух","s":"med","t":"Нарушение работы регулятора / системы давления топлива","p":"Датчик давления топлива на рампе, блок PEM, подсос/засор в подаче топлива."},{"c":"P0191","g":"Топливо / Воздух","s":"med","t":"Датчик давления топлива в рампе — выход из диапазона","p":"Неисправность датчика на рампе (типично для 2.5T), сбои давления от насоса."},{"c":"P0193","g":"Топливо / Воздух","s":"high","t":"Датчик давления топлива в рампе — высокий сигнал","p":"Обрыв проводки или выход из строя датчика давления на топливной рампе."},{"c":"P0130","g":"Топливо / Воздух","s":"med","t":"Неисправность цепи верхнего лямбда-зонда (Банк 1, Датчик 1)","p":"Окисление разъёма, обрыв проводки, отравление датчика некачественным топливом."},{"c":"P0133","g":"Топливо / Воздух","s":"med","t":"Медленный отклик верхнего лямбда-зонда","p":"Старение лямбда-зонда, подсос воздуха в выпускной коллектор до датчика."},{"c":"P0135","g":"Топливо / Воздух","s":"med","t":"Неисправность цепи подогрева верхнего лямбда-зонда","p":"Перегорел нагреватель внутри датчика, предохранитель или обрыв жгута."},{"c":"P0136","g":"Топливо / Воздух","s":"low","t":"Неисправность цепи нижнего лямбда-зонда (после катализатора)","p":"Обрыв провода под днищем, коррозия фишки или отказ второго датчика."},{"c":"P0141","g":"Топливо / Воздух","s":"low","t":"Неисправность цепи подогрева нижнего лямбда-зонда","p":"Сгорел подогрев второго датчика кислорода или повреждён провод."},{"c":"P2195","g":"Топливо / Воздух","s":"med","t":"Сигнал верхнего лямбда-зонда завис в «бедной» зоне","p":"Сильный подсос воздуха (ВКГ/впуск), низкое давление топлива или отказ лямбды."},{"c":"P2196","g":"Топливо / Воздух","s":"med","t":"Сигнал верхнего лямбда-зонда завис в «богатой» зоне","p":"Перелив форсунки, неисправный датчик кислорода, открытый клапан EVAP."},{"c":"P0420","g":"Топливо / Воздух","s":"low","t":"Низкая эффективность катализатора (ниже порога)","p":"Выработка ресурса катализатора, некачественный бензин, старение нижнего лямбда-зонда или трещина в выхлопе."},{"c":"P0441","g":"Топливо / Воздух","s":"low","t":"Неправильная пропускная способность системы улавливания паров (EVAP)","p":"Залипание клапана продувки абсорбера, негерметичная крышка бензобака."},{"c":"P0442","g":"Топливо / Воздух","s":"low","t":"Небольшая утечка в системе EVAP","p":"Неплотно закручена крышка топливного бака, микротрещина трубки абсорбера."},{"c":"P0443","g":"Топливо / Воздух","s":"low","t":"Неисправность электрической цепи клапана продувки абсорбера","p":"Обрыв обмотки клапана EVAP или проводки к нему."},{"c":"P0455","g":"Топливо / Воздух","s":"low","t":"Крупная утечка в системе EVAP","p":"Открыта/неисправна крышка бака, слетел шланг с клапана продувки."},{"c":"P0456","g":"Топливо / Воздух","s":"low","t":"Очень малая утечка в системе EVAP","p":"Уплотнение крышки бака или клапан EVAP."},{"c":"P0121","g":"Топливо / Воздух","s":"med","t":"Датчик положения дроссельной заслонки — выход из диапазона","p":"Грязный дроссель, износ дорожек, плохой контакт в фишке дросселя."},{"c":"P0122","g":"Топливо / Воздух","s":"high","t":"Датчик положения дроссельной заслонки — низкий сигнал","p":"Проводка к дросселю или неисправность узла дроссельной заслонки."},{"c":"P2101","g":"Топливо / Воздух","s":"high","t":"Ошибка привода электронной дроссельной заслонки","p":"Подклинивание нагаром, слабый АКБ или окисление контактов фишки дросселя."},{"c":"P2110","g":"Топливо / Воздух","s":"high","t":"Принудительное ограничение мощности (аварийный режим дросселя)","p":"Сопутствующая ошибка при сбое дросселя, педали газа или наддува."},{"c":"P2122","g":"Топливо / Воздух","s":"high","t":"Датчик положения педали акселератора — низкий сигнал","p":"Окисление разъёма педали газа (часто попадает влага с коврика) или износ педали."},{"c":"P2135","g":"Топливо / Воздух","s":"high","t":"Рассогласование датчиков положения дроссельной заслонки A/B","p":"Плохой контакт в разъёме дросселя или износ самого узла."},{"c":"P0505","g":"Топливо / Воздух","s":"med","t":"Неисправность системы регулирования холостого хода","p":"Загрязнение дроссельной заслонки, подсос воздуха."},{"c":"P0507","g":"Топливо / Воздух","s":"med","t":"Обороты холостого хода выше нормы","p":"Подсос воздуха во впуске или рваная мембрана маслоотделителя ВКГ."},{"c":"P0300","g":"Зажигание","s":"high","t":"Множественные случайные пропуски воспламенения","p":"Изношенные свечи, подсос воздуха (ВКГ), низкое давление топлива, плохой бензин, сбой катушек."},{"c":"P0301","g":"Зажигание","s":"high","t":"Пропуски воспламенения в 1-м цилиндре","p":"Свеча, индивидуальная катушка зажигания (поменяйте местами с соседней для проверки), форсунка, компрессия."},{"c":"P0302","g":"Зажигание","s":"high","t":"Пропуски воспламенения во 2-м цилиндре","p":"Свеча, катушка зажигания (Bosch 0221604010), разъём катушки, форсунка."},{"c":"P0303","g":"Зажигание","s":"high","t":"Пропуски воспламенения в 3-м цилиндре","p":"Свеча, катушка зажигания, проводка к катушке, форсунка."},{"c":"P0304","g":"Зажигание","s":"high","t":"Пропуски воспламенения в 4-м цилиндре","p":"Свеча, катушка зажигания, форсунка, подсос воздуха."},{"c":"P0305","g":"Зажигание","s":"high","t":"Пропуски воспламенения в 5-м цилиндре (мотор 2.5T)","p":"Свеча или катушка 5-го цилиндра, целостность проводки в косе над клапанной крышкой."},{"c":"P0351","g":"Зажигание","s":"high","t":"Неисправность первичной/вторичной цепи катушки зажигания 1","p":"Сгоревшая катушка, рассохшаяся от жары проводка/фишка катушки."},{"c":"P0352","g":"Зажигание","s":"high","t":"Неисправность цепи катушки зажигания 2","p":"Катушка 2-го цилиндра или повреждение её разъёма."},{"c":"P0353","g":"Зажигание","s":"high","t":"Неисправность цепи катушки зажигания 3","p":"Катушка 3-го цилиндра или обрыв в жгуте."},{"c":"P0354","g":"Зажигание","s":"high","t":"Неисправность цепи катушки зажигания 4","p":"Катушка 4-го цилиндра или проводка."},{"c":"P0355","g":"Зажигание","s":"high","t":"Неисправность цепи катушки зажигания 5","p":"Катушка 5-го цилиндра или проводка."},{"c":"P0325","g":"Зажигание","s":"med","t":"Неисправность цепи датчика детонации","p":"Обрыв провода датчика детонации, ослабление затяжки или выход датчика из строя."},{"c":"P0335","g":"Зажигание","s":"high","t":"Неисправность датчика положения коленвала (ДПКВ)","p":"Обрыв проводки, загрязнение датчика стружкой, отказ ДПКВ (мотор может глохнуть/не заводиться)."},{"c":"P0340","g":"Зажигание","s":"high","t":"Неисправность датчика положения распредвала (ДПРВ)","p":"Проводка, сам датчик ДПРВ или сбой меток ГРМ."},{"c":"P0700","g":"КПП / AWD","s":"high","t":"Общий запрос неисправности от блока управления АКПП (TCM)","p":"Сигнализирует, что в блоке TCM сохранена конкретная ошибка — нужно прочитать ошибки именно блока КПП."},{"c":"P0705","g":"КПП / AWD","s":"med","t":"Неисправность датчика положения селектора АКПП (TR)","p":"Окисление разъёма ингибитора на коробке, сбита регулировка троса селектора."},{"c":"P0715","g":"КПП / AWD","s":"high","t":"Неисправность датчика частоты вращения входного вала АКПП","p":"Проводка, датчик скорости вала на Aisin AW55-51SN."},{"c":"P0720","g":"КПП / AWD","s":"high","t":"Неисправность датчика частоты вращения выходного вала АКПП","p":"Датчик выходного вала АКПП или его разъём."},{"c":"P0730","g":"КПП / AWD","s":"high","t":"Некорректное передаточное отношение АКПП (пробуксовка)","p":"Низкий уровень/старое масло ATF, износ гидроблока или фрикционов."},{"c":"P0731","g":"КПП / AWD","s":"high","t":"Некорректное передаточное отношение 1-й передачи","p":"Пробуксовка на 1-й передаче: проверить уровень масла ATF и работу соленоидов."},{"c":"P0732","g":"КПП / AWD","s":"high","t":"Некорректное передаточное отношение 2-й передачи","p":"Гидроблок, соленоиды переключения, уровень ATF."},{"c":"P0733","g":"КПП / AWD","s":"high","t":"Некорректное передаточное отношение 3-й передачи","p":"Гидроблок Aisin AW55-51SN, соленоид SLU/SLS/SLT или фрикционы."},{"c":"P0740","g":"КПП / AWD","s":"med","t":"Неисправность цепи муфты блокировки гидротрансформатора","p":"Соленоид SLU, проводка жгута АКПП."},{"c":"P0741","g":"КПП / AWD","s":"med","t":"Муфта блокировки гидротрансформатора — пробуксовка / не блокируется","p":"Износ накладки ГДТ, грязное масло ATF, износ соленоида блокировки."},{"c":"P0750","g":"КПП / AWD","s":"high","t":"Неисправность соленоида переключения A","p":"Обрыв/замыкание соленоида в гидроблоке или окисление жгута АКПП."},{"c":"P0755","g":"КПП / AWD","s":"high","t":"Неисправность соленоида переключения B","p":"Соленоид переключения или проводка АКПП."},{"c":"P0500","g":"КПП / AWD","s":"med","t":"Нет сигнала датчика скорости автомобиля (VSS)","p":"Сбой датчика ABS, обрыв проводки, ошибка блока ABS."},{"c":"C1111","g":"КПП / AWD","s":"high","t":"Неисправность насоса подкачки муфты Haldex (полный привод)","p":"Износ щёток или заклинивание насоса Haldex 4, забитая сетка, грязное масло — проверить ток насоса и фильтр."},{"c":"U0114","g":"КПП / AWD","s":"med","t":"Потеря связи с модулем полного привода (DEM / Haldex)","p":"Сгнил разъём/проводка под днищем у заднего редуктора, сгорел предохранитель AWD или коррозия платы DEM."},{"c":"P0562","g":"ABS / Сеть / Кузов","s":"med","t":"Низкое напряжение бортовой сети","p":"Разряженный/умирающий АКБ, плохой контакт клемм/массы на кузове, неисправность генератора."},{"c":"P0563","g":"ABS / Сеть / Кузов","s":"high","t":"Высокое напряжение бортовой сети (перезаряд)","p":"Неисправность реле-регулятора генератора."},{"c":"P1000","g":"ABS / Сеть / Кузов","s":"low","t":"Не завершены тесты готовности OBD-II (информационный код Ford)","p":"Нормально после снятия клеммы АКБ или сброса ошибок — исчезнет сам после нескольких поездок."},{"c":"P1260","g":"ABS / Сеть / Кузов","s":"high","t":"Блокировка запуска двигателя иммобилайзером (PATS)","p":"Не распознан ключ, слабая батарейка/антенна, пропайка приборной панели (болячка Ford C1)."},{"c":"P1632","g":"ABS / Сеть / Кузов","s":"med","t":"Неисправность интеллектуальной системы зарядки (Smart Charge)","p":"Обрыв управляющего провода от ЭБУ к генератору (3-пиновая фишка) или регулятор генератора."},{"c":"C1095","g":"ABS / Сеть / Кузов","s":"high","t":"Неисправность электродвигателя гидронасоса ABS","p":"Предохранитель ABS, плохой контакт массы/разъёма блока ABS или износ щёток моторчика."},{"c":"C1145","g":"ABS / Сеть / Кузов","s":"med","t":"Датчик скорости переднего правого колеса ABS","p":"Обрыв провода датчика, повреждение магнитного кольца на ступичном подшипнике."},{"c":"C1155","g":"ABS / Сеть / Кузов","s":"med","t":"Датчик скорости переднего левого колеса ABS","p":"Проводка, датчик ABS или магнитное кольцо ступицы."},{"c":"C1165","g":"ABS / Сеть / Кузов","s":"med","t":"Датчик скорости заднего правого колеса ABS","p":"Проводка к заднему кулаку, датчик ABS или задняя ступица."},{"c":"C1175","g":"ABS / Сеть / Кузов","s":"med","t":"Датчик скорости заднего левого колеса ABS","p":"Проводка, датчик ABS или задняя ступица."},{"c":"C1288","g":"ABS / Сеть / Кузов","s":"high","t":"Неисправность датчика давления тормозной жидкости (ESP)","p":"Классическая ошибка блока ABS ATE MK60 на Ford C1 (Kuga 1 / Focus 2): требуется ремкомплект/ремонт гидроблока ABS."},{"c":"C1306","g":"ABS / Сеть / Кузов","s":"med","t":"Не откалиброван датчик угла поворота руля (SAS)","p":"Сбой после снятия АКБ или сход-развала — требуется калибровка через FORScan."},{"c":"C1956","g":"ABS / Сеть / Кузов","s":"med","t":"Неисправность цепи датчика угла поворота руля","p":"Шлейф/датчик SAS под рулём или проводка."},{"c":"B1318","g":"ABS / Сеть / Кузов","s":"low","t":"Низкое напряжение аккумулятора в модуле кузова (GEM)","p":"Просадка АКБ при холодном пуске — проверить заряд и клеммы."},{"c":"B1600","g":"ABS / Сеть / Кузов","s":"high","t":"Нет сигнала от транспондера ключа (PATS)","p":"Ключ не считался антенной, проверьте второй ключ и пайку разъёма приборной панели."},{"c":"B2477","g":"ABS / Сеть / Кузов","s":"med","t":"Ошибка конфигурации модуля","p":"Сбой конфигурации после замены блока или правки параметров — проверить конфиг в FORScan."},{"c":"B103B","g":"ABS / Сеть / Кузов","s":"low","t":"Неисправность цепи датчика положения кузова (автокорректор ксенона)","p":"Закисшая/сломанная тяга или сгнивший разъём датчика уровня фар на рычаге подвески."},{"c":"U0001","g":"ABS / Сеть / Кузов","s":"high","t":"Ошибка высокоскоростной шины данных HS-CAN","p":"Классика Ford C1 — микротрещины пайки разъёма приборной панели (IPC) или окисление в блоке GEM."},{"c":"U0073","g":"ABS / Сеть / Кузов","s":"high","t":"Шина передачи данных CAN отключена (Bus Off)","p":"Замыкание линии CAN, пайка приборной панели или залитый водой блок."},{"c":"U0100","g":"ABS / Сеть / Кузов","s":"high","t":"Потеря связи с блоком управления двигателем (ECM/PCM)","p":"Пропайка разъёма приборной панели, реле питания PCM, предохранители под капотом."},{"c":"U0101","g":"ABS / Сеть / Кузов","s":"high","t":"Потеря связи с блоком управления АКПП (TCM)","p":"Проводка CAN, питание TCM, разъём приборной панели."},{"c":"U0121","g":"ABS / Сеть / Кузов","s":"high","t":"Потеря связи с блоком ABS / ESP","p":"Предохранитель ABS, разъём на блоке ABS, шина CAN."},{"c":"U0140","g":"ABS / Сеть / Кузов","s":"med","t":"Потеря связи с модулем кузова (BCM / GEM)","p":"Разъёмы блока GEM в ногах пассажира (часто задевают ногами при замене салонного фильтра!)."},{"c":"U0155","g":"ABS / Сеть / Кузов","s":"high","t":"Потеря связи с приборной панелью (IPC)","p":"Требуется пропайка главного разъёма приборной панели (известная болячка Ford C1)."},{"c":"U0401","g":"ABS / Сеть / Кузов","s":"med","t":"Получены некорректные данные от блока двигателя (PCM)","p":"Вторичная ошибка в ABS/ESP — сначала устраните основную ошибку по двигателю."},{"c":"U1900","g":"ABS / Сеть / Кузов","s":"med","t":"Сбой шины CAN — ошибка приёма данных (Ford)","p":"Пайка приборной панели IPC, просадка АКБ или плохой контакт в разъёмах GEM."}];
 
  // -------------------- УТИЛИТЫ --------------------
  function uid() {
@@ -2150,6 +2408,33 @@
  };
  }
 
+ function createDefaultSpecs(presetId) {
+ if (presetId === 'kuga1') {
+ return [
+ { id: 'sp_oil', label: 'Масло ДВС (2.5T HYDB)', value: '5,8 л • 5W-30 ACEA A5/B5 (WSS-M2C913-C/D)' },
+ { id: 'sp_atf', label: 'АКПП (Aisin AW55-51SN)', value: 'JWS 3309 / Type T-IV • част. ~4 л (полн. 8–12 л)' },
+ { id: 'sp_haldex', label: 'Муфта Haldex 4 (AWD)', value: '~0,85 л • Ford 1524498 / фильтр 1673828' },
+ { id: 'sp_diff', label: 'Угловая и задний редуктор', value: '75W-90 GL-5 • ~0,75 л + ~0,7 л' },
+ { id: 'sp_cool', label: 'Антифриз', value: '~7,5 л • G12+ (WSS-M97B44-D, оранжевый)' },
+ { id: 'sp_ps', label: 'Жидкость ЭГУР', value: '~1 л • зелёная WSS-M2C204-A2 / CHF 11S' },
+ { id: 'sp_brk', label: 'Тормозная жидкость', value: '~1 л • DOT 4 LV (Class 6, для ESP)' },
+ { id: 'sp_akb', label: 'Аккумулятор (АКБ)', value: '278×175×175 мм (низкий) • обр. полярн. • 60–75 А·ч' },
+ { id: 'sp_lamps', label: 'Лампы (штатный ксенон)', value: 'Ближний D1S 4300K • ПТФ H11 • W5W • PY21W' },
+ { id: 'sp_wipers', label: 'Щётки стеклоочистителя', value: 'Перед 600 + 400 мм (Pinch Tab) • Зад 330 мм' },
+ { id: 'sp_wheels', label: 'Колёса и крепёж', value: '5×108 • ЦО 63.3 • гайки M12×1.5 • момент 130 Н·м' }
+ ];
+ }
+ return [
+ { id: 'sp_oil', label: 'Масло ДВС', value: '' },
+ { id: 'sp_atf', label: 'Масло КПП / АКПП', value: '' },
+ { id: 'sp_cool', label: 'Антифриз', value: '' },
+ { id: 'sp_akb', label: 'Аккумулятор (АКБ)', value: '' },
+ { id: 'sp_lamps', label: 'Лампы оптики', value: '' },
+ { id: 'sp_wipers', label: 'Щётки стеклоочистителя', value: '' },
+ { id: 'sp_wheels', label: 'Колёса (разболтовка / давление)', value: '' }
+ ];
+ }
+
  function ensureCarDefaults(car) {
  if (!car) return car;
  if (!car.lastMileageUpdatedAt) car.lastMileageUpdatedAt = todayISO();
@@ -2165,6 +2450,29 @@
  if (!Array.isArray(car.stoNotes)) {
  car.stoNotes = [];
  }
+ if (!car.docs) {
+ car.docs = {
+ plate: '',
+ stsNumber: '',
+ licenseNumber: '',
+ licenseExpiry: '',
+ diagNumber: '',
+ diagExpiry: '',
+ photos: { stsFront: '', stsBack: '', license: '', extra: '' }
+ };
+ }
+ if (!car.docs.photos) {
+ car.docs.photos = { stsFront: '', stsBack: '', license: '', extra: '' };
+ }
+ if (!Array.isArray(car.specs)) {
+ car.specs = createDefaultSpecs(car.catalogPreset);
+ }
+ if (!Array.isArray(car.contacts)) {
+ car.contacts = [];
+ }
+ if (!Array.isArray(car.obdLog)) {
+ car.obdLog = [];
+ }
  return car;
  }
 
@@ -2174,8 +2482,9 @@
  }
 
  function syncAndroidBridge() {
- if (!window.AndroidBridge || typeof window.AndroidBridge.syncReminderData !== 'function') return;
+ if (!window.AndroidBridge) return;
  try {
+ if (typeof window.AndroidBridge.syncReminderData === 'function') {
  const payload = {
  pushEnabled: state.settings?.pushEnabled !== false,
  mileageRemindDays: Number(state.settings?.mileageRemindDays || 14),
@@ -2188,6 +2497,22 @@
  }))
  };
  window.AndroidBridge.syncReminderData(JSON.stringify(payload));
+ }
+ if (typeof window.AndroidBridge.syncWidgetData === 'function') {
+ const activeCar = getCar();
+ if (activeCar) {
+ const wPayload = {
+ carId: activeCar.id,
+ carName: activeCar.name || 'Автомобиль',
+ plate: activeCar.docs?.plate || '',
+ mileage: Number(activeCar.mileage) || 0,
+ engineOilLast: Number(activeCar.engineOil?.lastMileage || 0),
+ engineOilInterval: Math.max(500, Number(activeCar.engineOil?.interval || 7500)),
+ osagoEndDate: activeCar.osago?.endDate || ''
+ };
+ window.AndroidBridge.syncWidgetData(JSON.stringify(wPayload));
+ }
+ }
  } catch (e) {}
  }
 
@@ -2256,6 +2581,8 @@
  renderOsagoTab(car);
  renderPlanTab(car);
  renderHistoryTab(car);
+ renderDocsTab(car);
+ renderObdTab(car);
  renderNavBadges(car);
  }
 
@@ -2325,6 +2652,9 @@
 
  // Виджет ОСАГО на главной
  renderHomeOsagoWidget(car);
+
+ // Инструменты: Документы и OBD-II
+ renderHomeToolsGrid(car);
 
  // Ближайшие планы
  const listEl = document.getElementById('home-plans-list');
@@ -3973,6 +4303,948 @@
  listEl.querySelectorAll('[data-del-hist]').forEach(b => b.addEventListener('click', () => deleteHistoryConfirm(b.dataset.delHist)));
  }
 
+ // -------------------- ИНСТРУМЕНТЫ НА ГЛАВНОЙ (ДОКУМЕНТЫ + OBD-II) --------------------
+ function renderHomeToolsGrid(car) {
+ const el = document.getElementById('home-tools-grid');
+ if (!el) return;
+ const plate = (car.docs?.plate || '').trim();
+ const contactsCnt = (car.contacts || []).length;
+ const activeObdCnt = (car.obdLog || []).filter(x => x.status !== 'cleared').length;
+
+ el.innerHTML = `
+ <button type="button" class="tool-tile" id="tile-open-docs">
+ <div class="tool-tile-top">
+ <span class="tool-icon" style="background:var(--blue-bg);color:#60a5fa;">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+ </span>
+ ${plate ? `<span class="badge badge-gray tabular" style="font-size:10px;">${esc(plate)}</span>` : '<span class="badge badge-blue" style="font-size:10px;">Бардачок</span>'}
+ </div>
+ <div class="tool-title">Документы и шпаргалка</div>
+ <div class="tool-sub">СТС, права, ТТХ${contactsCnt ? ` • Мастеров: ${contactsCnt}` : ''}</div>
+ </button>
+
+ <button type="button" class="tool-tile" id="tile-open-obd">
+ <div class="tool-tile-top">
+ <span class="tool-icon" style="background:var(--amber-bg);color:var(--amber);">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+ </span>
+ ${activeObdCnt > 0 ? `<span class="badge badge-red tabular">${activeObdCnt} акт.</span>` : '<span class="badge badge-gray" style="font-size:10px;">Офлайн</span>'}
+ </div>
+ <div class="tool-title">Коды OBD-II</div>
+ <div class="tool-sub">Справочник ошибок и журнал</div>
+ </button>
+ `;
+
+ document.getElementById('tile-open-docs').addEventListener('click', () => switchTab('docs'));
+ document.getElementById('tile-open-obd').addEventListener('click', () => switchTab('obd'));
+ }
+
+ // -------------------- ДОКУМЕНТЫ, ШПАРГАЛКА И МАСТЕРА --------------------
+ function renderDocsTab(car) {
+ const sub = state.docsSubTab || 'docs';
+ document.querySelectorAll('[data-docs-sub]').forEach(b => {
+ b.classList.toggle('active', b.dataset.docsSub === sub);
+ });
+ const box = document.getElementById('docs-content');
+ if (!box) return;
+
+ if (sub === 'docs') {
+ const d = car.docs || {};
+ const ph = d.photos || {};
+ const licDays = d.licenseExpiry ? diffDaysFromToday(d.licenseExpiry) : null;
+ const diagDays = d.diagExpiry ? diffDaysFromToday(d.diagExpiry) : null;
+
+ const fmtExpBadge = (days) => {
+ if (days === null) return '';
+ if (days <= 0) return `<span class="badge badge-red">Просрочен</span>`;
+ if (days <= 30) return `<span class="badge badge-amber">${days} ${pluralDays(days)}</span>`;
+ return `<span class="badge badge-green">${days} ${pluralDays(days)}</span>`;
+ };
+
+ const photoSlots = [
+ { key: 'stsFront', label: 'СТС (лицевая)' },
+ { key: 'stsBack', label: 'СТС (оборотная)' },
+ { key: 'license', label: 'Водительские права' },
+ { key: 'extra', label: 'Доп. документ' }
+ ];
+
+ box.innerHTML = `
+ <div class="card">
+ <div class="card-header">
+ <strong style="font-size:14px;">Номера и реквизиты</strong>
+ <button type="button" id="btn-edit-docs" class="btn-ghost" style="color:#60a5fa;padding:4px 6px;">Изменить</button>
+ </div>
+
+ <div class="list-stack" style="gap:8px;">
+ <div class="policy-row" style="margin-top:0;">
+ <div>
+ <div style="font-size:10px;color:var(--text-dim);">Госномер автомобиля</div>
+ <div style="margin-top:4px;">
+ ${d.plate ? `<span class="plate-badge">${esc(d.plate)}</span>` : `<span style="font-size:13px;color:var(--text-dim);">Не указан</span>`}
+ </div>
+ </div>
+ ${d.plate ? `<button type="button" class="btn btn-secondary btn-sm" data-doc-copy="${esc(d.plate)}" data-doc-lbl="Госномер скопирован">Копировать</button>` : ''}
+ </div>
+
+ <div class="policy-row" style="margin-top:0;">
+ <div style="min-width:0;">
+ <div style="font-size:10px;color:var(--text-dim);">Номер СТС</div>
+ <div class="policy-number tabular" style="margin-top:2px;">${esc(d.stsNumber || 'Не указан')}</div>
+ </div>
+ ${d.stsNumber ? `<button type="button" class="btn btn-secondary btn-sm" data-doc-copy="${esc(d.stsNumber)}" data-doc-lbl="Номер СТС скопирован">Копир.</button>` : ''}
+ </div>
+
+ <div class="policy-row" style="margin-top:0;">
+ <div style="min-width:0;">
+ <div style="display:flex;align-items:center;gap:6px;">
+ <span style="font-size:10px;color:var(--text-dim);">Водительское удостоверение</span>
+ ${fmtExpBadge(licDays)}
+ </div>
+ <div class="policy-number tabular" style="margin-top:2px;">${esc(d.licenseNumber || 'Не указано')}</div>
+ ${d.licenseExpiry ? `<div style="font-size:11px;color:var(--text-muted);" class="tabular">Действует до ${fmtDate(d.licenseExpiry)}</div>` : ''}
+ </div>
+ ${d.licenseNumber ? `<button type="button" class="btn btn-secondary btn-sm" data-doc-copy="${esc(d.licenseNumber)}" data-doc-lbl="Номер прав скопирован">Копир.</button>` : ''}
+ </div>
+
+ <div class="policy-row" style="margin-top:0;">
+ <div style="min-width:0;">
+ <div style="display:flex;align-items:center;gap:6px;">
+ <span style="font-size:10px;color:var(--text-dim);">Диагностическая карта / ТО</span>
+ ${fmtExpBadge(diagDays)}
+ </div>
+ <div class="policy-number tabular" style="margin-top:2px;">${esc(d.diagNumber || 'Не указана')}</div>
+ ${d.diagExpiry ? `<div style="font-size:11px;color:var(--text-muted);" class="tabular">Действует до ${fmtDate(d.diagExpiry)}</div>` : ''}
+ </div>
+ ${d.diagNumber ? `<button type="button" class="btn btn-secondary btn-sm" data-doc-copy="${esc(d.diagNumber)}" data-doc-lbl="Номер карты скопирован">Копир.</button>` : ''}
+ </div>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <strong style="font-size:14px;">Фото и сканы документов</strong>
+ <span class="badge badge-gray">Под защитой PIN</span>
+ </div>
+ <div class="doc-photos-grid">
+ ${photoSlots.map(slot => {
+ const src = ph[slot.key] || '';
+ return `
+ <div class="doc-photo-card">
+ ${src
+ ? `<img src="${src}" class="doc-photo-thumb" data-doc-view="${slot.key}" alt="${esc(slot.label)}" />`
+ : `<div class="doc-photo-empty" data-doc-upload="${slot.key}">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+ <span>Загрузить</span>
+ </div>`
+ }
+ <div class="doc-photo-foot">
+ <span style="font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(slot.label)}</span>
+ <div style="display:flex;gap:4px;flex-shrink:0;">
+ ${src ? `<button type="button" class="part-mini-btn" style="padding:3px 6px;" data-doc-upload="${slot.key}">↻</button><button type="button" class="part-mini-btn ad" style="padding:3px 6px;" data-doc-del="${slot.key}">✕</button>` : ''}
+ </div>
+ </div>
+ </div>
+ `;
+ }).join('')}
+ </div>
+ </div>
+ `;
+
+ document.getElementById('btn-edit-docs').onclick = openDocsEditModal;
+ box.querySelectorAll('[data-doc-copy]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.docCopy, b.dataset.docLbl)));
+ box.querySelectorAll('[data-doc-view]').forEach(img => img.addEventListener('click', () => openLightbox(ph[img.dataset.docView])));
+ box.querySelectorAll('[data-doc-upload]').forEach(b => b.addEventListener('click', () => {
+ state.pendingDocPhotoSlot = b.dataset.docUpload;
+ document.getElementById('input-doc-photo').click();
+ }));
+ box.querySelectorAll('[data-doc-del]').forEach(b => b.addEventListener('click', () => {
+ car.docs.photos[b.dataset.docDel] = '';
+ saveState();
+ renderDocsTab(car);
+ showToast('Фото документа удалено');
+ }));
+ } else if (sub === 'specs') {
+ const specs = car.specs || [];
+ box.innerHTML = `
+ <div class="card">
+ <div class="card-header">
+ <strong style="font-size:14px;">Шпаргалка по машине</strong>
+ <button type="button" id="btn-add-spec" class="btn btn-primary btn-sm">+ Строка</button>
+ </div>
+ <div class="list-stack" style="gap:8px;">
+ ${!specs.length ? `<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:12px 0;">Шпаргалка пуста</div>` : specs.map(sp => `
+ <div class="spec-row">
+ <div style="min-width:0;flex:1;">
+ <div class="spec-label">${esc(sp.label)}</div>
+ <div class="spec-val">${esc(sp.value || 'Не указано')}</div>
+ </div>
+ <div style="display:flex;gap:4px;flex-shrink:0;">
+ ${sp.value ? `<button type="button" class="part-mini-btn" data-spec-copy="${esc(sp.value)}">Копир.</button>` : ''}
+ <button type="button" class="part-mini-btn" data-spec-edit="${esc(sp.id)}">Изм.</button>
+ </div>
+ </div>
+ `).join('')}
+ </div>
+ </div>
+ `;
+
+ document.getElementById('btn-add-spec').onclick = () => openSpecModal(null);
+ box.querySelectorAll('[data-spec-copy]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.specCopy, 'Скопировано')));
+ box.querySelectorAll('[data-spec-edit]').forEach(b => b.addEventListener('click', () => openSpecModal(b.dataset.specEdit)));
+ } else {
+ const contacts = car.contacts || [];
+ box.innerHTML = `
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+ <strong style="font-size:14px;">Проверенные мастера и СТО</strong>
+ <button type="button" id="btn-add-contact" class="btn btn-primary btn-sm">+ Контакт</button>
+ </div>
+ ${!contacts.length ? `
+ <div class="empty-box">
+ <strong>Список мастеров пуст</strong>
+ <p>Сохраните телефоны электрика, ходовщика, шиномонтажа и эвакуатора — позвонить можно будет в одно нажатие.</p>
+ </div>
+ ` : contacts.map(ct => `
+ <div class="item-card">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+ <div>
+ <span class="badge badge-blue" style="margin-bottom:5px;">${esc(ct.role || 'СТО / Сервис')}</span>
+ <h3 class="item-title">${esc(ct.name)}</h3>
+ </div>
+ ${ct.phone ? `<a href="tel:${esc(ct.phone.replace(/[^+\d]/g, ''))}" class="btn btn-emerald-soft btn-sm" style="text-decoration:none;">📞 Позвонить</a>` : ''}
+ </div>
+ ${ct.phone ? `<div class="item-meta tabular"><span>${esc(ct.phone)}</span></div>` : ''}
+ ${ct.address ? `<div class="item-meta"><span>📍 ${esc(ct.address)}</span></div>` : ''}
+ ${ct.note ? `<div class="item-notes">${esc(ct.note)}</div>` : ''}
+ <div class="item-actions" style="justify-content:flex-end;">
+ <button type="button" class="btn-ghost" data-ct-edit="${esc(ct.id)}">Изменить</button>
+ <button type="button" class="btn-ghost st-red" data-ct-del="${esc(ct.id)}">Удалить</button>
+ </div>
+ </div>
+ `).join('')}
+ `;
+
+ document.getElementById('btn-add-contact').onclick = () => openContactModal(null);
+ box.querySelectorAll('[data-ct-edit]').forEach(b => b.addEventListener('click', () => openContactModal(b.dataset.ctEdit)));
+ box.querySelectorAll('[data-ct-del]').forEach(b => b.addEventListener('click', () => {
+ car.contacts = (car.contacts || []).filter(x => x.id !== b.dataset.ctDel);
+ saveState();
+ renderAll();
+ showToast('Контакт удалён');
+ }));
+ }
+ }
+
+ function openDocsEditModal() {
+ const car = getCar();
+ const d = car.docs || {};
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Документы автомобиля</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-docs">
+ <div class="form-group">
+ <label class="form-label">Госномер</label>
+ <input class="input vin-code" id="dc-plate" value="${esc(d.plate || '')}" placeholder="А123ВС 154" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Серия и номер СТС</label>
+ <input class="input tabular" id="dc-sts" value="${esc(d.stsNumber || '')}" placeholder="99 01 123456" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Водительские права</label>
+ <input class="input tabular" id="dc-lic" value="${esc(d.licenseNumber || '')}" placeholder="99 12 345678" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Права действуют до</label>
+ <input class="input" type="date" id="dc-lic-exp" value="${d.licenseExpiry || ''}" />
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Диагностическая карта</label>
+ <input class="input tabular" id="dc-diag" value="${esc(d.diagNumber || '')}" placeholder="15-значный номер" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Техосмотр до</label>
+ <input class="input" type="date" id="dc-diag-exp" value="${d.diagExpiry || ''}" />
+ </div>
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-docs').onsubmit = (e) => {
+ e.preventDefault();
+ car.docs.plate = document.getElementById('dc-plate').value.trim().toUpperCase();
+ car.docs.stsNumber = document.getElementById('dc-sts').value.trim();
+ car.docs.licenseNumber = document.getElementById('dc-lic').value.trim();
+ car.docs.licenseExpiry = document.getElementById('dc-lic-exp').value || '';
+ car.docs.diagNumber = document.getElementById('dc-diag').value.trim();
+ car.docs.diagExpiry = document.getElementById('dc-diag-exp').value || '';
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Документы сохранены');
+ };
+ }
+
+ function openSpecModal(specId) {
+ const car = getCar();
+ const ex = specId ? (car.specs || []).find(x => x.id === specId) : null;
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${ex ? 'Редактировать параметр' : 'Новая строка шпаргалки'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-spec">
+ <div class="form-group">
+ <label class="form-label">Параметр / узел *</label>
+ <input class="input" id="sp-lbl" required value="${esc(ex?.label || '')}" placeholder="Например: Объём масла ДВС" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Значение / спецификация</label>
+ <input class="input" id="sp-val" value="${esc(ex?.value || '')}" placeholder="5,8 л • 5W-30 ACEA A5/B5" />
+ </div>
+ <div class="form-actions">
+ ${ex ? `<button type="button" class="btn btn-danger-soft" id="sp-del">Удалить</button>` : `<button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>`}
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ const cBtn = document.getElementById('f-cancel');
+ if (cBtn) cBtn.onclick = closeModal;
+ const dBtn = document.getElementById('sp-del');
+ if (dBtn) {
+ dBtn.onclick = () => {
+ car.specs = (car.specs || []).filter(x => x.id !== ex.id);
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Строка удалена');
+ };
+ }
+ document.getElementById('f-spec').onsubmit = (e) => {
+ e.preventDefault();
+ const label = document.getElementById('sp-lbl').value.trim();
+ const value = document.getElementById('sp-val').value.trim();
+ if (!label) return;
+ car.specs = car.specs || [];
+ if (ex) {
+ ex.label = label;
+ ex.value = value;
+ } else {
+ car.specs.push({ id: uid(), label, value });
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast('Шпаргалка обновлена');
+ };
+ }
+
+ function openContactModal(ctId) {
+ const car = getCar();
+ const ex = ctId ? (car.contacts || []).find(x => x.id === ctId) : null;
+ const roles = ['СТО / Сервис', 'Электрик / Диагност', 'Ходовая', 'Шиномонтаж', 'Кузов / Покраска', 'Эвакуатор', 'Запчасти'];
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${ex ? 'Редактировать контакт' : 'Новый мастер / СТО'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-ct">
+ <div class="form-group">
+ <label class="form-label">Имя мастера или название СТО *</label>
+ <input class="input" id="ct-name" required value="${esc(ex?.name || '')}" placeholder="Например: Алексей (электрик Ford)" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Специализация</label>
+ <select class="select" id="ct-role">
+ ${roles.map(r => `<option value="${esc(r)}" ${ex?.role === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+ </select>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Телефон</label>
+ <input class="input tabular" id="ct-phone" value="${esc(ex?.phone || '')}" placeholder="+7 (999) ..." />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Адрес</label>
+ <input class="input" id="ct-addr" value="${esc(ex?.address || '')}" placeholder="Улица, бокс..." />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Заметка</label>
+ <textarea class="textarea" rows="2" id="ct-note" placeholder="Что хорошо делает, режим работы...">${esc(ex?.note || '')}</textarea>
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ document.getElementById('f-ct').onsubmit = (e) => {
+ e.preventDefault();
+ const name = document.getElementById('ct-name').value.trim();
+ if (!name) return;
+ const data = {
+ id: ex ? ex.id : uid(),
+ name,
+ role: document.getElementById('ct-role').value,
+ phone: document.getElementById('ct-phone').value.trim(),
+ address: document.getElementById('ct-addr').value.trim(),
+ note: document.getElementById('ct-note').value.trim()
+ };
+ car.contacts = car.contacts || [];
+ if (ex) {
+ const idx = car.contacts.findIndex(x => x.id === ex.id);
+ if (idx >= 0) car.contacts[idx] = data;
+ } else {
+ car.contacts.push(data);
+ }
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(ex ? 'Контакт обновлён' : 'Контакт добавлен');
+ };
+ }
+
+ // -------------------- ОФЛАЙН-СПРАВОЧНИК И ЖУРНАЛ OBD-II --------------------
+ function decodeUnknownObdStructure(rawCode) {
+ const code = String(rawCode || '').trim().toUpperCase();
+ if (!/^[PCBU][0-3][0-9A-F]{3}$/.test(code)) return null;
+ const sysMap = {
+ P: 'Двигатель и трансмиссия (Powertrain)',
+ C: 'Шасси, тормоза ABS/ESP и полный привод (Chassis)',
+ B: 'Кузов, климат, свет и комфорт (Body)',
+ U: 'Сетевой обмен CAN-шины между блоками (Network)'
+ };
+ const stdMap = {
+ '0': 'Общий стандартный код OBD-II',
+ '1': 'Заводской код производителя (Ford / Volvo)',
+ '2': 'Общий расширенный стандартный код',
+ '3': 'Зарезервированный / расширенный заводской код'
+ };
+ const subP = {
+ '0': 'Общий контур / топливо и воздух',
+ '1': 'Дозирование топлива и воздуха',
+ '2': 'Топливная система / турбонаддув',
+ '3': 'Система зажигания и пропуски воспламенения',
+ '4': 'Экология, катализатор, EVAP, охлаждение',
+ '5': 'Скорость авто, холостой ход, бортовое питание',
+ '6': 'Электронный блок управления (ЭБУ) и выходы',
+ '7': 'Трансмиссия / АКПП',
+ '8': 'Трансмиссия / полный привод'
+ };
+ const sys = sysMap[code[0]] || '';
+ const std = stdMap[code[1]] || '';
+ const sub = code[0] === 'P' && subP[code[2]] ? `Подсистема: ${subP[code[2]]}.` : '';
+ return {
+ c: code,
+ g: 'Авторасшифровка',
+ s: 'med',
+ t: `${sys}`,
+ p: `${std}. ${sub} Точной записи нет в локальной базе — сохраните код в журнал или отправьте в заметки СТО для проверки сканером.`
+ };
+ }
+
+ function renderObdTab(car) {
+ const sub = state.obdSubTab || 'ref';
+ document.querySelectorAll('[data-obd-sub]').forEach(b => {
+ b.classList.toggle('active', b.dataset.obdSub === sub);
+ });
+ const logArr = car.obdLog || [];
+ const cntEl = document.getElementById('obd-log-cnt');
+ if (cntEl) cntEl.textContent = logArr.length;
+
+ const box = document.getElementById('obd-content');
+ if (!box) return;
+
+ if (sub === 'ref') {
+ const groups = ['Все', '2.5T / Турбина', 'Топливо / Воздух', 'Зажигание', 'КПП / AWD', 'ABS / Сеть / Кузов'];
+ const q = (state.obdSearch || '').trim();
+ const ql = q.toLowerCase();
+
+ let list = OBD_CODES;
+ if (state.obdGroup !== 'Все') {
+ list = list.filter(x => x.g === state.obdGroup);
+ }
+ if (ql) {
+ list = list.filter(x =>
+ x.c.toLowerCase().includes(ql) ||
+ x.t.toLowerCase().includes(ql) ||
+ x.p.toLowerCase().includes(ql)
+ );
+ }
+
+ const fallback = (!list.length && q) ? decodeUnknownObdStructure(q) : null;
+ const shown = fallback ? [fallback] : list.slice(0, 40);
+
+ const sevBadge = (s) => {
+ if (s === 'high') return '<span class="badge badge-red">Критично</span>';
+ if (s === 'low') return '<span class="badge badge-gray">Инфо</span>';
+ return '<span class="badge badge-amber">Средне</span>';
+ };
+
+ box.innerHTML = `
+ <div class="search-wrap">
+ <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+ <input type="text" id="obd-search-inp" class="input search-input" value="${esc(q)}" placeholder="Код (P0299, C1288) или слово (турбина, Haldex)..." />
+ </div>
+
+ <div class="filter-row">
+ ${groups.map(g => `<button type="button" class="filter-chip ${state.obdGroup === g ? 'active' : ''}" data-obd-grp="${esc(g)}">${esc(g)}</button>`).join('')}
+ </div>
+
+ ${!shown.length ? `
+ <div class="empty-box">
+ <strong>Код не найден</strong>
+ <p>Введите 5-значный код (например, P0299) для авторасшифровки структуры или ключевое слово на русском.</p>
+ </div>
+ ` : shown.map(item => `
+ <div class="item-card" style="gap:8px;">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+ <div style="display:flex;align-items:center;gap:6px;">
+ <span class="obd-code-pill">${esc(item.c)}</span>
+ <span class="badge badge-gray">${esc(item.g)}</span>
+ </div>
+ ${sevBadge(item.s)}
+ </div>
+ <h3 class="item-title">${esc(item.t)}</h3>
+ <div class="item-notes">${esc(item.p)}</div>
+ <div class="item-actions" style="justify-content:flex-end;gap:6px;">
+ <button type="button" class="part-mini-btn" data-obd-copy="${esc(item.c)}">Копир.</button>
+ <button type="button" class="part-mini-btn" data-obd-sto="${esc(item.c)}">→ В СТО</button>
+ <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px;font-size:11.5px;" data-obd-log="${esc(item.c)}">+ В журнал</button>
+ </div>
+ </div>
+ `).join('')}
+ ${!fallback && list.length > 40 ? `<div style="text-align:center;font-size:11.5px;color:var(--text-dim);">Показано 40 из ${list.length} кодов — уточните поиск сверху.</div>` : ''}
+ `;
+
+ const inp = document.getElementById('obd-search-inp');
+ inp.addEventListener('input', (e) => {
+ const pos = e.target.selectionStart;
+ state.obdSearch = e.target.value;
+ renderObdTab(car);
+ const ni = document.getElementById('obd-search-inp');
+ if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (_) {} }
+ });
+ box.querySelectorAll('[data-obd-grp]').forEach(b => b.addEventListener('click', () => {
+ state.obdGroup = b.dataset.obdGrp;
+ renderObdTab(car);
+ }));
+ box.querySelectorAll('[data-obd-copy]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.obdCopy, `Код ${b.dataset.obdCopy} скопирован`)));
+ box.querySelectorAll('[data-obd-log]').forEach(b => b.addEventListener('click', () => {
+ const code = b.dataset.obdLog;
+ const found = OBD_CODES.find(x => x.c === code) || decodeUnknownObdStructure(code);
+ openObdLogModal(null, { code, title: found?.t || '', notes: found?.p || '' });
+ }));
+ box.querySelectorAll('[data-obd-sto]').forEach(b => b.addEventListener('click', () => {
+ const code = b.dataset.obdSto;
+ const found = OBD_CODES.find(x => x.c === code) || decodeUnknownObdStructure(code);
+ car.stoNotes = car.stoNotes || [];
+ car.stoNotes.unshift({
+ id: uid(),
+ title: `Ошибка ${code}: ${found?.t || 'проверить сканером'}`,
+ condition: 'OBD-II диагностика',
+ notes: found?.p || '',
+ urgent: found?.s === 'high',
+ done: false,
+ mileage: car.mileage,
+ createdAt: todayISO()
+ });
+ saveState();
+ renderAll();
+ showToast(`Ошибка ${code} добавлена в СТО`);
+ }));
+ } else {
+ const sorted = [...logArr].sort((a, b) => {
+ if ((a.status === 'cleared') !== (b.status === 'cleared')) return a.status === 'cleared' ? 1 : -1;
+ return (b.date || '').localeCompare(a.date || '');
+ });
+
+ if (!sorted.length) {
+ box.innerHTML = `
+ <div class="empty-box">
+ <strong>Журнал ошибок OBD-II пуст</strong>
+ <p>Фиксируйте здесь коды со сканера ELM327 с датой и пробегом, чтобы видеть, какие ошибки повторяются.</p>
+ </div>
+ `;
+ return;
+ }
+
+ box.innerHTML = sorted.map(entry => {
+ const isCleared = entry.status === 'cleared';
+ return `
+ <div class="item-card" style="${isCleared ? 'opacity:0.7;' : ''}">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+ <span class="obd-code-pill">${esc(entry.code)}</span>
+ <span class="badge ${isCleared ? 'badge-green' : 'badge-red'}">${isCleared ? 'Сброшена' : 'Активна'}</span>
+ </div>
+ <h3 class="item-title">${esc(entry.title || 'Ошибка ЭБУ')}</h3>
+ <div class="item-meta tabular">
+ ${entry.date ? `<span>${fmtDate(entry.date)}</span>` : ''}
+ ${entry.mileage ? `<span>• ${fmtNum(entry.mileage)} км</span>` : ''}
+ </div>
+ ${entry.notes ? `<div class="item-notes">${esc(entry.notes)}</div>` : ''}
+ <div class="item-actions">
+ <div style="display:flex;gap:4px;">
+ <button type="button" class="btn-ghost" data-obdl-edit="${esc(entry.id)}">Изм.</button>
+ <button type="button" class="btn-ghost st-red" data-obdl-del="${esc(entry.id)}">Уд.</button>
+ </div>
+ <div style="display:flex;gap:6px;">
+ <button type="button" class="part-mini-btn" data-obdl-sto="${esc(entry.id)}">→ СТО</button>
+ <button type="button" class="btn ${isCleared ? 'btn-secondary' : 'btn-emerald-soft'} btn-sm" data-obdl-tog="${esc(entry.id)}">${isCleared ? 'Вернуть' : '✓ Сброшена'}</button>
+ </div>
+ </div>
+ </div>
+ `;
+ }).join('');
+
+ box.querySelectorAll('[data-obdl-tog]').forEach(b => b.addEventListener('click', () => {
+ const it = (car.obdLog || []).find(x => x.id === b.dataset.obdlTog);
+ if (!it) return;
+ it.status = it.status === 'cleared' ? 'active' : 'cleared';
+ saveState();
+ renderAll();
+ }));
+ box.querySelectorAll('[data-obdl-edit]').forEach(b => b.addEventListener('click', () => openObdLogModal(b.dataset.obdlEdit)));
+ box.querySelectorAll('[data-obdl-del]').forEach(b => b.addEventListener('click', () => {
+ car.obdLog = (car.obdLog || []).filter(x => x.id !== b.dataset.obdlDel);
+ saveState();
+ renderAll();
+ showToast('Запись удалена');
+ }));
+ box.querySelectorAll('[data-obdl-sto]').forEach(b => b.addEventListener('click', () => {
+ const it = (car.obdLog || []).find(x => x.id === b.dataset.obdlSto);
+ if (!it) return;
+ car.stoNotes = car.stoNotes || [];
+ car.stoNotes.unshift({
+ id: uid(),
+ title: `Ошибка ${it.code}: ${it.title || 'диагностика'}`,
+ condition: `Зафиксирована на ${fmtNum(it.mileage)} км`,
+ notes: it.notes || '',
+ urgent: it.status !== 'cleared',
+ done: false,
+ mileage: car.mileage,
+ createdAt: todayISO()
+ });
+ saveState();
+ renderAll();
+ showToast('Перенесено в заметки СТО');
+ }));
+ }
+ }
+
+ function openObdLogModal(entryId, prefill = null) {
+ const car = getCar();
+ const ex = entryId ? (car.obdLog || []).find(x => x.id === entryId) : null;
+ const src = ex || prefill || {};
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">${ex ? 'Редактировать ошибку' : 'Добавить ошибку в журнал'}</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <form id="f-obdl">
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Код ошибки *</label>
+ <input class="input vin-code" id="ol-code" required maxlength="10" value="${esc(src.code || '')}" placeholder="P0299" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Статус</label>
+ <select class="select" id="ol-status">
+ <option value="active" ${src.status !== 'cleared' ? 'selected' : ''}>Активна</option>
+ <option value="cleared" ${src.status === 'cleared' ? 'selected' : ''}>Сброшена</option>
+ </select>
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Описание</label>
+ <input class="input" id="ol-title" value="${esc(src.title || '')}" placeholder="Автоподставится, если код есть в базе" />
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Дата</label>
+ <input class="input" type="date" id="ol-date" value="${ex?.date || todayISO()}" />
+ </div>
+ <div class="form-group">
+ <label class="form-label">Пробег (км)</label>
+ <input class="input tabular" type="number" id="ol-km" value="${ex ? ex.mileage : car.mileage}" />
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Заметки (условия, что делали)</label>
+ <textarea class="textarea" rows="2" id="ol-notes">${esc(src.notes || '')}</textarea>
+ </div>
+ <div class="form-actions">
+ <button type="button" class="btn btn-secondary" id="f-cancel">Отмена</button>
+ <button type="submit" class="btn btn-primary">Сохранить</button>
+ </div>
+ </form>
+ `);
+ document.getElementById('m-close').onclick = closeModal;
+ document.getElementById('f-cancel').onclick = closeModal;
+ const codeInp = document.getElementById('ol-code');
+ const titleInp = document.getElementById('ol-title');
+ codeInp.addEventListener('input', () => {
+ codeInp.value = codeInp.value.toUpperCase().replace(/\s+/g, '');
+ const match = OBD_CODES.find(x => x.c === codeInp.value);
+ if (match && !titleInp.value.trim()) titleInp.value = match.t;
+ });
+ document.getElementById('f-obdl').onsubmit = (e) => {
+ e.preventDefault();
+ const code = codeInp.value.trim().toUpperCase();
+ if (!code) return;
+ const match = OBD_CODES.find(x => x.c === code) || decodeUnknownObdStructure(code);
+ const data = {
+ id: ex ? ex.id : uid(),
+ code,
+ status: document.getElementById('ol-status').value,
+ title: titleInp.value.trim() || match?.t || 'Ошибка ЭБУ',
+ date: document.getElementById('ol-date').value || todayISO(),
+ mileage: Math.max(0, Number(document.getElementById('ol-km').value) || 0),
+ notes: document.getElementById('ol-notes').value.trim()
+ };
+ car.obdLog = car.obdLog || [];
+ if (ex) {
+ const idx = car.obdLog.findIndex(x => x.id === ex.id);
+ if (idx >= 0) car.obdLog[idx] = data;
+ } else {
+ car.obdLog.unshift(data);
+ }
+ state.obdSubTab = 'log';
+ saveState();
+ renderAll();
+ closeModal();
+ showToast(ex ? 'Запись обновлена' : `Ошибка ${code} сохранена`);
+ };
+ }
+
+ // -------------------- ВЫГРУЗКА «СЕРВИСНОЙ КНИЖКИ» (PDF / HTML) --------------------
+ function buildServiceBookHtml(car, opts) {
+ const allHist = [...(car.history || [])].sort((a, b) => {
+ if (a.date !== b.date) return (b.date || '').localeCompare(a.date || '');
+ return (Number(b.mileage) || 0) - (Number(a.mileage) || 0);
+ });
+ const hist = opts.year === 'Все'
+ ? allHist
+ : allHist.filter(x => (x.date || '').startsWith(opts.year));
+ const totalCost = hist.reduce((s, x) => s + (Number(x.cost) || 0), 0);
+
+ const engNext = (Number(car.engineOil?.lastMileage || 0)) + Math.max(500, Number(car.engineOil?.interval || 7500));
+ const gbNext = (Number(car.gearboxOil?.lastMileage || 0)) + Math.max(500, Number(car.gearboxOil?.interval || 50000));
+
+ const passportRows = [
+ ['Автомобиль', `${car.name || '—'}${car.year ? ' (' + car.year + ' г.)' : ''}`],
+ ['Текущий пробег', `${fmtNum(car.mileage)} км`],
+ ['Масло ДВС', `прошлая: ${fmtNum(car.engineOil?.lastMileage || 0)} км • след.: ${fmtNum(engNext)} км${car.engineOil?.brand ? ' (' + car.engineOil.brand + ')' : ''}`],
+ ['Масло КПП', `прошлая: ${fmtNum(car.gearboxOil?.lastMileage || 0)} км • след.: ${fmtNum(gbNext)} км${car.gearboxOil?.brand ? ' (' + car.gearboxOil.brand + ')' : ''}`]
+ ];
+ if (opts.includeMeta) {
+ if (car.vin) passportRows.splice(1, 0, ['VIN-номер', car.vin]);
+ if (car.docs?.plate) passportRows.splice(1, 0, ['Госномер', car.docs.plate]);
+ if (car.osago?.endDate) {
+ passportRows.push(['Полис ОСАГО', `${car.osago.insurer || 'ОСАГО'} • ${car.osago.seriesNumber || '—'} • до ${fmtDate(car.osago.endDate)}`]);
+ }
+ }
+
+ let extraBlock = '';
+ if (opts.includeExtra) {
+ const extraRows = (car.extraServices || []).map(s => {
+ const st = evalExtraService(s, car.mileage);
+ return `<tr><td>${esc(s.name)}</td><td>${fmtNum(s.lastMileage)} км / ${fmtDate(s.lastDate)}</td><td>${st.nextKm ? fmtNum(st.nextKm) + ' км' : '—'}${st.nextDate ? ' / ' + fmtDate(st.nextDate) : ''}</td><td>${esc(s.note || '—')}</td></tr>`;
+ }).join('');
+ const wKm = getTireLiveKm(car, 'winter');
+ const sKm = getTireLiveKm(car, 'summer');
+ extraBlock = `
+ <h2>Регламентные интервалы и шины</h2>
+ <table>
+ <thead><tr><th>Узел</th><th>Последняя замена</th><th>Следующая замена</th><th>Примечание</th></tr></thead>
+ <tbody>${extraRows || '<tr><td colspan="4">Нет записей</td></tr>'}</tbody>
+ </table>
+ <p class="meta-line"><strong>Шины:</strong> сейчас установлено — ${car.tires?.active === 'winter' ? 'Зима' : 'Лето'} • Зима: ${esc(car.tires?.winter?.brand || '—')} (${esc(car.tires?.winter?.size || '—')}, пробег ${fmtNum(wKm)} км) • Лето: ${esc(car.tires?.summer?.brand || '—')} (${esc(car.tires?.summer?.size || '—')}, пробег ${fmtNum(sKm)} км)</p>
+ `;
+ }
+
+ let plansBlock = '';
+ if (opts.includePlans && (car.plans || []).length) {
+ const pRows = car.plans.map(p => `
+ <tr>
+ <td>${esc(p.title)}</td>
+ <td>${p.targetMileage ? fmtNum(p.targetMileage) + ' км' : '—'}${p.targetDate ? ' / ' + fmtDate(p.targetDate) : ''}</td>
+ <td>${esc(p.partNumber || '—')}</td>
+ <td>${p.cost ? fmtMoney(p.cost) : '—'}</td>
+ <td>${esc(p.notes || '—')}</td>
+ </tr>
+ `).join('');
+ plansBlock = `
+ <h2>Запланированные работы</h2>
+ <table>
+ <thead><tr><th>Работа</th><th>Срок / Пробег</th><th>Артикул</th><th>Оценка</th><th>Заметки</th></tr></thead>
+ <tbody>${pRows}</tbody>
+ </table>
+ `;
+ }
+
+ const histRows = hist.map(h => `
+ <tr>
+ <td class="nowrap">${fmtDate(h.date)}</td>
+ <td class="nowrap">${h.mileage ? fmtNum(h.mileage) + ' км' : '—'}</td>
+ <td>${esc(h.category || 'Прочее')}</td>
+ <td><strong>${esc(h.title)}</strong>${h.notes ? '<div class="sub">' + esc(h.notes) + '</div>' : ''}</td>
+ <td class="mono">${esc(h.partNumber || '—')}</td>
+ <td class="nowrap right">${h.cost ? fmtMoney(h.cost) : '—'}</td>
+ </tr>
+ `).join('');
+
+ return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Сервисная книжка — ${esc(car.name || 'Автомобиль')}</title>
+<style>
+ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #111827; margin: 24px; font-size: 12.5px; line-height: 1.45; }
+ h1 { font-size: 20px; margin: 0 0 4px; color: #0f172a; }
+ .hdr-sub { color: #4b5563; font-size: 12px; margin-bottom: 18px; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+ h2 { font-size: 14px; margin: 20px 0 8px; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.04em; }
+ table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+ th, td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: left; vertical-align: top; }
+ th { background: #f3f4f6; font-weight: 700; font-size: 11.5px; color: #374151; }
+ .kv td:first-child { width: 28%; background: #f9fafb; font-weight: 700; color: #374151; }
+ .nowrap { white-space: nowrap; }
+ .right { text-align: right; }
+ .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; }
+ .sub { color: #4b5563; font-size: 11px; margin-top: 2px; white-space: pre-line; }
+ .summary { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 14px; margin-top: 10px; display: flex; justify-content: space-between; font-weight: 700; }
+ .meta-line { font-size: 11.5px; color: #374151; margin: 6px 0 12px; }
+ .footer { margin-top: 24px; font-size: 10.5px; color: #6b7280; text-align: right; }
+ @media print { body { margin: 12mm; } }
+</style>
+</head>
+<body>
+ <h1>Сервисная книжка автомобиля</h1>
+ <div class="hdr-sub">Сформировано в приложении «АвтоЖурнал» • Дата выгрузки: ${fmtDate(todayISO())} • Период: ${opts.year === 'Все' ? 'за всё время' : opts.year + ' год'}</div>
+
+ <h2>Паспорт и текущее состояние</h2>
+ <table class="kv">
+ <tbody>
+ ${passportRows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}
+ </tbody>
+ </table>
+
+ <h2>История обслуживания и ремонтов (${hist.length})</h2>
+ <table>
+ <thead>
+ <tr><th>Дата</th><th>Пробег</th><th>Категория</th><th>Выполненные работы / заметки</th><th>Артикул</th><th class="right">Сумма</th></tr>
+ </thead>
+ <tbody>
+ ${histRows || '<tr><td colspan="6">Записей за выбранный период нет</td></tr>'}
+ </tbody>
+ </table>
+ <div class="summary">
+ <span>Всего записей: ${fmtNum(hist.length)}</span>
+ <span>Итого затрат: ${fmtMoney(totalCost)}</span>
+ </div>
+
+ ${extraBlock}
+ ${plansBlock}
+
+ <div class="footer">АвтоЖурнал • Личная электронная сервисная книжка</div>
+</body>
+</html>`;
+ }
+
+ function openServiceBookModal() {
+ const car = getCar();
+ const yearSet = new Set();
+ (car.history || []).forEach(x => {
+ if (x.date && x.date.length >= 4) yearSet.add(x.date.slice(0, 4));
+ });
+ const years = Array.from(yearSet).sort((a, b) => b.localeCompare(a));
+
+ openModal(`
+ <div class="modal-head">
+ <h2 class="modal-title">Сервисная книжка (PDF / HTML)</h2>
+ <button type="button" class="icon-btn" id="m-close">✕</button>
+ </div>
+ <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">Сформируйте аккуратный печатный отчёт по обслуживанию <strong>${esc(car.name)}</strong> — для архива или передачи при продаже.</p>
+ <div class="form-group">
+ <label class="form-label">Период истории</label>
+ <select class="select" id="sb-year">
+ <option value="Все">За всё время</option>
+ ${years.map(y => `<option value="${y}">Только ${y} год</option>`).join('')}
+ </select>
+ </div>
+ <div class="list-stack" style="gap:8px;margin-bottom:14px;">
+ <label class="checkbox-row"><input type="checkbox" id="sb-meta" checked /><span>Включить госномер, VIN и полис ОСАГО</span></label>
+ <label class="checkbox-row"><input type="checkbox" id="sb-extra" checked /><span>Включить доп. регламенты и шины</span></label>
+ <label class="checkbox-row"><input type="checkbox" id="sb-plans" /><span>Включить запланированные работы</span></label>
+ </div>
+ <div class="list-stack" style="gap:8px;">
+ <button type="button" id="btn-sb-pdf" class="btn btn-primary btn-full">📄 Сохранить в PDF (печать)</button>
+ <button type="button" id="btn-sb-html" class="btn btn-secondary btn-full">🌐 Скачать HTML-отчёт</button>
+ </div>
+ `);
+
+ document.getElementById('m-close').onclick = closeModal;
+
+ const getOpts = () => ({
+ year: document.getElementById('sb-year').value,
+ includeMeta: document.getElementById('sb-meta').checked,
+ includeExtra: document.getElementById('sb-extra').checked,
+ includePlans: document.getElementById('sb-plans').checked
+ });
+
+ document.getElementById('btn-sb-pdf').onclick = () => {
+ const opts = getOpts();
+ const reportHtml = buildServiceBookHtml(car, opts);
+ const jobName = `Сервисная_книжка_${(car.name || 'Авто').replace(/[^A-Za-zА-Яа-я0-9_-]/g, '_')}_${todayISO()}`;
+ closeModal();
+ if (window.AndroidBridge && typeof window.AndroidBridge.printServiceBook === 'function') {
+ window.AndroidBridge.printServiceBook(jobName, reportHtml);
+ } else {
+ const w = window.open('', '_blank');
+ if (w) {
+ w.document.open();
+ w.document.write(reportHtml);
+ w.document.close();
+ setTimeout(() => w.print(), 250);
+ } else {
+ showToast('Разрешите всплывающие окна для печати PDF', true);
+ }
+ }
+ };
+
+ document.getElementById('btn-sb-html').onclick = () => {
+ const opts = getOpts();
+ const reportHtml = buildServiceBookHtml(car, opts);
+ const filename = `service-book-${todayISO()}.html`;
+ closeModal();
+ if (window.AndroidBridge && typeof window.AndroidBridge.saveHtml === 'function') {
+ window.AndroidBridge.saveHtml(filename, reportHtml);
+ return;
+ }
+ const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement('a');
+ a.href = url;
+ a.download = filename;
+ a.click();
+ URL.revokeObjectURL(url);
+ showToast('Сервисная книжка сохранена (HTML)');
+ };
+ }
+
  // -------------------- НАВИГАЦИЯ И МОДАЛКИ --------------------
  function switchTab(tab) {
  state.activeTab = tab;
@@ -4050,6 +5322,10 @@
  <span>🔒 Отпечаток / PIN и Push-напоминания</span>
  <span style="color:#60a5fa;">Открыть →</span>
  </button>
+ <button type="button" id="btn-garage-service-book" class="btn btn-secondary btn-full" style="justify-content:space-between;">
+ <span>📄 Сервисная книжка (PDF / HTML)</span>
+ <span style="color:#60a5fa;">Выгрузить →</span>
+ </button>
  </div>
  </div>
 
@@ -4066,6 +5342,7 @@
  document.getElementById('m-close').onclick = closeModal;
  document.getElementById('btn-new-car').onclick = () => openCarFormModal(null);
  document.getElementById('btn-open-security').onclick = () => openSecurityAndPushModal();
+ document.getElementById('btn-garage-service-book').onclick = () => openServiceBookModal();
 
  document.querySelectorAll('[data-pick-car]').forEach(b => {
  b.onclick = () => {
@@ -5083,6 +6360,51 @@
  renderAll();
  showToast('Проверенные заметки очищены');
  });
+ // Кнопки «Назад» на подэкранах (Документы и OBD-II)
+ document.querySelectorAll('[data-back-home]').forEach(btn => {
+ btn.addEventListener('click', () => switchTab('auto'));
+ });
+
+ // Переключение подвкладок Документы / Шпаргалка / Мастера
+ document.querySelectorAll('[data-docs-sub]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ state.docsSubTab = btn.dataset.docsSub;
+ renderDocsTab(getCar());
+ });
+ });
+
+ // Загрузка фото документов
+ const docPhotoInput = document.getElementById('input-doc-photo');
+ docPhotoInput.addEventListener('change', async (e) => {
+ const file = e.target.files[0];
+ const slot = state.pendingDocPhotoSlot;
+ state.pendingDocPhotoSlot = null;
+ if (!file || !slot) return;
+ try {
+ const car = ensureCarDefaults(getCar());
+ car.docs.photos[slot] = await compressImage(file, 1000, 0.78);
+ saveState();
+ renderDocsTab(car);
+ showToast('Фото документа сохранено');
+ } catch (err) {
+ showToast('Не удалось загрузить фото', true);
+ } finally {
+ docPhotoInput.value = '';
+ }
+ });
+
+ // Подвкладки OBD-II и добавление в журнал
+ document.querySelectorAll('[data-obd-sub]').forEach(btn => {
+ btn.addEventListener('click', () => {
+ state.obdSubTab = btn.dataset.obdSub;
+ renderObdTab(getCar());
+ });
+ });
+ document.getElementById('btn-obd-add-log').addEventListener('click', () => openObdLogModal(null));
+
+ // Кнопка Сервисной книжки в Истории
+ document.getElementById('btn-service-book-hist').addEventListener('click', openServiceBookModal);
+
  document.getElementById('sto-quick-form').addEventListener('submit', (e) => {
  e.preventDefault();
  const inp = document.getElementById('sto-quick-input');
@@ -5124,6 +6446,18 @@
  return true;
  }
  return false;
+ };
+
+ // Применение быстрого +100 км с виджета рабочего стола Android
+ window.__applyWidgetMileageDelta = function (carId, deltaKm) {
+ const add = Number(deltaKm) || 0;
+ if (add <= 0) return;
+ const target = state.cars.find(c => c.id === carId) || getCar();
+ if (!target) return;
+ touchCarMileage(target, (Number(target.mileage) || 0) + add);
+ saveState();
+ renderAll();
+ showToast(`С виджета: +${fmtNum(add)} км → ${fmtNum(target.mileage)} км`);
  };
 
  // Старт

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">АвтоЖурнал</string>
+    <string name="widget_description">Пробег, остаток до замены масла ДВС, ОСАГО и быстрый +100 км</string>
 </resources>

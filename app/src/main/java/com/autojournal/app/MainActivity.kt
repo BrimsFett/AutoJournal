@@ -14,6 +14,8 @@ import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.print.PrintAttributes
+import android.print.PrintManager
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -51,10 +53,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var pinKeypad: GridLayout
     private lateinit var bioUnlockBtn: Button
 
+    private var printWebView: WebView? = null
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
-    private var pendingExportJson: String? = null
+    private var pendingExportContent: String? = null
+    private var pendingExportToast: String = "Файл сохранён"
     private var pendingTestNotification = false
 
+    private var pageLoaded = false
     private var isUnlocked = true
     private var suppressNextLock = false
     private var lastBackgroundMs = 0L
@@ -97,18 +102,19 @@ class MainActivity : AppCompatActivity() {
         callback.onReceiveValue(results)
     }
 
-    private val exportJsonLauncher = registerForActivityResult(
+    private val exportFileLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        val json = pendingExportJson
-        pendingExportJson = null
-        if (result.resultCode == Activity.RESULT_OK && json != null) {
+        val content = pendingExportContent
+        val okToast = pendingExportToast
+        pendingExportContent = null
+        if (result.resultCode == Activity.RESULT_OK && content != null) {
             val uri = result.data?.data ?: return@registerForActivityResult
             try {
                 contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(json.toByteArray(Charsets.UTF_8))
+                    out.write(content.toByteArray(Charsets.UTF_8))
                 }
-                Toast.makeText(this, "Резервная копия сохранена", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, okToast, Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
                 Toast.makeText(this, "Ошибка сохранения файла", Toast.LENGTH_SHORT).show()
             }
@@ -163,6 +169,12 @@ class MainActivity : AppCompatActivity() {
                 request: WebResourceRequest
             ): WebResourceResponse? {
                 return assetLoader.shouldInterceptRequest(request.url)
+            }
+
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                pageLoaded = true
+                applyPendingWidgetDeltaIfAny()
             }
 
             override fun shouldOverrideUrlLoading(
@@ -245,7 +257,6 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        // Проверяем, включена ли защита входа
         if (isLockEnabled()) {
             showLockScreen(autoPromptBio = true)
         } else {
@@ -268,6 +279,28 @@ class MainActivity : AppCompatActivity() {
             showLockScreen(autoPromptBio = true)
         }
         suppressNextLock = false
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (pageLoaded) {
+            applyPendingWidgetDeltaIfAny()
+        }
+    }
+
+    private fun applyPendingWidgetDeltaIfAny() {
+        val delta = prefs.getInt(AutoJournalWidget.KEY_PENDING_DELTA_KM, 0)
+        if (delta <= 0) return
+        val carId = prefs.getString(AutoJournalWidget.KEY_PENDING_DELTA_CAR_ID, "") ?: ""
+        prefs.edit()
+            .putInt(AutoJournalWidget.KEY_PENDING_DELTA_KM, 0)
+            .remove(AutoJournalWidget.KEY_PENDING_DELTA_CAR_ID)
+            .apply()
+        val safeId = carId.replace("\\", "").replace("'", "")
+        webView.evaluateJavascript(
+            "window.__applyWidgetMileageDelta && window.__applyWidgetMileageDelta('$safeId', $delta);",
+            null
+        )
     }
 
     // -------------------- ЭКРАН БЛОКИРОВКИ (ОТПЕЧАТОК / PIN) --------------------
@@ -470,7 +503,6 @@ class MainActivity : AppCompatActivity() {
         pinKeypad.visibility = if (hasPin) View.VISIBLE else View.GONE
         bioUnlockBtn.visibility = if (bioOn) View.VISIBLE else View.GONE
 
-        // Обновляем кнопку BIO на клавиатуре
         if (pinKeypad.childCount > 9) {
             pinKeypad.getChildAt(9).visibility = if (bioOn) View.VISIBLE else View.INVISIBLE
         }
@@ -571,23 +603,56 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun launchSaveDocument(filename: String, mimeType: String, content: String, okToast: String) {
+        pendingExportContent = content
+        pendingExportToast = okToast
+        suppressNextLock = true
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = mimeType
+            putExtra(Intent.EXTRA_TITLE, filename)
+        }
+        try {
+            exportFileLauncher.launch(intent)
+        } catch (e: Exception) {
+            pendingExportContent = null
+            Toast.makeText(this, "Не удалось открыть сохранение файла", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     // -------------------- JS BRIDGE --------------------
     inner class AndroidBridge {
         @JavascriptInterface
         fun saveJson(filename: String, jsonContent: String) {
             runOnUiThread {
-                pendingExportJson = jsonContent
+                launchSaveDocument(filename, "application/json", jsonContent, "Резервная копия сохранена")
+            }
+        }
+
+        @JavascriptInterface
+        fun saveHtml(filename: String, htmlContent: String) {
+            runOnUiThread {
+                launchSaveDocument(filename, "text/html", htmlContent, "Сервисная книжка сохранена (HTML)")
+            }
+        }
+
+        @JavascriptInterface
+        fun printServiceBook(jobName: String, htmlContent: String) {
+            runOnUiThread {
                 suppressNextLock = true
-                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "application/json"
-                    putExtra(Intent.EXTRA_TITLE, filename)
-                }
                 try {
-                    exportJsonLauncher.launch(intent)
+                    val pv = WebView(this@MainActivity)
+                    pv.webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView, url: String?) {
+                            val pm = getSystemService(Context.PRINT_SERVICE) as PrintManager
+                            val adapter = view.createPrintDocumentAdapter(jobName)
+                            pm.print(jobName, adapter, PrintAttributes.Builder().build())
+                        }
+                    }
+                    printWebView = pv
+                    pv.loadDataWithBaseURL(null, htmlContent, "text/html", "UTF-8", null)
                 } catch (e: Exception) {
-                    pendingExportJson = null
-                    Toast.makeText(this@MainActivity, "Не удалось открыть сохранение файла", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, "Не удалось открыть печать PDF", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -616,6 +681,12 @@ class MainActivity : AppCompatActivity() {
                     runOnUiThread { requestNotificationPermissionIfNeeded(forTest = false) }
                 }
             }
+        }
+
+        @JavascriptInterface
+        fun syncWidgetData(jsonPayload: String) {
+            prefs.edit().putString(AutoJournalWidget.KEY_WIDGET_JSON, jsonPayload).apply()
+            AutoJournalWidget.updateAllWidgets(applicationContext)
         }
 
         @JavascriptInterface

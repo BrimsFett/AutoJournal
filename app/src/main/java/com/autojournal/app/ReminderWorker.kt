@@ -27,6 +27,12 @@ class ReminderWorker(
 ) : Worker(context, params) {
 
     override fun doWork(): Result {
+        // Заодно обновляем виджет (чтобы остаток дней ОСАГО всегда был свежим)
+        try {
+            AutoJournalWidget.updateAllWidgets(applicationContext)
+        } catch (_: Exception) {
+        }
+
         val prefs = applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val raw = prefs.getString(KEY_REMINDER_JSON, null) ?: return Result.success()
 
